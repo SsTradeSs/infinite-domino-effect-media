@@ -75,7 +75,7 @@ def xmark(c, x, y, r, a=1., cl=RED):
 # ---------------------------------------------------------------- scenes
 def at(P, f):
     """Scene time at fraction f of this scene's voice line."""
-    return 0.3 + f * P.get('_vo', 3.0)
+    return P.get('_lead', 0.3) + f * P.get('_vo', 3.0)
 
 def sc_phone(c, t, d, P, fx=None):
     """Banking-app hook. P: app, label, frm, to, sub, rows[(txt,val)], pill, source"""

@@ -1,0 +1,524 @@
+{
+"beats": [
+{
+"start": 0.0,
+"end": 6.34
+},
+{
+"start": 7.74,
+"end": 9.32
+},
+{
+"start": 9.76,
+"end": 11.5
+},
+{
+"start": 11.98,
+"end": 14.94
+},
+{
+"start": 15.38,
+"end": 19.94
+},
+{
+"start": 20.72,
+"end": 25.9
+},
+{
+"start": 26.3,
+"end": 29.02
+},
+{
+"start": 29.02,
+"end": 32.12
+}
+],
+"words": [
+{
+"w": "In",
+"start": 0.0,
+"end": 0.1,
+"chunk": 0
+},
+{
+"w": "March,",
+"start": 0.1,
+"end": 0.4,
+"chunk": 0
+},
+{
+"w": "new",
+"start": 0.54,
+"end": 1.02,
+"chunk": 1
+},
+{
+"w": "college",
+"start": 1.02,
+"end": 1.24,
+"chunk": 1
+},
+{
+"w": "grads",
+"start": 1.24,
+"end": 1.8,
+"chunk": 1
+},
+{
+"w": "had",
+"start": 1.8,
+"end": 1.92,
+"chunk": 1
+},
+{
+"w": "higher",
+"start": 1.92,
+"end": 2.2,
+"chunk": 2
+},
+{
+"w": "unemployment",
+"start": 2.2,
+"end": 2.68,
+"chunk": 2
+},
+{
+"w": "than",
+"start": 2.94,
+"end": 3.26,
+"chunk": 2
+},
+{
+"w": "the",
+"start": 3.26,
+"end": 3.36,
+"chunk": 2
+},
+{
+"w": "average",
+"start": 3.36,
+"end": 3.62,
+"chunk": 3
+},
+{
+"w": "worker,",
+"start": 3.62,
+"end": 4.06,
+"chunk": 3
+},
+{
+"w": "5",
+"start": 4.66,
+"end": 4.9,
+"chunk": 4
+},
+{
+"w": ".6",
+"start": 4.9,
+"end": 5.5,
+"chunk": 4
+},
+{
+"w": "versus",
+"start": 5.9,
+"end": 6.34,
+"chunk": 4
+},
+{
+"w": "4",
+"start": 6.34,
+"end": 6.72,
+"chunk": 4
+},
+{
+"w": ".3%.",
+"start": 6.72,
+"end": 7.74,
+"chunk": 5
+},
+{
+"w": "That",
+"start": 7.74,
+"end": 7.9,
+"chunk": 6
+},
+{
+"w": "used",
+"start": 7.9,
+"end": 8.16,
+"chunk": 6
+},
+{
+"w": "to",
+"start": 8.16,
+"end": 8.42,
+"chunk": 6
+},
+{
+"w": "be",
+"start": 8.42,
+"end": 8.52,
+"chunk": 6
+},
+{
+"w": "the",
+"start": 8.52,
+"end": 8.64,
+"chunk": 7
+},
+{
+"w": "other",
+"start": 8.64,
+"end": 8.78,
+"chunk": 7
+},
+{
+"w": "way",
+"start": 8.78,
+"end": 8.94,
+"chunk": 7
+},
+{
+"w": "round.",
+"start": 8.94,
+"end": 9.32,
+"chunk": 7
+},
+{
+"w": "The",
+"start": 9.76,
+"end": 9.8,
+"chunk": 8
+},
+{
+"w": "degree",
+"start": 9.8,
+"end": 10.16,
+"chunk": 8
+},
+{
+"w": "was",
+"start": 10.16,
+"end": 10.46,
+"chunk": 8
+},
+{
+"w": "meant",
+"start": 10.46,
+"end": 10.62,
+"chunk": 8
+},
+{
+"w": "to",
+"start": 10.62,
+"end": 10.8,
+"chunk": 9
+},
+{
+"w": "be",
+"start": 10.8,
+"end": 10.88,
+"chunk": 9
+},
+{
+"w": "the",
+"start": 10.88,
+"end": 11.0,
+"chunk": 9
+},
+{
+"w": "safe",
+"start": 11.0,
+"end": 11.18,
+"chunk": 9
+},
+{
+"w": "bet.",
+"start": 11.18,
+"end": 11.5,
+"chunk": 10
+},
+{
+"w": "So",
+"start": 11.98,
+"end": 12.08,
+"chunk": 11
+},
+{
+"w": "everyone",
+"start": 12.08,
+"end": 12.3,
+"chunk": 11
+},
+{
+"w": "says,",
+"start": 12.3,
+"end": 12.74,
+"chunk": 11
+},
+{
+"w": "just",
+"start": 13.26,
+"end": 13.26,
+"chunk": 12
+},
+{
+"w": "apply",
+"start": 13.26,
+"end": 13.48,
+"chunk": 12
+},
+{
+"w": "to",
+"start": 13.48,
+"end": 13.74,
+"chunk": 12
+},
+{
+"w": "more",
+"start": 13.74,
+"end": 13.88,
+"chunk": 12
+},
+{
+"w": "jobs.",
+"start": 13.88,
+"end": 14.2,
+"chunk": 13
+},
+{
+"w": "Sure,",
+"start": 14.76,
+"end": 14.94,
+"chunk": 14
+},
+{
+"w": "but",
+"start": 15.38,
+"end": 15.56,
+"chunk": 15
+},
+{
+"w": "build",
+"start": 15.56,
+"end": 15.88,
+"chunk": 15
+},
+{
+"w": "proof",
+"start": 15.88,
+"end": 16.24,
+"chunk": 15
+},
+{
+"w": "too.",
+"start": 16.24,
+"end": 16.78,
+"chunk": 15
+},
+{
+"w": "Projects,",
+"start": 17.2,
+"end": 17.56,
+"chunk": 16
+},
+{
+"w": "clients,",
+"start": 18.02,
+"end": 18.2,
+"chunk": 17
+},
+{
+"w": "stuff",
+"start": 19.04,
+"end": 19.04,
+"chunk": 18
+},
+{
+"w": "people",
+"start": 19.04,
+"end": 19.36,
+"chunk": 18
+},
+{
+"w": "can",
+"start": 19.36,
+"end": 19.6,
+"chunk": 18
+},
+{
+"w": "see.",
+"start": 19.6,
+"end": 19.94,
+"chunk": 18
+},
+{
+"w": "One",
+"start": 20.72,
+"end": 20.72,
+"chunk": 19
+},
+{
+"w": "project,",
+"start": 20.72,
+"end": 21.1,
+"chunk": 19
+},
+{
+"w": "post",
+"start": 21.58,
+"end": 21.8,
+"chunk": 20
+},
+{
+"w": "it,",
+"start": 21.8,
+"end": 22.14,
+"chunk": 20
+},
+{
+"w": "one",
+"start": 22.46,
+"end": 22.68,
+"chunk": 21
+},
+{
+"w": "real",
+"start": 22.68,
+"end": 23.0,
+"chunk": 21
+},
+{
+"w": "client.",
+"start": 23.0,
+"end": 23.5,
+"chunk": 21
+},
+{
+"w": "A",
+"start": 24.04,
+"end": 24.12,
+"chunk": 22
+},
+{
+"w": "portfolio",
+"start": 24.12,
+"end": 24.42,
+"chunk": 22
+},
+{
+"w": "that",
+"start": 24.42,
+"end": 24.96,
+"chunk": 22
+},
+{
+"w": "talks",
+"start": 24.96,
+"end": 25.18,
+"chunk": 22
+},
+{
+"w": "for",
+"start": 25.18,
+"end": 25.6,
+"chunk": 23
+},
+{
+"w": "you.",
+"start": 25.6,
+"end": 25.9,
+"chunk": 23
+},
+{
+"w": "Paper",
+"start": 26.3,
+"end": 26.48,
+"chunk": 24
+},
+{
+"w": "gets",
+"start": 26.48,
+"end": 26.8,
+"chunk": 24
+},
+{
+"w": "you",
+"start": 26.8,
+"end": 26.98,
+"chunk": 24
+},
+{
+"w": "noticed,",
+"start": 26.98,
+"end": 27.3,
+"chunk": 24
+},
+{
+"w": "proof",
+"start": 27.92,
+"end": 28.0,
+"chunk": 25
+},
+{
+"w": "gets",
+"start": 28.0,
+"end": 28.5,
+"chunk": 25
+},
+{
+"w": "you",
+"start": 28.5,
+"end": 28.72,
+"chunk": 25
+},
+{
+"w": "paid.",
+"start": 28.72,
+"end": 29.02,
+"chunk": 25
+},
+{
+"w": "Reality",
+"start": 29.02,
+"end": 29.8,
+"chunk": 26
+},
+{
+"w": "is",
+"start": 29.8,
+"end": 30.34,
+"chunk": 26
+},
+{
+"w": "your",
+"start": 30.34,
+"end": 30.58,
+"chunk": 26
+},
+{
+"w": "choice.",
+"start": 30.58,
+"end": 30.96,
+"chunk": 26
+},
+{
+"w": "Show",
+"start": 31.38,
+"end": 31.64,
+"chunk": 27
+},
+{
+"w": "your",
+"start": 31.64,
+"end": 31.82,
+"chunk": 27
+},
+{
+"w": "work.",
+"start": 31.82,
+"end": 32.12,
+"chunk": 27
+}
+]
+}

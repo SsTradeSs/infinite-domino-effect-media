@@ -1,0 +1,604 @@
+{
+"beats": [
+{
+"start": 0.0,
+"end": 3.2
+},
+{
+"start": 3.2,
+"end": 5.26
+},
+{
+"start": 5.6,
+"end": 7.4
+},
+{
+"start": 7.98,
+"end": 9.28
+},
+{
+"start": 9.96,
+"end": 11.58
+},
+{
+"start": 12.26,
+"end": 14.42
+},
+{
+"start": 15.24,
+"end": 17.26
+},
+{
+"start": 17.78,
+"end": 20.92
+},
+{
+"start": 21.54,
+"end": 22.42
+},
+{
+"start": 23.2,
+"end": 27.24
+},
+{
+"start": 27.24,
+"end": 30.96
+},
+{
+"start": 31.34,
+"end": 32.74
+},
+{
+"start": 33.2,
+"end": 35.64
+}
+],
+"words": [
+{
+"w": "Right,",
+"start": 0.0,
+"end": 0.2,
+"chunk": 0
+},
+{
+"w": "you",
+"start": 0.38,
+"end": 0.4,
+"chunk": 1
+},
+{
+"w": "lot.",
+"start": 0.4,
+"end": 0.56,
+"chunk": 1
+},
+{
+"w": "Only",
+"start": 1.08,
+"end": 1.22,
+"chunk": 2
+},
+{
+"w": "29",
+"start": 1.22,
+"end": 1.64,
+"chunk": 2
+},
+{
+"w": "of",
+"start": 2.3,
+"end": 2.5,
+"chunk": 2
+},
+{
+"w": "American",
+"start": 2.5,
+"end": 2.78,
+"chunk": 2
+},
+{
+"w": "workers",
+"start": 2.78,
+"end": 3.2,
+"chunk": 3
+},
+{
+"w": "are",
+"start": 3.2,
+"end": 3.58,
+"chunk": 3
+},
+{
+"w": "actually",
+"start": 3.58,
+"end": 4.04,
+"chunk": 3
+},
+{
+"w": "into",
+"start": 4.04,
+"end": 4.46,
+"chunk": 3
+},
+{
+"w": "their",
+"start": 4.46,
+"end": 4.86,
+"chunk": 4
+},
+{
+"w": "jobs,",
+"start": 4.86,
+"end": 5.26,
+"chunk": 4
+},
+{
+"w": "lowest",
+"start": 5.6,
+"end": 5.92,
+"chunk": 5
+},
+{
+"w": "in",
+"start": 5.92,
+"end": 6.38,
+"chunk": 5
+},
+{
+"w": "15",
+"start": 6.38,
+"end": 6.74,
+"chunk": 5
+},
+{
+"w": "years.",
+"start": 6.74,
+"end": 7.4,
+"chunk": 5
+},
+{
+"w": "So",
+"start": 7.98,
+"end": 8.18,
+"chunk": 6
+},
+{
+"w": "why",
+"start": 8.18,
+"end": 8.34,
+"chunk": 6
+},
+{
+"w": "does",
+"start": 8.34,
+"end": 8.48,
+"chunk": 6
+},
+{
+"w": "everyone",
+"start": 8.48,
+"end": 8.72,
+"chunk": 6
+},
+{
+"w": "else",
+"start": 8.72,
+"end": 8.98,
+"chunk": 7
+},
+{
+"w": "stay?",
+"start": 8.98,
+"end": 9.28,
+"chunk": 7
+},
+{
+"w": "Because",
+"start": 9.96,
+"end": 9.98,
+"chunk": 8
+},
+{
+"w": "the",
+"start": 9.98,
+"end": 10.14,
+"chunk": 8
+},
+{
+"w": "box",
+"start": 10.14,
+"end": 10.32,
+"chunk": 8
+},
+{
+"w": "pays",
+"start": 10.32,
+"end": 10.68,
+"chunk": 8
+},
+{
+"w": "every",
+"start": 10.68,
+"end": 11.22,
+"chunk": 9
+},
+{
+"w": "Friday.",
+"start": 11.22,
+"end": 11.58,
+"chunk": 9
+},
+{
+"w": "And",
+"start": 12.26,
+"end": 12.3,
+"chunk": 10
+},
+{
+"w": "the",
+"start": 12.3,
+"end": 12.4,
+"chunk": 10
+},
+{
+"w": "walls?",
+"start": 12.4,
+"end": 12.62,
+"chunk": 10
+},
+{
+"w": "That's",
+"start": 13.22,
+"end": 13.44,
+"chunk": 11
+},
+{
+"w": "just",
+"start": 13.44,
+"end": 13.56,
+"chunk": 11
+},
+{
+"w": "what",
+"start": 13.56,
+"end": 13.76,
+"chunk": 11
+},
+{
+"w": "people",
+"start": 13.76,
+"end": 14.04,
+"chunk": 11
+},
+{
+"w": "think.",
+"start": 14.04,
+"end": 14.42,
+"chunk": 12
+},
+{
+"w": "Everyone",
+"start": 15.24,
+"end": 15.26,
+"chunk": 13
+},
+{
+"w": "says,",
+"start": 15.26,
+"end": 15.66,
+"chunk": 13
+},
+{
+"w": "just",
+"start": 16.22,
+"end": 16.22,
+"chunk": 14
+},
+{
+"w": "quit.",
+"start": 16.22,
+"end": 16.54,
+"chunk": 14
+},
+{
+"w": "Nah.",
+"start": 17.2,
+"end": 17.26,
+"chunk": 15
+},
+{
+"w": "Quitting",
+"start": 17.78,
+"end": 18.0,
+"chunk": 16
+},
+{
+"w": "with",
+"start": 18.0,
+"end": 18.2,
+"chunk": 16
+},
+{
+"w": "no",
+"start": 18.2,
+"end": 18.46,
+"chunk": 16
+},
+{
+"w": "plan",
+"start": 18.46,
+"end": 18.8,
+"chunk": 16
+},
+{
+"w": "is",
+"start": 18.8,
+"end": 19.08,
+"chunk": 17
+},
+{
+"w": "the",
+"start": 19.08,
+"end": 19.24,
+"chunk": 17
+},
+{
+"w": "same",
+"start": 19.24,
+"end": 19.56,
+"chunk": 17
+},
+{
+"w": "box",
+"start": 19.56,
+"end": 19.84,
+"chunk": 17
+},
+{
+"w": "with",
+"start": 19.84,
+"end": 20.28,
+"chunk": 18
+},
+{
+"w": "less",
+"start": 20.28,
+"end": 20.52,
+"chunk": 18
+},
+{
+"w": "money.",
+"start": 20.52,
+"end": 20.92,
+"chunk": 18
+},
+{
+"w": "Build",
+"start": 21.54,
+"end": 21.58,
+"chunk": 19
+},
+{
+"w": "the",
+"start": 21.58,
+"end": 21.8,
+"chunk": 19
+},
+{
+"w": "exit",
+"start": 21.8,
+"end": 22.0,
+"chunk": 19
+},
+{
+"w": "first.",
+"start": 22.0,
+"end": 22.42,
+"chunk": 19
+},
+{
+"w": "One",
+"start": 23.2,
+"end": 23.22,
+"chunk": 20
+},
+{
+"w": "skill,",
+"start": 23.22,
+"end": 23.48,
+"chunk": 20
+},
+{
+"w": "one",
+"start": 24.04,
+"end": 24.12,
+"chunk": 21
+},
+{
+"w": "side",
+"start": 24.12,
+"end": 24.44,
+"chunk": 21
+},
+{
+"w": "income,",
+"start": 24.44,
+"end": 24.68,
+"chunk": 21
+},
+{
+"w": "a",
+"start": 25.16,
+"end": 25.24,
+"chunk": 22
+},
+{
+"w": "bit",
+"start": 25.24,
+"end": 25.36,
+"chunk": 22
+},
+{
+"w": "of",
+"start": 25.36,
+"end": 25.48,
+"chunk": 22
+},
+{
+"w": "cushion.",
+"start": 25.48,
+"end": 25.64,
+"chunk": 22
+},
+{
+"w": "Then",
+"start": 26.36,
+"end": 26.52,
+"chunk": 23
+},
+{
+"w": "you",
+"start": 26.52,
+"end": 27.0,
+"chunk": 23
+},
+{
+"w": "choose.",
+"start": 27.0,
+"end": 27.24,
+"chunk": 23
+},
+{
+"w": "Nobody's",
+"start": 27.24,
+"end": 28.36,
+"chunk": 24
+},
+{
+"w": "coming",
+"start": 28.36,
+"end": 28.58,
+"chunk": 24
+},
+{
+"w": "to",
+"start": 28.58,
+"end": 28.78,
+"chunk": 24
+},
+{
+"w": "flip",
+"start": 28.78,
+"end": 28.96,
+"chunk": 24
+},
+{
+"w": "that",
+"start": 28.96,
+"end": 29.14,
+"chunk": 25
+},
+{
+"w": "switch",
+"start": 29.14,
+"end": 29.36,
+"chunk": 25
+},
+{
+"w": "for",
+"start": 29.36,
+"end": 29.66,
+"chunk": 25
+},
+{
+"w": "you.",
+"start": 29.66,
+"end": 29.9,
+"chunk": 25
+},
+{
+"w": "You",
+"start": 30.38,
+"end": 30.42,
+"chunk": 26
+},
+{
+"w": "flip",
+"start": 30.42,
+"end": 30.68,
+"chunk": 26
+},
+{
+"w": "it.",
+"start": 30.68,
+"end": 30.96,
+"chunk": 26
+},
+{
+"w": "Those",
+"start": 31.34,
+"end": 31.4,
+"chunk": 27
+},
+{
+"w": "walls",
+"start": 31.4,
+"end": 31.7,
+"chunk": 27
+},
+{
+"w": "were",
+"start": 31.7,
+"end": 32.06,
+"chunk": 27
+},
+{
+"w": "never",
+"start": 32.06,
+"end": 32.3,
+"chunk": 27
+},
+{
+"w": "locked.",
+"start": 32.3,
+"end": 32.74,
+"chunk": 28
+},
+{
+"w": "Reality",
+"start": 33.2,
+"end": 33.38,
+"chunk": 29
+},
+{
+"w": "is",
+"start": 33.38,
+"end": 34.02,
+"chunk": 29
+},
+{
+"w": "your",
+"start": 34.02,
+"end": 34.26,
+"chunk": 29
+},
+{
+"w": "choice.",
+"start": 34.26,
+"end": 34.7,
+"chunk": 29
+},
+{
+"w": "Make",
+"start": 35.28,
+"end": 35.3,
+"chunk": 30
+},
+{
+"w": "yours.",
+"start": 35.3,
+"end": 35.64,
+"chunk": 30
+}
+]
+}

@@ -1,0 +1,476 @@
+{
+"beats": [
+{
+"start": 0.0,
+"end": 4.32
+},
+{
+"start": 4.98,
+"end": 6.42
+},
+{
+"start": 7.0,
+"end": 11.26
+},
+{
+"start": 11.94,
+"end": 13.92
+},
+{
+"start": 14.36,
+"end": 17.02
+},
+{
+"start": 17.56,
+"end": 23.44
+},
+{
+"start": 23.98,
+"end": 27.0
+},
+{
+"start": 27.4,
+"end": 30.22
+}
+],
+"words": [
+{
+"w": "Over",
+"start": 0.0,
+"end": 0.22,
+"chunk": 0
+},
+{
+"w": "500",
+"start": 0.22,
+"end": 0.6,
+"chunk": 0
+},
+{
+"w": ",000",
+"start": 0.6,
+"end": 1.56,
+"chunk": 0
+},
+{
+"w": "business",
+"start": 1.56,
+"end": 1.9,
+"chunk": 0
+},
+{
+"w": "applications",
+"start": 1.9,
+"end": 2.4,
+"chunk": 1
+},
+{
+"w": "were",
+"start": 2.4,
+"end": 2.84,
+"chunk": 1
+},
+{
+"w": "filed",
+"start": 2.84,
+"end": 3.12,
+"chunk": 1
+},
+{
+"w": "in",
+"start": 3.12,
+"end": 3.38,
+"chunk": 1
+},
+{
+"w": "October",
+"start": 3.38,
+"end": 3.64,
+"chunk": 2
+},
+{
+"w": "alone.",
+"start": 3.64,
+"end": 4.32,
+"chunk": 2
+},
+{
+"w": "Here's",
+"start": 4.98,
+"end": 5.3,
+"chunk": 3
+},
+{
+"w": "what",
+"start": 5.3,
+"end": 5.4,
+"chunk": 3
+},
+{
+"w": "those",
+"start": 5.4,
+"end": 5.56,
+"chunk": 3
+},
+{
+"w": "people",
+"start": 5.56,
+"end": 5.84,
+"chunk": 3
+},
+{
+"w": "figured",
+"start": 5.84,
+"end": 6.12,
+"chunk": 4
+},
+{
+"w": "out.",
+"start": 6.12,
+"end": 6.42,
+"chunk": 4
+},
+{
+"w": "An",
+"start": 7.0,
+"end": 7.02,
+"chunk": 5
+},
+{
+"w": "employee",
+"start": 7.02,
+"end": 7.36,
+"chunk": 5
+},
+{
+"w": "gets",
+"start": 7.36,
+"end": 7.84,
+"chunk": 5
+},
+{
+"w": "paid",
+"start": 7.84,
+"end": 8.18,
+"chunk": 5
+},
+{
+"w": "for",
+"start": 8.18,
+"end": 8.46,
+"chunk": 6
+},
+{
+"w": "time.",
+"start": 8.46,
+"end": 8.76,
+"chunk": 6
+},
+{
+"w": "An",
+"start": 9.4,
+"end": 9.44,
+"chunk": 7
+},
+{
+"w": "owner",
+"start": 9.44,
+"end": 9.74,
+"chunk": 7
+},
+{
+"w": "gets",
+"start": 9.74,
+"end": 10.22,
+"chunk": 7
+},
+{
+"w": "paid",
+"start": 10.22,
+"end": 10.56,
+"chunk": 7
+},
+{
+"w": "for",
+"start": 10.56,
+"end": 10.76,
+"chunk": 8
+},
+{
+"w": "outcomes.",
+"start": 10.76,
+"end": 11.26,
+"chunk": 8
+},
+{
+"w": "Everyone",
+"start": 11.94,
+"end": 12.2,
+"chunk": 9
+},
+{
+"w": "says",
+"start": 12.2,
+"end": 12.62,
+"chunk": 9
+},
+{
+"w": "work",
+"start": 12.62,
+"end": 13.08,
+"chunk": 9
+},
+{
+"w": "more",
+"start": 13.08,
+"end": 13.42,
+"chunk": 9
+},
+{
+"w": "hours,",
+"start": 13.42,
+"end": 13.92,
+"chunk": 10
+},
+{
+"w": "but",
+"start": 14.36,
+"end": 14.54,
+"chunk": 11
+},
+{
+"w": "hours",
+"start": 14.54,
+"end": 14.86,
+"chunk": 11
+},
+{
+"w": "run",
+"start": 14.86,
+"end": 15.14,
+"chunk": 11
+},
+{
+"w": "out.",
+"start": 15.14,
+"end": 15.5,
+"chunk": 11
+},
+{
+"w": "Own",
+"start": 16.0,
+"end": 16.12,
+"chunk": 12
+},
+{
+"w": "a",
+"start": 16.12,
+"end": 16.24,
+"chunk": 12
+},
+{
+"w": "piece",
+"start": 16.24,
+"end": 16.46,
+"chunk": 12
+},
+{
+"w": "instead,",
+"start": 16.46,
+"end": 17.02,
+"chunk": 12
+},
+{
+"w": "equity,",
+"start": 17.56,
+"end": 17.86,
+"chunk": 13
+},
+{
+"w": "something",
+"start": 18.44,
+"end": 18.86,
+"chunk": 14
+},
+{
+"w": "you",
+"start": 18.86,
+"end": 19.18,
+"chunk": 14
+},
+{
+"w": "made,",
+"start": 19.18,
+"end": 19.52,
+"chunk": 14
+},
+{
+"w": "an",
+"start": 19.88,
+"end": 20.1,
+"chunk": 15
+},
+{
+"w": "audience,",
+"start": 20.1,
+"end": 20.5,
+"chunk": 15
+},
+{
+"w": "things",
+"start": 21.1,
+"end": 21.26,
+"chunk": 16
+},
+{
+"w": "that",
+"start": 21.26,
+"end": 21.52,
+"chunk": 16
+},
+{
+"w": "can",
+"start": 21.52,
+"end": 21.66,
+"chunk": 16
+},
+{
+"w": "keep",
+"start": 21.66,
+"end": 21.9,
+"chunk": 16
+},
+{
+"w": "paying",
+"start": 21.9,
+"end": 22.28,
+"chunk": 17
+},
+{
+"w": "after",
+"start": 22.28,
+"end": 22.68,
+"chunk": 17
+},
+{
+"w": "you",
+"start": 22.68,
+"end": 23.02,
+"chunk": 17
+},
+{
+"w": "log",
+"start": 23.02,
+"end": 23.16,
+"chunk": 17
+},
+{
+"w": "off.",
+"start": 23.16,
+"end": 23.44,
+"chunk": 18
+},
+{
+"w": "Rent",
+"start": 23.98,
+"end": 24.04,
+"chunk": 19
+},
+{
+"w": "your",
+"start": 24.04,
+"end": 24.24,
+"chunk": 19
+},
+{
+"w": "time",
+"start": 24.24,
+"end": 24.5,
+"chunk": 19
+},
+{
+"w": "if",
+"start": 24.5,
+"end": 24.7,
+"chunk": 19
+},
+{
+"w": "you",
+"start": 24.7,
+"end": 24.86,
+"chunk": 20
+},
+{
+"w": "need",
+"start": 24.86,
+"end": 25.02,
+"chunk": 20
+},
+{
+"w": "to,",
+"start": 25.02,
+"end": 25.28,
+"chunk": 20
+},
+{
+"w": "but",
+"start": 25.56,
+"end": 25.72,
+"chunk": 21
+},
+{
+"w": "start",
+"start": 25.72,
+"end": 25.98,
+"chunk": 21
+},
+{
+"w": "owning",
+"start": 25.98,
+"end": 26.46,
+"chunk": 21
+},
+{
+"w": "something.",
+"start": 26.46,
+"end": 27.0,
+"chunk": 21
+},
+{
+"w": "Reality",
+"start": 27.4,
+"end": 27.68,
+"chunk": 22
+},
+{
+"w": "is",
+"start": 27.68,
+"end": 28.38,
+"chunk": 22
+},
+{
+"w": "your",
+"start": 28.38,
+"end": 28.64,
+"chunk": 22
+},
+{
+"w": "choice.",
+"start": 28.64,
+"end": 29.16,
+"chunk": 22
+},
+{
+"w": "Own",
+"start": 29.16,
+"end": 29.74,
+"chunk": 23
+},
+{
+"w": "something.",
+"start": 29.74,
+"end": 30.22,
+"chunk": 23
+}
+]
+}

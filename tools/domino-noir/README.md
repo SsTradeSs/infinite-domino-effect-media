@@ -183,6 +183,47 @@ positions within that scene's voice line.
 To add a scene, write `def sc_<name>(c, t, d, P, fx=None)` in `noir.py` above the registration loop. When
 `fx` is not None, append `(sound, time_s, gain)` events and return. Otherwise draw at scene time `t` (0..`d`).
 
+### 4b. The Reel cut (layer 3, `reel.py`): current reality.is.your.choice style, Dec 2026
+
+Samuel asked for the animation to go further toward the reference reels. The Reel cut changes the pacing,
+not the look:
+
+- **One continuous take.** Each video is one London DJ narration (`voices/takes/<key>.wav`). Pictures cut
+  under her words, so there are no silent gaps. Beat times come from `voices/align.py`.
+- **Beats, not scenes.** 8–13 beats a video, a new picture every 2–3 s. Each beat's `say` is the slice of
+  narration it sits under; joined together, the beats must equal the take (`python3 run_reel.py check all`).
+- **Words in the world.** Pills and ticking readouts carry the key words. The subtitle bar is off
+  (`ReelVideo.CAPTIONS = True` brings it back, word-timed from the take).
+- **Specs:** `specs_reel.py` → `B(type, say, **P)`; render with `python3 run_reel.py render <key>` → `out/reel/<key>.mp4`.
+
+New scenes (all Noir and Blueprint scenes still work inside a Reel):
+
+| type | Shows | Key params |
+|---|---|---|
+| `stat` | Big ticking readout over the hero holding a prop | `label, frm, to, pre, suf, dec, col, pill, sub, prop, hero, source, done` |
+| `gauge` | Semicircle meter, needle swings (red→green) | `title, left, right, frm, to (0..1), marks, mark, marks_label, colour, swing` |
+| `ring` | Progress ring with % readout | `title, label, frm, to, target, prop, col` |
+| `desk` | Seated worker at a monitor; camera pushes into the screen | `screen=dict(kind number/bar/type/rows/text/chart, …), zoom, pill, window` |
+| `desks` | Two floors of six workers; all but one fade | `pill, fade, keep, counter` |
+| `dash` | Phone dashboard: header, ticking total, order cards slide in | `header, frm, to, sub, rows[(txt,val)], tag, source` |
+| `versus` | Split screen, two lives side by side | `left/right = dict(tag, frm/to or value, sub, prop, lit, at, col), title` |
+| `windows` | Two browser windows (locked vs shop) over two people + year slider | `years, left/right = dict(kind lock/tiles/text, …)` |
+| `flip` | Flip-clock digits/letters | `frm, to, sub, side, prop, flip` |
+| `cycle` | Sun/moon orbit the hero; ×N counter | `label, n, bubble, pill` |
+| `years` | Year (or day) timeline; the same thought bubble repeats | `years, bubble, walk, stop, pill, counter_label` |
+| `tracer` | Two nodes joined by a sparkle tracer; checkboxes; battery | `left, right, right_label, checks, battery=(from,to,label), link` |
+| `goal` | Hero, dotted arc of coins, prize on a pedestal, optional pole + notes | `prize, progress, pole, note_l, note_r` |
+| `pick` | Crowd grid; a coin arcs to the one buyer; counter | `label, frm, to, suf, pill, fly, target` |
+| `gears` | Hero inside turning gears, icons wired to its hands | `pill, spokes[icons]` |
+| `loop` | Rat-race loop vs a staircase | `left_tag, right_tag, left_sub, right_sub, climb` |
+| `magnet` | Magnet pulls coins off the ground | `label, sub, pull` |
+| `notify` | Phone on a stand pinging; badge count | `pill, n, icon` |
+| `couch` | Armchair under string lights (comfort, waiting) | `pill, label, frm, to` |
+| `word` | Big punchline over the hero | `lines, col, pill` |
+
+Extra icons (`ico`): box, check, xbox, lock, battery, brain, bubble, clock, gear, crown, rocket, dollar,
+laptop, mask, book, watch, cap, star, target, camera, eye (plus all `icon()` names).
+
 ---
 
 ## 5. reality.is.your.choice — channel playbook

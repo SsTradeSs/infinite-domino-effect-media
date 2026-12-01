@@ -1,0 +1,502 @@
+{
+"beats": [
+{
+"start": 0.0,
+"end": 2.6
+},
+{
+"start": 3.1,
+"end": 5.02
+},
+{
+"start": 5.66,
+"end": 7.04
+},
+{
+"start": 7.6,
+"end": 9.18
+},
+{
+"start": 9.62,
+"end": 14.68
+},
+{
+"start": 15.66,
+"end": 17.18
+},
+{
+"start": 17.88,
+"end": 20.7
+},
+{
+"start": 21.34,
+"end": 25.3
+},
+{
+"start": 25.76,
+"end": 27.98
+},
+{
+"start": 28.48,
+"end": 31.12
+}
+],
+"words": [
+{
+"w": "Law",
+"start": 0.0,
+"end": 0.18,
+"chunk": 0
+},
+{
+"w": "28",
+"start": 0.18,
+"end": 0.68,
+"chunk": 0
+},
+{
+"w": "of",
+"start": 0.68,
+"end": 1.12,
+"chunk": 0
+},
+{
+"w": "the",
+"start": 1.12,
+"end": 1.24,
+"chunk": 0
+},
+{
+"w": "48",
+"start": 1.24,
+"end": 1.62,
+"chunk": 1
+},
+{
+"w": "Laws",
+"start": 1.62,
+"end": 2.0,
+"chunk": 1
+},
+{
+"w": "of",
+"start": 2.0,
+"end": 2.24,
+"chunk": 1
+},
+{
+"w": "Power.",
+"start": 2.24,
+"end": 2.6,
+"chunk": 1
+},
+{
+"w": "Enter",
+"start": 3.1,
+"end": 3.44,
+"chunk": 2
+},
+{
+"w": "action",
+"start": 3.44,
+"end": 3.82,
+"chunk": 2
+},
+{
+"w": "with",
+"start": 3.82,
+"end": 4.36,
+"chunk": 2
+},
+{
+"w": "boldness.",
+"start": 4.36,
+"end": 5.02,
+"chunk": 2
+},
+{
+"w": "Here's",
+"start": 5.66,
+"end": 5.96,
+"chunk": 3
+},
+{
+"w": "what",
+"start": 5.96,
+"end": 6.04,
+"chunk": 3
+},
+{
+"w": "it",
+"start": 6.04,
+"end": 6.16,
+"chunk": 3
+},
+{
+"w": "means",
+"start": 6.16,
+"end": 6.32,
+"chunk": 3
+},
+{
+"w": "for",
+"start": 6.32,
+"end": 6.6,
+"chunk": 4
+},
+{
+"w": "your",
+"start": 6.6,
+"end": 6.74,
+"chunk": 4
+},
+{
+"w": "money.",
+"start": 6.74,
+"end": 7.04,
+"chunk": 4
+},
+{
+"w": "Hesitating",
+"start": 7.6,
+"end": 8.12,
+"chunk": 5
+},
+{
+"w": "feels",
+"start": 8.12,
+"end": 8.62,
+"chunk": 5
+},
+{
+"w": "safe,",
+"start": 8.62,
+"end": 9.18,
+"chunk": 5
+},
+{
+"w": "but",
+"start": 9.62,
+"end": 9.78,
+"chunk": 6
+},
+{
+"w": "every",
+"start": 9.78,
+"end": 10.1,
+"chunk": 6
+},
+{
+"w": "week",
+"start": 10.1,
+"end": 10.38,
+"chunk": 6
+},
+{
+"w": "you",
+"start": 10.38,
+"end": 10.56,
+"chunk": 6
+},
+{
+"w": "wait,",
+"start": 10.56,
+"end": 10.82,
+"chunk": 7
+},
+{
+"w": "you",
+"start": 11.18,
+"end": 11.32,
+"chunk": 8
+},
+{
+"w": "pay",
+"start": 11.32,
+"end": 11.5,
+"chunk": 8
+},
+{
+"w": "for",
+"start": 11.5,
+"end": 11.72,
+"chunk": 8
+},
+{
+"w": "it",
+"start": 11.72,
+"end": 11.8,
+"chunk": 8
+},
+{
+"w": "twice.",
+"start": 11.8,
+"end": 12.08,
+"chunk": 9
+},
+{
+"w": "Once",
+"start": 12.7,
+"end": 12.82,
+"chunk": 10
+},
+{
+"w": "in",
+"start": 12.82,
+"end": 13.06,
+"chunk": 10
+},
+{
+"w": "time,",
+"start": 13.06,
+"end": 13.36,
+"chunk": 10
+},
+{
+"w": "once",
+"start": 13.84,
+"end": 14.06,
+"chunk": 11
+},
+{
+"w": "in",
+"start": 14.06,
+"end": 14.3,
+"chunk": 11
+},
+{
+"w": "nerve.",
+"start": 14.3,
+"end": 14.68,
+"chunk": 11
+},
+{
+"w": "Everyone",
+"start": 15.66,
+"end": 15.66,
+"chunk": 12
+},
+{
+"w": "says,",
+"start": 15.66,
+"end": 16.02,
+"chunk": 12
+},
+{
+"w": "wait",
+"start": 16.44,
+"end": 16.5,
+"chunk": 13
+},
+{
+"w": "till",
+"start": 16.5,
+"end": 16.76,
+"chunk": 13
+},
+{
+"w": "you're",
+"start": 16.76,
+"end": 16.9,
+"chunk": 13
+},
+{
+"w": "ready.",
+"start": 16.9,
+"end": 17.18,
+"chunk": 13
+},
+{
+"w": "Pick",
+"start": 17.88,
+"end": 17.88,
+"chunk": 14
+},
+{
+"w": "the",
+"start": 17.88,
+"end": 18.8,
+"chunk": 14
+},
+{
+"w": "date",
+"start": 18.8,
+"end": 18.94,
+"chunk": 14
+},
+{
+"w": "first,",
+"start": 18.94,
+"end": 19.36,
+"chunk": 14
+},
+{
+"w": "then",
+"start": 19.86,
+"end": 20.12,
+"chunk": 15
+},
+{
+"w": "get",
+"start": 20.12,
+"end": 20.4,
+"chunk": 15
+},
+{
+"w": "ready.",
+"start": 20.4,
+"end": 20.7,
+"chunk": 15
+},
+{
+"w": "Name",
+"start": 21.34,
+"end": 21.36,
+"chunk": 16
+},
+{
+"w": "the",
+"start": 21.36,
+"end": 21.6,
+"chunk": 16
+},
+{
+"w": "date,",
+"start": 21.6,
+"end": 21.78,
+"chunk": 16
+},
+{
+"w": "tell",
+"start": 22.38,
+"end": 22.38,
+"chunk": 17
+},
+{
+"w": "one",
+"start": 22.38,
+"end": 22.72,
+"chunk": 17
+},
+{
+"w": "person,",
+"start": 22.72,
+"end": 23.18,
+"chunk": 17
+},
+{
+"w": "show",
+"start": 23.62,
+"end": 23.9,
+"chunk": 18
+},
+{
+"w": "up,",
+"start": 23.9,
+"end": 24.16,
+"chunk": 18
+},
+{
+"w": "go",
+"start": 24.48,
+"end": 24.6,
+"chunk": 19
+},
+{
+"w": "all",
+"start": 24.6,
+"end": 25.04,
+"chunk": 19
+},
+{
+"w": "in.",
+"start": 25.04,
+"end": 25.3,
+"chunk": 19
+},
+{
+"w": "Half",
+"start": 25.76,
+"end": 25.94,
+"chunk": 20
+},
+{
+"w": "-hearted",
+"start": 25.94,
+"end": 26.18,
+"chunk": 20
+},
+{
+"w": "moves",
+"start": 26.18,
+"end": 26.54,
+"chunk": 20
+},
+{
+"w": "get",
+"start": 26.54,
+"end": 26.94,
+"chunk": 20
+},
+{
+"w": "half",
+"start": 26.94,
+"end": 27.22,
+"chunk": 21
+},
+{
+"w": "-hearted",
+"start": 27.22,
+"end": 27.58,
+"chunk": 21
+},
+{
+"w": "results.",
+"start": 27.58,
+"end": 27.98,
+"chunk": 21
+},
+{
+"w": "Reality",
+"start": 28.48,
+"end": 28.88,
+"chunk": 22
+},
+{
+"w": "is",
+"start": 28.88,
+"end": 29.42,
+"chunk": 22
+},
+{
+"w": "your",
+"start": 29.42,
+"end": 29.7,
+"chunk": 22
+},
+{
+"w": "choice.",
+"start": 29.7,
+"end": 30.1,
+"chunk": 22
+},
+{
+"w": "Go",
+"start": 30.68,
+"end": 30.7,
+"chunk": 23
+},
+{
+"w": "in",
+"start": 30.7,
+"end": 30.88,
+"chunk": 23
+},
+{
+"w": "bold.",
+"start": 30.88,
+"end": 31.12,
+"chunk": 23
+}
+]
+}

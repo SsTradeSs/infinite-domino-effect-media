@@ -1,0 +1,458 @@
+{
+"beats": [
+{
+"start": 0.0,
+"end": 2.5
+},
+{
+"start": 3.16,
+"end": 4.94
+},
+{
+"start": 5.14,
+"end": 10.82
+},
+{
+"start": 11.44,
+"end": 14.12
+},
+{
+"start": 14.7,
+"end": 17.76
+},
+{
+"start": 18.62,
+"end": 24.36
+},
+{
+"start": 25.2,
+"end": 27.54
+},
+{
+"start": 27.54,
+"end": 30.64
+}
+],
+"words": [
+{
+"w": "Halfway",
+"start": 0.0,
+"end": 0.4,
+"chunk": 0
+},
+{
+"w": "to",
+"start": 0.4,
+"end": 0.58,
+"chunk": 0
+},
+{
+"w": "a",
+"start": 0.58,
+"end": 0.7,
+"chunk": 0
+},
+{
+"w": "goal",
+"start": 0.7,
+"end": 0.9,
+"chunk": 0
+},
+{
+"w": "is",
+"start": 0.9,
+"end": 1.22,
+"chunk": 1
+},
+{
+"w": "where",
+"start": 1.22,
+"end": 1.4,
+"chunk": 1
+},
+{
+"w": "motivation",
+"start": 1.4,
+"end": 1.82,
+"chunk": 1
+},
+{
+"w": "dips.",
+"start": 1.82,
+"end": 2.5,
+"chunk": 1
+},
+{
+"w": "Psychologists",
+"start": 3.16,
+"end": 3.66,
+"chunk": 2
+},
+{
+"w": "literally",
+"start": 3.66,
+"end": 4.08,
+"chunk": 2
+},
+{
+"w": "measured",
+"start": 4.08,
+"end": 4.66,
+"chunk": 2
+},
+{
+"w": "it,",
+"start": 4.66,
+"end": 4.94,
+"chunk": 2
+},
+{
+"w": "why?",
+"start": 5.14,
+"end": 5.54,
+"chunk": 3
+},
+{
+"w": "Cause",
+"start": 6.1,
+"end": 6.26,
+"chunk": 4
+},
+{
+"w": "the",
+"start": 6.26,
+"end": 6.42,
+"chunk": 4
+},
+{
+"w": "start",
+"start": 6.42,
+"end": 6.7,
+"chunk": 4
+},
+{
+"w": "feels",
+"start": 6.7,
+"end": 7.12,
+"chunk": 4
+},
+{
+"w": "miles",
+"start": 7.12,
+"end": 7.5,
+"chunk": 5
+},
+{
+"w": "behind",
+"start": 7.5,
+"end": 7.98,
+"chunk": 5
+},
+{
+"w": "you",
+"start": 7.98,
+"end": 8.38,
+"chunk": 5
+},
+{
+"w": "and",
+"start": 8.38,
+"end": 8.78,
+"chunk": 5
+},
+{
+"w": "the",
+"start": 8.78,
+"end": 8.88,
+"chunk": 6
+},
+{
+"w": "finish",
+"start": 8.88,
+"end": 9.24,
+"chunk": 6
+},
+{
+"w": "still",
+"start": 9.24,
+"end": 9.56,
+"chunk": 6
+},
+{
+"w": "feels",
+"start": 9.56,
+"end": 10.02,
+"chunk": 6
+},
+{
+"w": "miles",
+"start": 10.02,
+"end": 10.32,
+"chunk": 7
+},
+{
+"w": "away.",
+"start": 10.32,
+"end": 10.82,
+"chunk": 7
+},
+{
+"w": "Everyone",
+"start": 11.44,
+"end": 11.78,
+"chunk": 8
+},
+{
+"w": "says,",
+"start": 11.78,
+"end": 12.14,
+"chunk": 8
+},
+{
+"w": "just",
+"start": 12.64,
+"end": 12.64,
+"chunk": 9
+},
+{
+"w": "push",
+"start": 12.64,
+"end": 12.86,
+"chunk": 9
+},
+{
+"w": "through,",
+"start": 12.86,
+"end": 13.2,
+"chunk": 9
+},
+{
+"w": "nah.",
+"start": 13.78,
+"end": 14.12,
+"chunk": 10
+},
+{
+"w": "Shrink",
+"start": 14.7,
+"end": 14.94,
+"chunk": 11
+},
+{
+"w": "the",
+"start": 14.94,
+"end": 15.16,
+"chunk": 11
+},
+{
+"w": "next",
+"start": 15.16,
+"end": 15.36,
+"chunk": 11
+},
+{
+"w": "target",
+"start": 15.36,
+"end": 15.8,
+"chunk": 11
+},
+{
+"w": "so",
+"start": 15.8,
+"end": 16.2,
+"chunk": 12
+},
+{
+"w": "every",
+"start": 16.2,
+"end": 16.58,
+"chunk": 12
+},
+{
+"w": "step",
+"start": 16.58,
+"end": 16.96,
+"chunk": 12
+},
+{
+"w": "feels",
+"start": 16.96,
+"end": 17.26,
+"chunk": 12
+},
+{
+"w": "big",
+"start": 17.26,
+"end": 17.56,
+"chunk": 13
+},
+{
+"w": "again.",
+"start": 17.56,
+"end": 17.76,
+"chunk": 13
+},
+{
+"w": "Next",
+"start": 18.62,
+"end": 18.62,
+"chunk": 14
+},
+{
+"w": "10",
+"start": 18.62,
+"end": 18.98,
+"chunk": 14
+},
+{
+"w": "pages,",
+"start": 18.98,
+"end": 19.24,
+"chunk": 14
+},
+{
+"w": "next",
+"start": 20.0,
+"end": 20.06,
+"chunk": 15
+},
+{
+"w": "five",
+"start": 20.06,
+"end": 20.38,
+"chunk": 15
+},
+{
+"w": "clients,",
+"start": 20.38,
+"end": 20.62,
+"chunk": 15
+},
+{
+"w": "next",
+"start": 21.44,
+"end": 21.52,
+"chunk": 16
+},
+{
+"w": "one",
+"start": 21.52,
+"end": 21.96,
+"chunk": 16
+},
+{
+"w": "week.",
+"start": 21.96,
+"end": 22.32,
+"chunk": 16
+},
+{
+"w": "Win",
+"start": 23.12,
+"end": 23.14,
+"chunk": 17
+},
+{
+"w": "small,",
+"start": 23.14,
+"end": 23.42,
+"chunk": 17
+},
+{
+"w": "win",
+"start": 23.82,
+"end": 24.06,
+"chunk": 18
+},
+{
+"w": "often.",
+"start": 24.06,
+"end": 24.36,
+"chunk": 18
+},
+{
+"w": "The",
+"start": 25.2,
+"end": 25.22,
+"chunk": 19
+},
+{
+"w": "middle",
+"start": 25.22,
+"end": 25.4,
+"chunk": 19
+},
+{
+"w": "isn't",
+"start": 25.4,
+"end": 25.78,
+"chunk": 19
+},
+{
+"w": "failing,",
+"start": 25.78,
+"end": 26.08,
+"chunk": 19
+},
+{
+"w": "it's",
+"start": 26.56,
+"end": 26.84,
+"chunk": 20
+},
+{
+"w": "just",
+"start": 26.84,
+"end": 26.98,
+"chunk": 20
+},
+{
+"w": "the",
+"start": 26.98,
+"end": 27.3,
+"chunk": 20
+},
+{
+"w": "middle.",
+"start": 27.3,
+"end": 27.54,
+"chunk": 20
+},
+{
+"w": "Reality",
+"start": 27.54,
+"end": 28.28,
+"chunk": 21
+},
+{
+"w": "is",
+"start": 28.28,
+"end": 28.88,
+"chunk": 21
+},
+{
+"w": "your",
+"start": 28.88,
+"end": 29.12,
+"chunk": 21
+},
+{
+"w": "choice,",
+"start": 29.12,
+"end": 29.54,
+"chunk": 21
+},
+{
+"w": "keep",
+"start": 30.0,
+"end": 30.2,
+"chunk": 22
+},
+{
+"w": "going.",
+"start": 30.2,
+"end": 30.64,
+"chunk": 22
+}
+]
+}

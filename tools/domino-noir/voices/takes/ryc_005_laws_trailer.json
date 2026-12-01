@@ -1,0 +1,546 @@
+{
+"beats": [
+{
+"start": 0.0,
+"end": 2.1
+},
+{
+"start": 2.66,
+"end": 5.82
+},
+{
+"start": 6.64,
+"end": 12.06
+},
+{
+"start": 12.9,
+"end": 14.06
+},
+{
+"start": 14.88,
+"end": 19.26
+},
+{
+"start": 20.0,
+"end": 25.32
+},
+{
+"start": 26.12,
+"end": 27.76
+},
+{
+"start": 28.26,
+"end": 30.06
+},
+{
+"start": 30.54,
+"end": 33.06
+}
+],
+"words": [
+{
+"w": "There's",
+"start": 0.0,
+"end": 0.22,
+"chunk": 0
+},
+{
+"w": "a",
+"start": 0.22,
+"end": 0.3,
+"chunk": 0
+},
+{
+"w": "book",
+"start": 0.3,
+"end": 0.52,
+"chunk": 0
+},
+{
+"w": "with",
+"start": 0.52,
+"end": 0.76,
+"chunk": 0
+},
+{
+"w": "48",
+"start": 0.76,
+"end": 1.26,
+"chunk": 1
+},
+{
+"w": "laws",
+"start": 1.26,
+"end": 1.66,
+"chunk": 1
+},
+{
+"w": "of",
+"start": 1.66,
+"end": 1.86,
+"chunk": 1
+},
+{
+"w": "power,",
+"start": 1.86,
+"end": 2.1,
+"chunk": 1
+},
+{
+"w": "and",
+"start": 2.66,
+"end": 2.7,
+"chunk": 2
+},
+{
+"w": "most",
+"start": 2.7,
+"end": 3.0,
+"chunk": 2
+},
+{
+"w": "people",
+"start": 3.0,
+"end": 3.32,
+"chunk": 2
+},
+{
+"w": "use",
+"start": 3.32,
+"end": 3.6,
+"chunk": 2
+},
+{
+"w": "it",
+"start": 3.6,
+"end": 3.76,
+"chunk": 3
+},
+{
+"w": "to",
+"start": 3.76,
+"end": 3.9,
+"chunk": 3
+},
+{
+"w": "mess",
+"start": 3.9,
+"end": 4.18,
+"chunk": 3
+},
+{
+"w": "with",
+"start": 4.18,
+"end": 4.4,
+"chunk": 3
+},
+{
+"w": "each",
+"start": 4.4,
+"end": 4.56,
+"chunk": 4
+},
+{
+"w": "other.",
+"start": 4.56,
+"end": 4.86,
+"chunk": 4
+},
+{
+"w": "Boring.",
+"start": 5.3,
+"end": 5.82,
+"chunk": 5
+},
+{
+"w": "Playing",
+"start": 6.64,
+"end": 6.82,
+"chunk": 6
+},
+{
+"w": "mind",
+"start": 6.82,
+"end": 7.1,
+"chunk": 6
+},
+{
+"w": "games",
+"start": 7.1,
+"end": 7.38,
+"chunk": 6
+},
+{
+"w": "on",
+"start": 7.38,
+"end": 7.62,
+"chunk": 6
+},
+{
+"w": "your",
+"start": 7.62,
+"end": 7.74,
+"chunk": 7
+},
+{
+"w": "mates",
+"start": 7.74,
+"end": 7.98,
+"chunk": 7
+},
+{
+"w": "keeps",
+"start": 7.98,
+"end": 8.32,
+"chunk": 7
+},
+{
+"w": "you",
+"start": 8.32,
+"end": 8.56,
+"chunk": 7
+},
+{
+"w": "small.",
+"start": 8.56,
+"end": 8.98,
+"chunk": 8
+},
+{
+"w": "Same",
+"start": 9.72,
+"end": 9.72,
+"chunk": 9
+},
+{
+"w": "circle,",
+"start": 9.72,
+"end": 10.14,
+"chunk": 9
+},
+{
+"w": "same",
+"start": 10.58,
+"end": 10.74,
+"chunk": 10
+},
+{
+"w": "money,",
+"start": 10.74,
+"end": 11.14,
+"chunk": 10
+},
+{
+"w": "same",
+"start": 11.44,
+"end": 11.66,
+"chunk": 11
+},
+{
+"w": "drama.",
+"start": 11.66,
+"end": 12.06,
+"chunk": 11
+},
+{
+"w": "So",
+"start": 12.9,
+"end": 12.92,
+"chunk": 12
+},
+{
+"w": "forget",
+"start": 12.92,
+"end": 13.1,
+"chunk": 12
+},
+{
+"w": "dark",
+"start": 13.1,
+"end": 13.64,
+"chunk": 12
+},
+{
+"w": "psychology.",
+"start": 13.64,
+"end": 14.06,
+"chunk": 12
+},
+{
+"w": "Use",
+"start": 14.88,
+"end": 14.96,
+"chunk": 13
+},
+{
+"w": "the",
+"start": 14.96,
+"end": 15.14,
+"chunk": 13
+},
+{
+"w": "laws",
+"start": 15.14,
+"end": 15.38,
+"chunk": 13
+},
+{
+"w": "on",
+"start": 15.38,
+"end": 15.64,
+"chunk": 13
+},
+{
+"w": "the",
+"start": 15.64,
+"end": 15.74,
+"chunk": 14
+},
+{
+"w": "market.",
+"start": 15.74,
+"end": 16.2,
+"chunk": 14
+},
+{
+"w": "Your",
+"start": 16.88,
+"end": 16.94,
+"chunk": 15
+},
+{
+"w": "prices,",
+"start": 16.94,
+"end": 17.28,
+"chunk": 15
+},
+{
+"w": "your",
+"start": 17.8,
+"end": 17.98,
+"chunk": 16
+},
+{
+"w": "pitch,",
+"start": 17.98,
+"end": 18.26,
+"chunk": 16
+},
+{
+"w": "your",
+"start": 18.7,
+"end": 18.88,
+"chunk": 17
+},
+{
+"w": "career.",
+"start": 18.88,
+"end": 19.26,
+"chunk": 17
+},
+{
+"w": "Say",
+"start": 20.0,
+"end": 20.04,
+"chunk": 18
+},
+{
+"w": "less",
+"start": 20.04,
+"end": 20.36,
+"chunk": 18
+},
+{
+"w": "when",
+"start": 20.36,
+"end": 20.66,
+"chunk": 18
+},
+{
+"w": "you",
+"start": 20.66,
+"end": 20.78,
+"chunk": 18
+},
+{
+"w": "negotiate.",
+"start": 20.78,
+"end": 21.1,
+"chunk": 19
+},
+{
+"w": "Act",
+"start": 21.98,
+"end": 21.98,
+"chunk": 20
+},
+{
+"w": "boldly.",
+"start": 21.98,
+"end": 22.38,
+"chunk": 20
+},
+{
+"w": "Plan",
+"start": 23.12,
+"end": 23.16,
+"chunk": 21
+},
+{
+"w": "to",
+"start": 23.16,
+"end": 23.48,
+"chunk": 21
+},
+{
+"w": "the",
+"start": 23.48,
+"end": 23.6,
+"chunk": 21
+},
+{
+"w": "end.",
+"start": 23.6,
+"end": 23.82,
+"chunk": 21
+},
+{
+"w": "Know",
+"start": 24.56,
+"end": 24.56,
+"chunk": 22
+},
+{
+"w": "when",
+"start": 24.56,
+"end": 24.86,
+"chunk": 22
+},
+{
+"w": "to",
+"start": 24.86,
+"end": 25.04,
+"chunk": 22
+},
+{
+"w": "stop.",
+"start": 25.04,
+"end": 25.32,
+"chunk": 22
+},
+{
+"w": "New",
+"start": 26.12,
+"end": 26.12,
+"chunk": 23
+},
+{
+"w": "series.",
+"start": 26.12,
+"end": 26.4,
+"chunk": 23
+},
+{
+"w": "One",
+"start": 26.4,
+"end": 27.16,
+"chunk": 24
+},
+{
+"w": "nor",
+"start": 27.16,
+"end": 27.38,
+"chunk": 24
+},
+{
+"w": "a",
+"start": 27.38,
+"end": 27.56,
+"chunk": 24
+},
+{
+"w": "week.",
+"start": 27.56,
+"end": 27.76,
+"chunk": 24
+},
+{
+"w": "Used",
+"start": 28.26,
+"end": 28.38,
+"chunk": 25
+},
+{
+"w": "on",
+"start": 28.38,
+"end": 28.56,
+"chunk": 25
+},
+{
+"w": "money,",
+"start": 28.56,
+"end": 28.84,
+"chunk": 25
+},
+{
+"w": "not",
+"start": 29.22,
+"end": 29.5,
+"chunk": 26
+},
+{
+"w": "on",
+"start": 29.5,
+"end": 29.7,
+"chunk": 26
+},
+{
+"w": "people.",
+"start": 29.7,
+"end": 30.06,
+"chunk": 26
+},
+{
+"w": "Reality",
+"start": 30.54,
+"end": 30.9,
+"chunk": 27
+},
+{
+"w": "is",
+"start": 30.9,
+"end": 31.4,
+"chunk": 27
+},
+{
+"w": "your",
+"start": 31.4,
+"end": 31.66,
+"chunk": 27
+},
+{
+"w": "choice.",
+"start": 31.66,
+"end": 32.04,
+"chunk": 27
+},
+{
+"w": "Play",
+"start": 32.64,
+"end": 32.66,
+"chunk": 28
+},
+{
+"w": "it",
+"start": 32.66,
+"end": 32.82,
+"chunk": 28
+},
+{
+"w": "smarter.",
+"start": 32.82,
+"end": 33.06,
+"chunk": 28
+}
+]
+}

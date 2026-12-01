@@ -1,0 +1,458 @@
+{
+"beats": [
+{
+"start": 0.92,
+"end": 4.08
+},
+{
+"start": 4.6,
+"end": 6.78
+},
+{
+"start": 7.52,
+"end": 9.86
+},
+{
+"start": 10.68,
+"end": 13.46
+},
+{
+"start": 14.06,
+"end": 16.44
+},
+{
+"start": 17.18,
+"end": 20.94
+},
+{
+"start": 21.64,
+"end": 23.7
+},
+{
+"start": 24.54,
+"end": 26.84
+}
+],
+"words": [
+{
+"w": "42",
+"start": 0.0,
+"end": 0.3,
+"chunk": 0
+},
+{
+"w": "of",
+"start": 0.92,
+"end": 1.14,
+"chunk": 0
+},
+{
+"w": "adults",
+"start": 1.14,
+"end": 1.52,
+"chunk": 0
+},
+{
+"w": "are",
+"start": 1.52,
+"end": 1.76,
+"chunk": 0
+},
+{
+"w": "worried",
+"start": 1.76,
+"end": 2.14,
+"chunk": 1
+},
+{
+"w": "about",
+"start": 2.14,
+"end": 2.38,
+"chunk": 1
+},
+{
+"w": "finding",
+"start": 2.38,
+"end": 2.82,
+"chunk": 1
+},
+{
+"w": "or",
+"start": 2.82,
+"end": 3.22,
+"chunk": 1
+},
+{
+"w": "keeping",
+"start": 3.22,
+"end": 3.58,
+"chunk": 2
+},
+{
+"w": "a",
+"start": 3.58,
+"end": 3.82,
+"chunk": 2
+},
+{
+"w": "job.",
+"start": 3.82,
+"end": 4.08,
+"chunk": 2
+},
+{
+"w": "And",
+"start": 4.6,
+"end": 4.64,
+"chunk": 3
+},
+{
+"w": "that",
+"start": 4.64,
+"end": 4.78,
+"chunk": 3
+},
+{
+"w": "fear?",
+"start": 4.78,
+"end": 5.06,
+"chunk": 3
+},
+{
+"w": "It's",
+"start": 5.72,
+"end": 5.78,
+"chunk": 4
+},
+{
+"w": "why",
+"start": 5.78,
+"end": 5.92,
+"chunk": 4
+},
+{
+"w": "people",
+"start": 5.92,
+"end": 6.2,
+"chunk": 4
+},
+{
+"w": "undercharge.",
+"start": 6.2,
+"end": 6.78,
+"chunk": 4
+},
+{
+"w": "You",
+"start": 7.52,
+"end": 7.58,
+"chunk": 5
+},
+{
+"w": "drop",
+"start": 7.58,
+"end": 7.76,
+"chunk": 5
+},
+{
+"w": "your",
+"start": 7.76,
+"end": 7.98,
+"chunk": 5
+},
+{
+"w": "price",
+"start": 7.98,
+"end": 8.3,
+"chunk": 5
+},
+{
+"w": "because",
+"start": 8.3,
+"end": 8.58,
+"chunk": 6
+},
+{
+"w": "you're",
+"start": 8.58,
+"end": 8.72,
+"chunk": 6
+},
+{
+"w": "scared",
+"start": 8.72,
+"end": 9.02,
+"chunk": 6
+},
+{
+"w": "they'll",
+"start": 9.02,
+"end": 9.36,
+"chunk": 6
+},
+{
+"w": "say",
+"start": 9.36,
+"end": 9.52,
+"chunk": 7
+},
+{
+"w": "no.",
+"start": 9.52,
+"end": 9.86,
+"chunk": 7
+},
+{
+"w": "Everyone",
+"start": 10.68,
+"end": 10.68,
+"chunk": 8
+},
+{
+"w": "says,",
+"start": 10.68,
+"end": 11.08,
+"chunk": 8
+},
+{
+"w": "wait",
+"start": 11.56,
+"end": 11.6,
+"chunk": 9
+},
+{
+"w": "till",
+"start": 11.6,
+"end": 11.88,
+"chunk": 9
+},
+{
+"w": "you",
+"start": 11.88,
+"end": 12.02,
+"chunk": 9
+},
+{
+"w": "feel",
+"start": 12.02,
+"end": 12.22,
+"chunk": 9
+},
+{
+"w": "worth",
+"start": 12.22,
+"end": 12.52,
+"chunk": 10
+},
+{
+"w": "it.",
+"start": 12.52,
+"end": 12.84,
+"chunk": 10
+},
+{
+"w": "Nah.",
+"start": 13.4,
+"end": 13.46,
+"chunk": 11
+},
+{
+"w": "Your",
+"start": 14.06,
+"end": 14.1,
+"chunk": 12
+},
+{
+"w": "price",
+"start": 14.1,
+"end": 14.46,
+"chunk": 12
+},
+{
+"w": "is",
+"start": 14.46,
+"end": 14.74,
+"chunk": 12
+},
+{
+"w": "a",
+"start": 14.74,
+"end": 14.84,
+"chunk": 12
+},
+{
+"w": "decision,",
+"start": 14.84,
+"end": 15.2,
+"chunk": 13
+},
+{
+"w": "not",
+"start": 15.62,
+"end": 15.96,
+"chunk": 14
+},
+{
+"w": "a",
+"start": 15.96,
+"end": 16.18,
+"chunk": 14
+},
+{
+"w": "feeling.",
+"start": 16.18,
+"end": 16.44,
+"chunk": 14
+},
+{
+"w": "New",
+"start": 17.18,
+"end": 17.18,
+"chunk": 15
+},
+{
+"w": "client,",
+"start": 17.18,
+"end": 17.44,
+"chunk": 15
+},
+{
+"w": "new",
+"start": 17.94,
+"end": 18.06,
+"chunk": 16
+},
+{
+"w": "rate,",
+"start": 18.06,
+"end": 18.34,
+"chunk": 16
+},
+{
+"w": "say",
+"start": 18.78,
+"end": 19.0,
+"chunk": 17
+},
+{
+"w": "the",
+"start": 19.0,
+"end": 19.2,
+"chunk": 17
+},
+{
+"w": "number.",
+"start": 19.2,
+"end": 19.5,
+"chunk": 17
+},
+{
+"w": "Then",
+"start": 20.12,
+"end": 20.14,
+"chunk": 18
+},
+{
+"w": "stop",
+"start": 20.14,
+"end": 20.46,
+"chunk": 18
+},
+{
+"w": "talking.",
+"start": 20.46,
+"end": 20.94,
+"chunk": 18
+},
+{
+"w": "The",
+"start": 21.64,
+"end": 21.66,
+"chunk": 19
+},
+{
+"w": "people",
+"start": 21.66,
+"end": 21.94,
+"chunk": 19
+},
+{
+"w": "who",
+"start": 21.94,
+"end": 22.12,
+"chunk": 19
+},
+{
+"w": "value",
+"start": 22.12,
+"end": 22.36,
+"chunk": 19
+},
+{
+"w": "you",
+"start": 22.36,
+"end": 22.7,
+"chunk": 20
+},
+{
+"w": "won't",
+"start": 22.7,
+"end": 23.24,
+"chunk": 20
+},
+{
+"w": "even",
+"start": 23.24,
+"end": 23.4,
+"chunk": 20
+},
+{
+"w": "blink.",
+"start": 23.4,
+"end": 23.7,
+"chunk": 20
+},
+{
+"w": "Reality",
+"start": 24.54,
+"end": 24.54,
+"chunk": 21
+},
+{
+"w": "is",
+"start": 24.54,
+"end": 25.08,
+"chunk": 21
+},
+{
+"w": "your",
+"start": 25.08,
+"end": 25.32,
+"chunk": 21
+},
+{
+"w": "choice.",
+"start": 25.32,
+"end": 25.76,
+"chunk": 21
+},
+{
+"w": "Name",
+"start": 26.34,
+"end": 26.36,
+"chunk": 22
+},
+{
+"w": "your",
+"start": 26.36,
+"end": 26.58,
+"chunk": 22
+},
+{
+"w": "price.",
+"start": 26.58,
+"end": 26.84,
+"chunk": 22
+}
+]
+}

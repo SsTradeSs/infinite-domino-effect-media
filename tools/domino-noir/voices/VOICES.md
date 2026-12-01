@@ -1,35 +1,37 @@
-# House voices — reality.is.your.choice
+# House voice — reality.is.your.choice
 
-Both voices are original, AI-generated voices made on Higgsfield (Seed Audio 1.0, Dec 1 2026)
-from written descriptions. They are saved as custom voices in Samuel's Higgsfield account.
-They are not clones of any real actor or character.
+Every video is narrated by **RYC-London-DJ**: an original, AI-generated voice made on Higgsfield
+(Seed Audio 1.0, Dec 1 2026) from a written description and saved as a custom voice in Samuel's
+Higgsfield account. It is not a clone of any real person or character.
 
 | Voice | Higgsfield name | Use for | Reference take |
 |---|---|---|---|
-| London DJ | `RYC-London-DJ` | Morning Motion, hype/upbeat lines, Day One | `ryc_london_dj_reference.mp3` |
-| Narrator | `RYC-Narrator` | Power Hour, Long Game, The Laws, Autopilot | `ryc_narrator_reference.mp3` |
+| London DJ | `RYC-London-DJ` | **All videos** | `ryc_london_dj_reference.mp3` |
+| ~~Narrator~~ | `RYC-Narrator` | Retired Dec 1 2026 (Samuel didn't like it). Kept only for reference. | `ryc_narrator_reference.mp3` |
 
-## Making a line
+## Voicing a video (one call per video)
 
-1. higgsfield.ai → Audio → Text to Speech → pick the voice from the voice picker.
-2. Model: **ElevenLabs v4** (best match to the saved voice, about 0.7–0.9 credits a line).
-   Qwen Audio 3.0 TTS is cheaper (about 0.1) but drifts further from the original.
-3. Write the line in the character's style (below), generate, download the MP3.
-4. Polish: `python3 voice_polish.py dj raw.mp3 out.wav` or `python3 voice_polish.py narrator raw.mp3 out.wav`.
-   The saved narrator voice comes out higher than the original take, so the script pitches it down
-   3 semitones by default (`--semitones`) and adds the rasp layer (`--grit`).
+1. higgsfield.ai → Audio → Text to Speech → voice picker → `RYC-London-DJ`.
+2. Model: **ElevenLabs v4** (about 2–3 credits for a whole 30–45 s script).
+3. Paste the video's `say` lines joined with spaces, generate, and download the MP3
+   (the Higgsfield connector's `show_generations` lists the cloudfront URLs, newest first).
+4. **Reel cut (current house style):** time the whole take against the beats:
+   `python3 voices/align.py specs_reel <key> raw.mp3`
+   This polishes the take, saves it as `voices/takes/<key>.wav`, and writes `voices/takes/<key>.json`
+   with each beat's start/end from faster-whisper word timestamps. Read the printed transcript per beat.
+   Then `python3 run_reel.py render <key>` → `out/reel/<key>.mp4`.
+5. Older scene-per-sentence cut (layer 2): `python3 voices/make_lines.py specs_reality <key> dj raw.mp3`
+   splits the take into `voices/lines/<key>/vo<i>.wav`, used by `python3 run.py specs_reality render <key>`.
 
-## Writing for each voice
+## Writing for her
 
-**London DJ** — fast, bright, cheeky London radio host. Short hype bursts, contractions and slang
-("you lot", "right", "lemme", "let's get it"), second person, a quick laugh (`[laughs]` works on
-ElevenLabs v4). Motivating, never cringe; energy from rhythm, not shouting.
-
-**Narrator** — ancient strategist. Calm dominance, slow, long pauses (`...`). Formal: no contractions,
-no slang. Declarative statements, parallel structure, universal terms ("the world", "reality").
-Imperatives delivered calmly. Example: "The crowd does not choose its path. It inherits one."
+Fast, bright, cheeky London radio host. Short hype bursts, contractions and slang
+("right, you lot", "nah", "mate", "yeah?"), second person. Motivating, never cringe; energy comes
+from rhythm, not shouting. About 70–110 words a video, 8–13 beats (a new picture every 2–3 s), four steps
+(stakes → big question → head fake → re-hook). Numbers are spelled out in `say` and shown as digits
+in `cap`.
 
 ## Mix
 
-Voice is normalised to −16 LUFS by the polish script; keep the music bed about 12 dB under it.
-No reverb on either voice.
+The polish script caps pauses at 0.5 s, EQs, de-esses, compresses and normalises to −16 LUFS.
+No reverb. Keep any music bed about 12 dB under the voice.
