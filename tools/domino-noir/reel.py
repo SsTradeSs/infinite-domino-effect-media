@@ -708,6 +708,7 @@ for _k, _v in list(globals().items()):
 class ReelVideo(NoirVideo):
     """One continuous take; beats cut on her words. voices/takes/<key>.wav + <key>.json (from voices/align.py)."""
     CAPTIONS = False
+    MUSIC = False   # Samuel adds Instagram's own audio when he posts; voice + sound effects only
     TR = 0.2; DROP = 160; HEAD = 0.25; TAIL = 1.9; EARLY = 0.12
 
     def voice(self, K=None):
@@ -797,10 +798,10 @@ class ReelVideo(NoirVideo):
         bed = (np.sin(2 * np.pi * root * tt) * 0.5 + np.sin(2 * np.pi * root * 1.5 * tt) * 0.3) * (0.75 + 0.25 * np.sin(2 * np.pi * 0.11 * tt)) * 0.05
         bed *= np.clip(tt / 1.0, 0, 1) * np.clip((self.total + 0.3 - tt) / 1.5, 0, 1)
         env = np.convolve((np.abs(voice) > 0.01).astype(float), np.ones(4800) / 4800, 'same')
-        mix = voice + fx * 0.7 + bed * (1 - 0.45 * np.clip(env * 3, 0, 1))
+        mix = voice + fx * 0.7 + (bed * (1 - 0.45 * np.clip(env * 3, 0, 1)) if self.MUSIC else 0)
         mix /= max(1e-6, np.abs(mix).max()) / 0.92
         sf.write(f'{self.wd}/mix.wav', mix, sr)
-        self._piano()   # felt-piano bed from layer 2 (channel chords) under the whole reel
+        if self.MUSIC: self._piano()   # felt-piano bed from layer 2 (channel chords) under the whole reel
 
     def _piano(self):
         mix, sr = sf.read(f'{self.wd}/mix.wav'); n = len(mix); tt = np.arange(n) / sr
