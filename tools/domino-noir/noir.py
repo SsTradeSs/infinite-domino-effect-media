@@ -2,7 +2,7 @@
 Noir stage (charcoal dot grid, overhead spotlight, glowing hero, grain + vignette) carrying
 Blueprint's drawing language (draw-on line art, callouts, icons, ledgers, crowds, stamps).
 Channel profiles decide the badge, voice, music and end card. See README.md."""
-import math, random
+import math, random, os, shutil
 import numpy as np, skia, soundfile as sf
 import bp
 from bp import (W, H, FPS, WHITE, BLUE, RED, GREEN, GREY, AMBER, COL, paint, stroke, line, rect, circ, text, tw, wrap,
@@ -147,7 +147,7 @@ def sc_split(c, t, d, P, fx=None):
         icon(c, D.get('icon', 'cart'), 300, cy - 10, 210, eout(ramp(t, st, st + 0.7)), WHITE, a)
         pill(c, D['tag'], 300, cy - 210, a, 22, filled=half == 0)
         v = D['frm'] + (D['to'] - D['frm']) * eout(ramp(t, st + 0.3, st + 1.3))
-        counter(c, D['label'], money(v, dec=D.get('dec', 0)), 720, cy + 30, a, 100, cl)
+        counter(c, D['label'], money(v, pre=D.get('pre', '$'), dec=D.get('dec', 0)) + D.get('suf', ''), 720, cy + 30, a, 100, cl)
     if P.get('mid'): pill(c, P['mid'], 540, 900, ramp(t, 1.6, 1.9), 22, filled=False, cl=AMBER)
     if P.get('source'): source(c, P['source'], 1420, ramp(t, 1.4, 1.8))
 
@@ -437,6 +437,14 @@ class NoirVideo(Video):
         self.VOICE, self.SPEED, self.CAP_Y = self.ch['voice'], self.ch.get('speed', 1.0), CAP_Y
 
     def voice(self, K):
+        # House voices (Higgsfield RYC-London-DJ / RYC-Narrator): if voices/lines/<key>/vo<i>.wav exist,
+        # use them instead of Kokoro. They are made by voices/make_lines.py (24 kHz mono, polished).
+        ext = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'voices', 'lines', self.key)
+        if all(os.path.exists(f'{ext}/vo{i}.wav') for i in range(len(self.scenes))):
+            vname = getattr(self, 'VOICE', 'am_michael'); spd = getattr(self, 'SPEED', 1.0)
+            for i, s in enumerate(self.scenes):
+                shutil.copy(f'{ext}/vo{i}.wav', f'{self.wd}/vo{i}.wav')
+                open(f'{self.wd}/vo{i}.wav.txt', 'w').write(f"{vname}|{spd}|{s['say']}")
         super().voice(K)
         for i, sc in enumerate(self.scenes):
             sc.setdefault('P', {})['_vo'] = self.vo[i]
