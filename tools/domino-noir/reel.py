@@ -693,13 +693,23 @@ def sc_couch(c, t, d, P, fx=None):
 
 def sc_word(c, t, d, P, fx=None):
     """One big thesis line over the hero (re-hook / punchline). P: lines, col, hero, pill"""
-    if fx is not None: fx.append(('thud', 0.12, 0.2)); return
+    if fx is not None:
+        fx.append(('thud', 0.12, 0.2))
+        if P.get('punch'): fx.append(('boom', 0.02, 0.5)); fx.append(('clack', 0.02, 0.35))
+        return
+    pk = 0.
+    if P.get('punch'):   # swear spike: slam-in zoom + white flash on the first frames
+        pk = 1 - eout(ramp(t, 0, 0.22)); c.save(); c.translate(540, 700); c.scale(1 + 0.18 * pk, 1 + 0.18 * pk); c.translate(-540, -700)
     stage(c, t, d, s0=1.04, s1=1.0, spot=0.7)
     for i, ln in enumerate(P['lines']):
         a = ramp(t, 0.05 + i * 0.18, 0.25 + i * 0.18)
         big(c, ln, 540, 600 + i * 110 + 20 * (1 - eout(a)), 96, col(P.get('col', 'W')) if i == len(P['lines']) - 1 else WHITE, a)
     if P.get('pill'): pill(c, P['pill'], 540, 460, ramp(t, 0, 0.2), 22)
     if P.get('hero', True): figure(c, 540, GROUND, 210)
+    if P.get('punch'):
+        c.restore()
+        fl = 1 - ramp(t, 0, 0.16)
+        if fl > 0: c.drawRect(skia.Rect(-400, -600, 1480, 2600), paint(WHITE, 0.55 * fl, fill=True))
 
 for _k, _v in list(globals().items()):
     if _k.startswith('sc_'): bp.SCENE_FN[_k[3:]] = _v
