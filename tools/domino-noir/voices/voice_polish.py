@@ -9,7 +9,7 @@ Generate a line there, download the MP3, then run:
     python3 voice_polish.py narrator  raw.mp3 out.wav [--semitones -3]
 
 What it does:
-  * caps long pauses (DJ 0.5 s, narrator 1.1 s) and trims silence at the ends
+  * caps long pauses (DJ 0.3 s, +6% tempo, narrator 1.1 s) and trims silence at the ends
   * dj:       warm/clear radio EQ, de-ess, broadcast compression, no reverb
   * narrator: pitch down (formant kept), parallel grit layer for rasp,
               chest EQ, de-ess, compression, no reverb
@@ -55,8 +55,8 @@ def polish(voice, src, out, semitones=-3.0, grit=0.45):
     with tempfile.TemporaryDirectory() as tmp:
         capped = os.path.join(tmp, "capped.wav")
         if voice == "dj":
-            cap_pauses(src, capped, 0.5, 40)
-            fc = ["-af", f"{TRIM},{DJ_CHAIN},{NORM}"]
+            cap_pauses(src, capped, 0.3, 40)
+            fc = ["-af", f"{TRIM},atempo=1.06,{DJ_CHAIN},{NORM}"]
         else:
             cap_pauses(src, capped, 1.1, 28)
             pitch = 2 ** (semitones / 12)

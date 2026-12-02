@@ -2,35 +2,35 @@
 "beats": [
 {
 "start": 0.0,
-"end": 5.52
+"end": 5.04
 },
 {
-"start": 6.04,
-"end": 10.12
+"start": 5.5,
+"end": 9.26
 },
 {
-"start": 10.68,
-"end": 12.08
+"start": 9.82,
+"end": 10.88
 },
 {
-"start": 12.72,
-"end": 17.12
+"start": 11.64,
+"end": 13.84
 },
 {
-"start": 17.68,
-"end": 22.14
+"start": 14.24,
+"end": 17.1
 },
 {
-"start": 22.64,
-"end": 28.38
+"start": 17.86,
+"end": 22.82
 },
 {
-"start": 28.9,
+"start": 23.2,
+"end": 26.5
+},
+{
+"start": 26.5,
 "end": 30.26
-},
-{
-"start": 30.86,
-"end": 35.02
 }
 ],
 "words": [
@@ -43,536 +43,494 @@
 {
 "w": "grads,",
 "start": 0.28,
-"end": 0.96,
+"end": 0.88,
 "chunk": 0
 },
 {
 "w": "42",
-"start": 1.1,
-"end": 1.76,
+"start": 1.04,
+"end": 1.52,
 "chunk": 1
 },
 {
 "w": ".5",
-"start": 1.76,
-"end": 2.26,
+"start": 1.52,
+"end": 2.08,
 "chunk": 1
 },
 {
 "w": "are",
-"start": 2.8,
-"end": 2.98,
+"start": 2.6,
+"end": 2.76,
 "chunk": 1
 },
 {
 "w": "working",
-"start": 2.98,
-"end": 3.22,
+"start": 2.76,
+"end": 2.98,
 "chunk": 1
 },
 {
 "w": "jobs",
-"start": 3.22,
-"end": 3.58,
+"start": 2.98,
+"end": 3.32,
 "chunk": 2
 },
 {
 "w": "that",
-"start": 3.58,
-"end": 3.84,
+"start": 3.32,
+"end": 3.56,
 "chunk": 2
 },
 {
 "w": "don't",
-"start": 3.84,
-"end": 4.22,
+"start": 3.56,
+"end": 3.92,
 "chunk": 2
 },
 {
 "w": "even",
-"start": 4.22,
-"end": 4.4,
+"start": 3.92,
+"end": 4.08,
 "chunk": 2
 },
 {
 "w": "need",
-"start": 4.4,
-"end": 4.82,
+"start": 4.08,
+"end": 4.42,
 "chunk": 3
 },
 {
 "w": "their",
-"start": 4.82,
-"end": 5.08,
+"start": 4.42,
+"end": 4.66,
 "chunk": 3
 },
 {
 "w": "degree,",
-"start": 5.08,
-"end": 5.52,
+"start": 4.66,
+"end": 5.04,
 "chunk": 3
 },
 {
 "w": "and",
-"start": 6.04,
-"end": 6.14,
+"start": 5.5,
+"end": 5.58,
 "chunk": 4
 },
 {
 "w": "they",
-"start": 6.14,
-"end": 6.28,
+"start": 5.58,
+"end": 5.72,
 "chunk": 4
 },
 {
 "w": "did",
-"start": 6.28,
-"end": 6.42,
+"start": 5.72,
+"end": 5.84,
 "chunk": 4
 },
 {
 "w": "everything",
-"start": 6.42,
-"end": 6.86,
+"start": 5.84,
+"end": 6.26,
 "chunk": 4
 },
 {
 "w": "right.",
-"start": 6.86,
-"end": 7.56,
+"start": 6.26,
+"end": 6.78,
 "chunk": 5
 },
 {
 "w": "School,",
-"start": 7.92,
-"end": 8.22,
+"start": 7.18,
+"end": 7.46,
 "chunk": 6
 },
 {
 "w": "loans,",
-"start": 8.82,
-"end": 8.92,
+"start": 7.94,
+"end": 8.1,
 "chunk": 7
 },
 {
 "w": "the",
-"start": 9.5,
-"end": 9.56,
+"start": 8.64,
+"end": 8.68,
 "chunk": 8
 },
 {
 "w": "safe",
-"start": 9.56,
-"end": 9.8,
+"start": 8.68,
+"end": 8.9,
 "chunk": 8
 },
 {
 "w": "path.",
-"start": 9.8,
-"end": 10.12,
+"start": 8.9,
+"end": 9.26,
 "chunk": 8
 },
 {
 "w": "So",
-"start": 10.68,
-"end": 10.92,
+"start": 9.82,
+"end": 9.98,
 "chunk": 9
 },
 {
 "w": "what",
-"start": 10.92,
-"end": 11.1,
+"start": 9.98,
+"end": 10.16,
 "chunk": 9
 },
 {
 "w": "the",
-"start": 11.1,
-"end": 11.26,
+"start": 10.16,
+"end": 10.3,
 "chunk": 9
 },
 {
 "w": "fuck",
-"start": 11.26,
-"end": 11.56,
+"start": 10.3,
+"end": 10.58,
 "chunk": 9
 },
 {
 "w": "happened?",
-"start": 11.56,
-"end": 12.08,
+"start": 10.58,
+"end": 10.88,
 "chunk": 10
 },
 {
 "w": "Everyone",
-"start": 12.72,
-"end": 13.06,
+"start": 11.64,
+"end": 11.9,
 "chunk": 11
 },
 {
 "w": "says",
-"start": 13.06,
-"end": 13.46,
+"start": 11.9,
+"end": 12.3,
 "chunk": 11
 },
 {
 "w": "just",
-"start": 13.46,
-"end": 13.86,
+"start": 12.3,
+"end": 12.64,
 "chunk": 11
 },
 {
 "w": "follow",
-"start": 13.86,
-"end": 14.16,
+"start": 12.64,
+"end": 12.98,
 "chunk": 11
 },
 {
 "w": "the",
-"start": 14.16,
-"end": 14.46,
+"start": 12.98,
+"end": 13.24,
 "chunk": 12
 },
 {
 "w": "safe",
-"start": 14.46,
-"end": 14.68,
+"start": 13.24,
+"end": 13.42,
 "chunk": 12
 },
 {
 "w": "path,",
-"start": 14.68,
-"end": 15.08,
+"start": 13.42,
+"end": 13.84,
 "chunk": 12
 },
 {
 "w": "but",
-"start": 15.52,
-"end": 15.68,
+"start": 14.24,
+"end": 14.4,
 "chunk": 13
 },
 {
 "w": "the",
-"start": 15.68,
-"end": 15.76,
+"start": 14.4,
+"end": 14.48,
 "chunk": 13
 },
 {
 "w": "market",
-"start": 15.76,
-"end": 16.06,
+"start": 14.48,
+"end": 14.7,
 "chunk": 13
 },
 {
 "w": "doesn't",
-"start": 16.06,
-"end": 16.44,
+"start": 14.7,
+"end": 15.08,
 "chunk": 13
 },
 {
 "w": "pay",
-"start": 16.44,
-"end": 16.66,
+"start": 15.08,
+"end": 15.26,
 "chunk": 14
 },
 {
 "w": "for",
-"start": 16.66,
-"end": 16.92,
+"start": 15.26,
+"end": 15.5,
 "chunk": 14
 },
 {
 "w": "paper,",
-"start": 16.92,
-"end": 17.12,
+"start": 15.5,
+"end": 15.68,
 "chunk": 14
 },
 {
 "w": "it",
-"start": 17.68,
-"end": 17.8,
+"start": 16.14,
+"end": 16.3,
 "chunk": 15
 },
 {
 "w": "pays",
-"start": 17.8,
-"end": 18.02,
+"start": 16.3,
+"end": 16.5,
 "chunk": 15
 },
 {
 "w": "for",
-"start": 18.02,
-"end": 18.3,
+"start": 16.5,
+"end": 16.82,
 "chunk": 15
 },
 {
 "w": "skills.",
-"start": 18.3,
-"end": 18.58,
+"start": 16.82,
+"end": 17.1,
 "chunk": 15
 },
 {
 "w": "Pick",
-"start": 19.42,
-"end": 19.6,
+"start": 17.86,
+"end": 17.96,
 "chunk": 16
 },
 {
 "w": "a",
-"start": 19.6,
-"end": 19.72,
+"start": 17.96,
+"end": 18.08,
 "chunk": 16
 },
 {
 "w": "skill",
-"start": 19.72,
-"end": 19.92,
+"start": 18.08,
+"end": 18.28,
 "chunk": 16
 },
 {
 "w": "people",
-"start": 19.92,
-"end": 20.24,
+"start": 18.28,
+"end": 18.56,
 "chunk": 16
 },
 {
 "w": "pay",
-"start": 20.24,
-"end": 20.58,
+"start": 18.56,
+"end": 18.9,
 "chunk": 17
 },
 {
 "w": "for,",
-"start": 20.58,
-"end": 20.94,
+"start": 18.9,
+"end": 19.24,
 "chunk": 17
 },
 {
 "w": "practice",
-"start": 21.22,
-"end": 21.58,
+"start": 19.48,
+"end": 19.86,
 "chunk": 18
 },
 {
 "w": "it",
-"start": 21.58,
-"end": 21.78,
+"start": 19.86,
+"end": 20.08,
 "chunk": 18
 },
 {
 "w": "in",
-"start": 21.78,
-"end": 21.88,
+"start": 20.08,
+"end": 20.14,
 "chunk": 18
 },
 {
 "w": "public,",
-"start": 21.88,
-"end": 22.14,
+"start": 20.14,
+"end": 20.38,
 "chunk": 18
 },
 {
 "w": "land",
-"start": 22.64,
-"end": 22.8,
+"start": 20.88,
+"end": 21.04,
 "chunk": 19
 },
 {
 "w": "one",
-"start": 22.8,
-"end": 23.18,
+"start": 21.04,
+"end": 21.42,
 "chunk": 19
 },
 {
 "w": "client,",
-"start": 23.18,
-"end": 23.64,
+"start": 21.42,
+"end": 21.86,
 "chunk": 19
 },
 {
 "w": "level",
-"start": 24.18,
-"end": 24.22,
+"start": 22.4,
+"end": 22.44,
 "chunk": 20
 },
 {
 "w": "up.",
-"start": 24.22,
-"end": 24.6,
+"start": 22.44,
+"end": 22.82,
 "chunk": 20
 },
 {
 "w": "A",
-"start": 24.98,
-"end": 25.24,
+"start": 23.2,
+"end": 23.26,
 "chunk": 21
 },
 {
 "w": "degree",
-"start": 25.24,
-"end": 25.5,
+"start": 23.26,
+"end": 23.48,
 "chunk": 21
 },
 {
 "w": "can",
-"start": 25.5,
-"end": 25.78,
+"start": 23.48,
+"end": 23.76,
 "chunk": 21
 },
 {
 "w": "open",
-"start": 25.78,
-"end": 25.98,
+"start": 23.76,
+"end": 23.94,
 "chunk": 21
 },
 {
 "w": "the",
-"start": 25.98,
-"end": 26.26,
+"start": 23.94,
+"end": 24.18,
 "chunk": 22
 },
 {
 "w": "door,",
-"start": 26.26,
-"end": 26.5,
+"start": 24.18,
+"end": 24.42,
 "chunk": 22
 },
 {
 "w": "skills",
-"start": 26.5,
-"end": 27.22,
+"start": 24.76,
+"end": 25.02,
 "chunk": 23
 },
 {
 "w": "keep",
-"start": 27.22,
-"end": 27.7,
+"start": 25.02,
+"end": 25.48,
 "chunk": 23
 },
 {
 "w": "you",
-"start": 27.7,
-"end": 27.9,
+"start": 25.48,
+"end": 25.66,
 "chunk": 23
 },
 {
 "w": "in",
-"start": 27.9,
-"end": 28.02,
+"start": 25.66,
+"end": 25.78,
 "chunk": 23
 },
 {
 "w": "the",
-"start": 28.02,
-"end": 28.1,
+"start": 25.78,
+"end": 25.86,
+"chunk": 24
+},
+{
+"w": "bloody",
+"start": 25.86,
+"end": 26.12,
 "chunk": 24
 },
 {
 "w": "room.",
-"start": 28.1,
-"end": 28.38,
+"start": 26.12,
+"end": 26.5,
 "chunk": 24
 },
 {
 "w": "Reality",
-"start": 28.9,
-"end": 29.12,
+"start": 26.5,
+"end": 27.2,
 "chunk": 25
 },
 {
 "w": "is",
-"start": 29.12,
-"end": 29.64,
+"start": 27.2,
+"end": 27.74,
 "chunk": 25
 },
 {
 "w": "your",
-"start": 29.64,
-"end": 29.86,
+"start": 27.74,
+"end": 27.96,
 "chunk": 25
 },
 {
 "w": "choice.",
-"start": 29.86,
-"end": 30.26,
+"start": 27.96,
+"end": 28.38,
 "chunk": 25
 },
 {
-"w": "Somebody",
-"start": 30.86,
-"end": 31.16,
+"w": "Build",
+"start": 29.0,
+"end": 29.0,
 "chunk": 26
 },
 {
-"w": "sold",
-"start": 31.16,
-"end": 31.5,
+"w": "what",
+"start": 29.0,
+"end": 29.24,
+"chunk": 26
+},
+{
+"w": "pays",
+"start": 29.24,
+"end": 29.58,
 "chunk": 26
 },
 {
 "w": "you",
-"start": 31.5,
-"end": 31.7,
+"start": 29.58,
+"end": 29.86,
 "chunk": 26
 },
 {
-"w": "the",
-"start": 31.7,
-"end": 31.8,
-"chunk": 26
-},
-{
-"w": "safe",
-"start": 31.8,
-"end": 32.04,
+"w": "muppet.",
+"start": 29.86,
+"end": 30.26,
 "chunk": 27
-},
-{
-"w": "path,",
-"start": 32.04,
-"end": 32.38,
-"chunk": 27
-},
-{
-"w": "mate.",
-"start": 32.56,
-"end": 32.7,
-"chunk": 28
-},
-{
-"w": "Build",
-"start": 33.2,
-"end": 33.32,
-"chunk": 29
-},
-{
-"w": "what",
-"start": 33.32,
-"end": 33.6,
-"chunk": 29
-},
-{
-"w": "bloody",
-"start": 33.6,
-"end": 33.86,
-"chunk": 29
-},
-{
-"w": "pays",
-"start": 33.86,
-"end": 34.28,
-"chunk": 29
-},
-{
-"w": "you,",
-"start": 34.28,
-"end": 34.64,
-"chunk": 30
-},
-{
-"w": "muppet!",
-"start": 34.82,
-"end": 35.02,
-"chunk": 31
 }
 ]
 }
