@@ -2,39 +2,39 @@
 "beats": [
 {
 "start": 0.0,
-"end": 5.84
+"end": 5.96
 },
 {
-"start": 6.52,
-"end": 8.24
+"start": 6.74,
+"end": 8.32
 },
 {
-"start": 8.88,
-"end": 12.84
+"start": 9.0,
+"end": 13.0
 },
 {
-"start": 13.68,
-"end": 15.76
+"start": 13.94,
+"end": 16.06
 },
 {
-"start": 16.18,
-"end": 19.16
+"start": 16.72,
+"end": 19.5
 },
 {
-"start": 19.8,
-"end": 23.82
+"start": 20.14,
+"end": 24.02
 },
 {
-"start": 24.74,
-"end": 25.82
+"start": 25.18,
+"end": 26.28
 },
 {
-"start": 26.24,
-"end": 28.8
+"start": 26.28,
+"end": 31.46
 },
 {
-"start": 28.8,
-"end": 32.82
+"start": 31.98,
+"end": 35.64
 }
 ],
 "words": [
@@ -47,464 +47,506 @@
 {
 "w": "talk.",
 "start": 0.22,
-"end": 0.54,
+"end": 0.44,
 "chunk": 0
 },
 {
 "w": "37",
-"start": 1.02,
-"end": 1.32,
+"start": 1.5,
+"end": 1.5,
 "chunk": 1
 },
 {
 "w": "of",
-"start": 2.1,
-"end": 2.26,
+"start": 2.18,
+"end": 2.36,
 "chunk": 1
 },
 {
 "w": "adults",
-"start": 2.26,
-"end": 2.62,
+"start": 2.36,
+"end": 2.68,
 "chunk": 1
 },
 {
 "w": "couldn't",
-"start": 2.62,
-"end": 3.1,
+"start": 2.68,
+"end": 3.2,
 "chunk": 1
 },
 {
 "w": "cover",
-"start": 3.1,
-"end": 3.38,
+"start": 3.2,
+"end": 3.5,
 "chunk": 2
 },
 {
 "w": "a",
-"start": 3.38,
-"end": 3.52,
+"start": 3.5,
+"end": 3.66,
 "chunk": 2
 },
 {
 "w": "surprise",
-"start": 3.52,
+"start": 3.66,
 "end": 4.0,
 "chunk": 2
 },
 {
 "w": "$400",
 "start": 4.0,
-"end": 4.72,
+"end": 4.74,
 "chunk": 2
 },
 {
 "w": "bill",
-"start": 4.72,
-"end": 5.32,
+"start": 4.74,
+"end": 5.42,
 "chunk": 3
 },
 {
 "w": "in",
-"start": 5.32,
-"end": 5.56,
+"start": 5.42,
+"end": 5.68,
 "chunk": 3
 },
 {
 "w": "cash.",
-"start": 5.56,
-"end": 5.84,
+"start": 5.68,
+"end": 5.96,
 "chunk": 3
 },
 {
 "w": "But",
-"start": 6.52,
-"end": 6.62,
+"start": 6.74,
+"end": 6.76,
 "chunk": 4
 },
 {
 "w": "the",
-"start": 6.62,
-"end": 6.74,
+"start": 6.76,
+"end": 6.86,
 "chunk": 4
 },
 {
 "w": "fucking",
-"start": 6.74,
-"end": 7.18,
+"start": 6.86,
+"end": 7.32,
 "chunk": 4
 },
 {
 "w": "watch",
-"start": 7.18,
-"end": 7.54,
+"start": 7.32,
+"end": 7.6,
 "chunk": 4
 },
 {
 "w": "looks",
-"start": 7.54,
-"end": 7.88,
+"start": 7.6,
+"end": 7.94,
 "chunk": 5
 },
 {
 "w": "nice.",
-"start": 7.88,
-"end": 8.24,
+"start": 7.94,
+"end": 8.32,
 "chunk": 5
 },
 {
 "w": "Stuff",
-"start": 8.88,
-"end": 9.12,
+"start": 9.0,
+"end": 9.24,
 "chunk": 6
 },
 {
 "w": "loses",
-"start": 9.12,
-"end": 9.4,
+"start": 9.24,
+"end": 9.52,
 "chunk": 6
 },
 {
 "w": "value",
-"start": 9.4,
-"end": 9.96,
+"start": 9.52,
+"end": 10.02,
 "chunk": 6
 },
 {
 "w": "the",
-"start": 9.96,
-"end": 10.18,
+"start": 10.02,
+"end": 10.22,
 "chunk": 6
 },
 {
 "w": "second",
-"start": 10.18,
-"end": 10.62,
+"start": 10.22,
+"end": 10.64,
 "chunk": 7
 },
 {
 "w": "you",
-"start": 10.62,
-"end": 10.84,
+"start": 10.64,
+"end": 10.88,
 "chunk": 7
 },
 {
 "w": "buy",
-"start": 10.84,
-"end": 11.04,
+"start": 10.88,
+"end": 11.08,
 "chunk": 7
 },
 {
 "w": "it.",
-"start": 11.04,
-"end": 11.3,
+"start": 11.08,
+"end": 11.32,
 "chunk": 7
 },
 {
 "w": "Skills",
-"start": 11.6,
-"end": 11.82,
+"start": 11.74,
+"end": 11.88,
 "chunk": 8
 },
 {
 "w": "do",
-"start": 11.82,
-"end": 12.42,
-"chunk": 8
-},
-{
-"w": "the",
-"start": 12.42,
+"start": 11.88,
 "end": 12.56,
 "chunk": 8
 },
 {
-"w": "opposite.",
+"w": "the",
 "start": 12.56,
-"end": 12.84,
+"end": 12.7,
+"chunk": 8
+},
+{
+"w": "opposite.",
+"start": 12.7,
+"end": 13.0,
 "chunk": 8
 },
 {
 "w": "Everyone",
-"start": 13.68,
-"end": 13.68,
+"start": 13.94,
+"end": 13.94,
 "chunk": 9
 },
 {
 "w": "says,",
-"start": 13.68,
-"end": 14.1,
+"start": 13.94,
+"end": 14.32,
 "chunk": 9
 },
 {
 "w": "treat",
-"start": 14.56,
-"end": 14.62,
+"start": 14.7,
+"end": 14.86,
 "chunk": 10
 },
 {
 "w": "yourself.",
-"start": 14.62,
-"end": 14.96,
+"start": 14.86,
+"end": 15.16,
 "chunk": 10
 },
 {
-"w": "Fine,",
-"start": 15.68,
-"end": 15.76,
+"w": "Fine.",
+"start": 15.98,
+"end": 16.06,
 "chunk": 11
 },
 {
-"w": "but",
-"start": 16.18,
-"end": 16.34,
+"w": "But",
+"start": 16.72,
+"end": 16.74,
 "chunk": 12
 },
 {
 "w": "treat",
-"start": 16.34,
-"end": 16.56,
+"start": 16.74,
+"end": 16.92,
 "chunk": 12
 },
 {
 "w": "yourself",
-"start": 16.56,
-"end": 16.94,
+"start": 16.92,
+"end": 17.28,
 "chunk": 12
 },
 {
 "w": "to",
-"start": 16.94,
-"end": 17.16,
+"start": 17.28,
+"end": 17.54,
 "chunk": 12
 },
 {
 "w": "tools",
-"start": 17.16,
-"end": 17.56,
+"start": 17.54,
+"end": 17.9,
 "chunk": 13
 },
 {
 "w": "and",
-"start": 17.56,
-"end": 17.76,
+"start": 17.9,
+"end": 18.14,
 "chunk": 13
 },
 {
 "w": "reps,",
-"start": 17.76,
-"end": 18.08,
+"start": 18.14,
+"end": 18.44,
 "chunk": 13
 },
 {
 "w": "not",
-"start": 18.48,
-"end": 18.72,
+"start": 18.88,
+"end": 19.08,
 "chunk": 14
 },
 {
 "w": "stuff.",
-"start": 18.72,
-"end": 19.16,
+"start": 19.08,
+"end": 19.5,
 "chunk": 14
 },
 {
-"w": "Of",
-"start": 19.78,
-"end": 19.8,
+"w": "A",
+"start": 20.14,
+"end": 20.18,
 "chunk": 15
 },
 {
 "w": "course",
-"start": 19.8,
-"end": 20.04,
+"start": 20.18,
+"end": 20.4,
 "chunk": 15
 },
 {
 "w": "you",
-"start": 20.04,
-"end": 20.3,
+"start": 20.4,
+"end": 20.66,
 "chunk": 15
 },
 {
 "w": "actually",
-"start": 20.3,
-"end": 20.58,
+"start": 20.66,
+"end": 20.92,
 "chunk": 15
 },
 {
-"w": "finish,",
-"start": 20.58,
-"end": 21.24,
+"w": "finish.",
+"start": 20.92,
+"end": 21.5,
 "chunk": 16
 },
 {
-"w": "a",
-"start": 21.68,
-"end": 21.78,
+"w": "A",
+"start": 22.1,
+"end": 22.12,
 "chunk": 17
 },
 {
 "w": "tool",
-"start": 21.78,
-"end": 22.04,
+"start": 22.12,
+"end": 22.34,
 "chunk": 17
 },
 {
 "w": "you",
-"start": 22.04,
-"end": 22.44,
+"start": 22.34,
+"end": 22.76,
 "chunk": 17
 },
 {
-"w": "use,",
-"start": 22.44,
-"end": 22.86,
+"w": "use.",
+"start": 22.76,
+"end": 23.16,
 "chunk": 17
 },
 {
-"w": "a",
-"start": 23.3,
-"end": 23.4,
+"w": "A",
+"start": 23.74,
+"end": 23.76,
 "chunk": 18
 },
 {
 "w": "mentor.",
-"start": 23.4,
-"end": 23.82,
+"start": 23.76,
+"end": 24.02,
 "chunk": 18
 },
 {
 "w": "Nobody",
-"start": 24.74,
-"end": 24.74,
+"start": 25.18,
+"end": 25.18,
 "chunk": 19
 },
 {
 "w": "can",
-"start": 24.74,
-"end": 25.04,
+"start": 25.18,
+"end": 25.5,
 "chunk": 19
 },
 {
 "w": "repossess",
-"start": 25.04,
-"end": 25.52,
+"start": 25.5,
+"end": 26.0,
 "chunk": 19
 },
 {
 "w": "that.",
-"start": 25.52,
-"end": 25.82,
+"start": 26.0,
+"end": 26.28,
 "chunk": 19
 },
 {
 "w": "Invest",
-"start": 26.24,
-"end": 26.52,
+"start": 26.28,
+"end": 26.92,
 "chunk": 20
 },
 {
 "w": "in",
-"start": 26.52,
-"end": 26.84,
+"start": 26.92,
+"end": 27.3,
 "chunk": 20
 },
 {
 "w": "the",
-"start": 26.84,
-"end": 26.94,
+"start": 27.3,
+"end": 27.42,
 "chunk": 20
 },
 {
 "w": "one",
-"start": 26.94,
-"end": 27.16,
+"start": 27.42,
+"end": 27.64,
 "chunk": 20
 },
 {
 "w": "asset",
-"start": 27.16,
-"end": 27.54,
+"start": 27.64,
+"end": 28.0,
 "chunk": 21
 },
 {
 "w": "that",
-"start": 27.54,
-"end": 27.82,
+"start": 28.0,
+"end": 28.3,
 "chunk": 21
 },
 {
 "w": "follows",
-"start": 27.82,
-"end": 28.12,
+"start": 28.3,
+"end": 28.62,
 "chunk": 21
 },
 {
 "w": "you",
-"start": 28.12,
-"end": 28.4,
+"start": 28.62,
+"end": 28.88,
 "chunk": 21
 },
 {
 "w": "everywhere.",
-"start": 28.4,
-"end": 28.8,
+"start": 28.88,
+"end": 29.3,
 "chunk": 22
 },
 {
 "w": "Reality",
-"start": 28.8,
-"end": 29.66,
+"start": 29.94,
+"end": 30.16,
 "chunk": 23
 },
 {
 "w": "is",
-"start": 29.66,
-"end": 30.28,
+"start": 30.16,
+"end": 30.84,
 "chunk": 23
 },
 {
 "w": "your",
-"start": 30.28,
-"end": 30.52,
+"start": 30.84,
+"end": 31.08,
 "chunk": 23
 },
 {
 "w": "choice.",
-"start": 30.52,
-"end": 30.96,
+"start": 31.08,
+"end": 31.46,
 "chunk": 23
 },
 {
-"w": "Invest",
-"start": 31.6,
-"end": 31.6,
+"w": "Stop",
+"start": 31.98,
+"end": 32.16,
 "chunk": 24
+},
+{
+"w": "buying",
+"start": 32.16,
+"end": 32.44,
+"chunk": 24
+},
+{
+"w": "crap",
+"start": 32.44,
+"end": 32.82,
+"chunk": 24
+},
+{
+"w": "and",
+"start": 32.82,
+"end": 33.1,
+"chunk": 24
+},
+{
+"w": "invest",
+"start": 33.1,
+"end": 33.32,
+"chunk": 25
 },
 {
 "w": "in",
-"start": 31.6,
-"end": 31.96,
-"chunk": 24
+"start": 33.32,
+"end": 33.56,
+"chunk": 25
 },
 {
-"w": "you,",
-"start": 31.96,
-"end": 32.24,
-"chunk": 24
+"w": "your",
+"start": 33.56,
+"end": 33.66,
+"chunk": 25
+},
+{
+"w": "bloody",
+"start": 33.66,
+"end": 33.92,
+"chunk": 25
+},
+{
+"w": "skills,",
+"start": 33.92,
+"end": 34.42,
+"chunk": 26
 },
 {
 "w": "you",
-"start": 32.26,
-"end": 32.52,
-"chunk": 25
+"start": 34.52,
+"end": 34.68,
+"chunk": 27
 },
 {
-"w": "legend.",
-"start": 32.52,
-"end": 32.82,
-"chunk": 25
+"w": "fucking",
+"start": 34.68,
+"end": 34.98,
+"chunk": 27
+},
+{
+"w": "spender!",
+"start": 34.98,
+"end": 35.64,
+"chunk": 27
 }
 ]
 }
