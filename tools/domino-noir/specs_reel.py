@@ -347,3 +347,12 @@ V['ryc_020_default_script'] = (D(2026, 12, 10), [
     B('switch', "Okay is fine. But you didn't come here for okay.", off='OKAY', on='YOURS', flip=0.7),
     door("Reality is your choice. Rewrite yours."),
 ])
+
+
+# London DJ wording (profanity + personality), same beats and facts.
+from profane_lines import OVR as _OVR
+for _k, _lines in _OVR.items():
+    _d, _beats = V[_k]
+    assert len(_beats) == len(_lines), (_k, len(_beats), len(_lines))
+    for _b, _s in zip(_beats, _lines):
+        _b['say'] = _s

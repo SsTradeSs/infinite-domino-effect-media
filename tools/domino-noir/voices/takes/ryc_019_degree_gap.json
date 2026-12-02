@@ -2,35 +2,35 @@
 "beats": [
 {
 "start": 0.0,
-"end": 6.34
+"end": 6.32
 },
 {
-"start": 7.74,
-"end": 9.32
+"start": 7.7,
+"end": 9.2
 },
 {
-"start": 9.76,
-"end": 11.5
+"start": 9.68,
+"end": 11.46
 },
 {
-"start": 11.98,
-"end": 14.94
+"start": 12.12,
+"end": 15.64
 },
 {
-"start": 15.38,
-"end": 19.94
+"start": 16.1,
+"end": 20.6
 },
 {
-"start": 20.72,
-"end": 25.9
+"start": 21.46,
+"end": 26.66
 },
 {
-"start": 26.3,
-"end": 29.02
+"start": 26.66,
+"end": 29.8
 },
 {
-"start": 29.02,
-"end": 32.12
+"start": 30.28,
+"end": 33.52
 }
 ],
 "words": [
@@ -43,482 +43,494 @@
 {
 "w": "March,",
 "start": 0.1,
-"end": 0.4,
+"end": 0.38,
 "chunk": 0
 },
 {
 "w": "new",
 "start": 0.54,
-"end": 1.02,
+"end": 0.98,
 "chunk": 1
 },
 {
 "w": "college",
-"start": 1.02,
-"end": 1.24,
+"start": 0.98,
+"end": 1.22,
 "chunk": 1
 },
 {
 "w": "grads",
-"start": 1.24,
-"end": 1.8,
+"start": 1.22,
+"end": 1.78,
 "chunk": 1
 },
 {
 "w": "had",
-"start": 1.8,
-"end": 1.92,
+"start": 1.78,
+"end": 1.9,
 "chunk": 1
 },
 {
 "w": "higher",
-"start": 1.92,
-"end": 2.2,
+"start": 1.9,
+"end": 2.18,
 "chunk": 2
 },
 {
 "w": "unemployment",
-"start": 2.2,
-"end": 2.68,
+"start": 2.18,
+"end": 2.62,
 "chunk": 2
 },
 {
 "w": "than",
-"start": 2.94,
-"end": 3.26,
+"start": 2.92,
+"end": 3.24,
 "chunk": 2
 },
 {
 "w": "the",
-"start": 3.26,
-"end": 3.36,
+"start": 3.24,
+"end": 3.34,
 "chunk": 2
 },
 {
 "w": "average",
-"start": 3.36,
+"start": 3.34,
 "end": 3.62,
 "chunk": 3
 },
 {
 "w": "worker,",
 "start": 3.62,
-"end": 4.06,
+"end": 4.04,
 "chunk": 3
 },
 {
 "w": "5",
-"start": 4.66,
-"end": 4.9,
+"start": 4.68,
+"end": 4.92,
 "chunk": 4
 },
 {
 "w": ".6",
-"start": 4.9,
+"start": 4.92,
 "end": 5.5,
 "chunk": 4
 },
 {
 "w": "versus",
-"start": 5.9,
-"end": 6.34,
+"start": 5.96,
+"end": 6.32,
 "chunk": 4
 },
 {
 "w": "4",
-"start": 6.34,
-"end": 6.72,
+"start": 6.32,
+"end": 6.7,
 "chunk": 4
 },
 {
 "w": ".3%.",
-"start": 6.72,
-"end": 7.74,
+"start": 6.7,
+"end": 7.7,
 "chunk": 5
 },
 {
 "w": "That",
-"start": 7.74,
+"start": 7.7,
 "end": 7.9,
 "chunk": 6
 },
 {
 "w": "used",
 "start": 7.9,
-"end": 8.16,
+"end": 8.1,
 "chunk": 6
 },
 {
 "w": "to",
-"start": 8.16,
-"end": 8.42,
+"start": 8.1,
+"end": 8.3,
 "chunk": 6
 },
 {
 "w": "be",
-"start": 8.42,
-"end": 8.52,
+"start": 8.3,
+"end": 8.4,
 "chunk": 6
 },
 {
 "w": "the",
-"start": 8.52,
-"end": 8.64,
+"start": 8.4,
+"end": 8.52,
 "chunk": 7
 },
 {
 "w": "other",
-"start": 8.64,
-"end": 8.78,
+"start": 8.52,
+"end": 8.68,
 "chunk": 7
 },
 {
 "w": "way",
-"start": 8.78,
-"end": 8.94,
+"start": 8.68,
+"end": 8.84,
 "chunk": 7
 },
 {
 "w": "round.",
-"start": 8.94,
-"end": 9.32,
+"start": 8.84,
+"end": 9.2,
 "chunk": 7
 },
 {
 "w": "The",
-"start": 9.76,
-"end": 9.8,
+"start": 9.68,
+"end": 9.74,
 "chunk": 8
 },
 {
 "w": "degree",
-"start": 9.8,
-"end": 10.16,
+"start": 9.74,
+"end": 10.06,
 "chunk": 8
 },
 {
 "w": "was",
-"start": 10.16,
-"end": 10.46,
+"start": 10.06,
+"end": 10.34,
 "chunk": 8
 },
 {
 "w": "meant",
-"start": 10.46,
-"end": 10.62,
+"start": 10.34,
+"end": 10.5,
 "chunk": 8
 },
 {
 "w": "to",
-"start": 10.62,
-"end": 10.8,
+"start": 10.5,
+"end": 10.66,
 "chunk": 9
 },
 {
 "w": "be",
-"start": 10.8,
-"end": 10.88,
+"start": 10.66,
+"end": 10.76,
 "chunk": 9
 },
 {
 "w": "the",
-"start": 10.88,
-"end": 11.0,
+"start": 10.76,
+"end": 10.88,
 "chunk": 9
 },
 {
 "w": "safe",
-"start": 11.0,
-"end": 11.18,
+"start": 10.88,
+"end": 11.12,
 "chunk": 9
 },
 {
 "w": "bet.",
-"start": 11.18,
-"end": 11.5,
+"start": 11.12,
+"end": 11.46,
 "chunk": 10
 },
 {
 "w": "So",
-"start": 11.98,
-"end": 12.08,
+"start": 12.12,
+"end": 12.2,
 "chunk": 11
 },
 {
 "w": "everyone",
-"start": 12.08,
-"end": 12.3,
+"start": 12.2,
+"end": 12.66,
 "chunk": 11
 },
 {
 "w": "says,",
-"start": 12.3,
-"end": 12.74,
+"start": 12.66,
+"end": 13.06,
 "chunk": 11
 },
 {
 "w": "just",
-"start": 13.26,
-"end": 13.26,
+"start": 13.5,
+"end": 13.5,
 "chunk": 12
 },
 {
 "w": "apply",
-"start": 13.26,
-"end": 13.48,
-"chunk": 12
-},
-{
-"w": "to",
-"start": 13.48,
+"start": 13.5,
 "end": 13.74,
 "chunk": 12
 },
 {
-"w": "more",
+"w": "to",
 "start": 13.74,
-"end": 13.88,
+"end": 13.98,
+"chunk": 12
+},
+{
+"w": "more",
+"start": 13.98,
+"end": 14.12,
 "chunk": 12
 },
 {
 "w": "jobs.",
-"start": 13.88,
-"end": 14.2,
+"start": 14.12,
+"end": 14.44,
 "chunk": 13
 },
 {
 "w": "Sure,",
-"start": 14.76,
-"end": 14.94,
+"start": 14.92,
+"end": 15.08,
 "chunk": 14
 },
 {
+"w": "fine,",
+"start": 15.36,
+"end": 15.64,
+"chunk": 15
+},
+{
 "w": "but",
-"start": 15.38,
-"end": 15.56,
-"chunk": 15
-},
-{
-"w": "build",
-"start": 15.56,
-"end": 15.88,
-"chunk": 15
-},
-{
-"w": "proof",
-"start": 15.88,
-"end": 16.24,
-"chunk": 15
-},
-{
-"w": "too.",
-"start": 16.24,
-"end": 16.78,
-"chunk": 15
-},
-{
-"w": "Projects,",
-"start": 17.2,
-"end": 17.56,
+"start": 16.1,
+"end": 16.2,
 "chunk": 16
 },
 {
-"w": "clients,",
-"start": 18.02,
-"end": 18.2,
-"chunk": 17
-},
-{
-"w": "stuff",
-"start": 19.04,
-"end": 19.04,
-"chunk": 18
-},
-{
-"w": "people",
-"start": 19.04,
-"end": 19.36,
-"chunk": 18
-},
-{
-"w": "can",
-"start": 19.36,
-"end": 19.6,
-"chunk": 18
-},
-{
-"w": "see.",
-"start": 19.6,
-"end": 19.94,
-"chunk": 18
-},
-{
-"w": "One",
-"start": 20.72,
-"end": 20.72,
-"chunk": 19
-},
-{
-"w": "project,",
-"start": 20.72,
-"end": 21.1,
-"chunk": 19
-},
-{
-"w": "post",
-"start": 21.58,
-"end": 21.8,
-"chunk": 20
-},
-{
-"w": "it,",
-"start": 21.8,
-"end": 22.14,
-"chunk": 20
-},
-{
-"w": "one",
-"start": 22.46,
-"end": 22.68,
-"chunk": 21
-},
-{
-"w": "real",
-"start": 22.68,
-"end": 23.0,
-"chunk": 21
-},
-{
-"w": "client.",
-"start": 23.0,
-"end": 23.5,
-"chunk": 21
-},
-{
-"w": "A",
-"start": 24.04,
-"end": 24.12,
-"chunk": 22
-},
-{
-"w": "portfolio",
-"start": 24.12,
-"end": 24.42,
-"chunk": 22
-},
-{
-"w": "that",
-"start": 24.42,
-"end": 24.96,
-"chunk": 22
-},
-{
-"w": "talks",
-"start": 24.96,
-"end": 25.18,
-"chunk": 22
-},
-{
-"w": "for",
-"start": 25.18,
-"end": 25.6,
-"chunk": 23
-},
-{
-"w": "you.",
-"start": 25.6,
-"end": 25.9,
-"chunk": 23
-},
-{
-"w": "Paper",
-"start": 26.3,
-"end": 26.48,
-"chunk": 24
-},
-{
-"w": "gets",
-"start": 26.48,
-"end": 26.8,
-"chunk": 24
-},
-{
-"w": "you",
-"start": 26.8,
-"end": 26.98,
-"chunk": 24
-},
-{
-"w": "noticed,",
-"start": 26.98,
-"end": 27.3,
-"chunk": 24
+"w": "build",
+"start": 16.2,
+"end": 16.52,
+"chunk": 16
 },
 {
 "w": "proof",
-"start": 27.92,
-"end": 28.0,
+"start": 16.52,
+"end": 16.9,
+"chunk": 16
+},
+{
+"w": "too.",
+"start": 16.9,
+"end": 17.42,
+"chunk": 16
+},
+{
+"w": "Projects,",
+"start": 17.86,
+"end": 18.26,
+"chunk": 17
+},
+{
+"w": "clients,",
+"start": 19.0,
+"end": 19.0,
+"chunk": 18
+},
+{
+"w": "stuff",
+"start": 19.74,
+"end": 19.74,
+"chunk": 19
+},
+{
+"w": "people",
+"start": 19.74,
+"end": 20.08,
+"chunk": 19
+},
+{
+"w": "can",
+"start": 20.08,
+"end": 20.3,
+"chunk": 19
+},
+{
+"w": "see.",
+"start": 20.3,
+"end": 20.6,
+"chunk": 19
+},
+{
+"w": "One",
+"start": 21.46,
+"end": 21.46,
+"chunk": 20
+},
+{
+"w": "project,",
+"start": 21.46,
+"end": 21.84,
+"chunk": 20
+},
+{
+"w": "post",
+"start": 22.24,
+"end": 22.46,
+"chunk": 21
+},
+{
+"w": "it,",
+"start": 22.46,
+"end": 22.8,
+"chunk": 21
+},
+{
+"w": "one",
+"start": 23.14,
+"end": 23.38,
+"chunk": 22
+},
+{
+"w": "real",
+"start": 23.38,
+"end": 23.7,
+"chunk": 22
+},
+{
+"w": "client.",
+"start": 23.7,
+"end": 24.18,
+"chunk": 22
+},
+{
+"w": "A",
+"start": 24.72,
+"end": 24.84,
+"chunk": 23
+},
+{
+"w": "portfolio",
+"start": 24.84,
+"end": 25.14,
+"chunk": 23
+},
+{
+"w": "that",
+"start": 25.14,
+"end": 25.64,
+"chunk": 23
+},
+{
+"w": "talks",
+"start": 25.64,
+"end": 25.88,
+"chunk": 23
+},
+{
+"w": "for",
+"start": 25.88,
+"end": 26.3,
+"chunk": 24
+},
+{
+"w": "you.",
+"start": 26.3,
+"end": 26.66,
+"chunk": 24
+},
+{
+"w": "Paper",
+"start": 26.66,
+"end": 27.32,
 "chunk": 25
 },
 {
 "w": "gets",
-"start": 28.0,
-"end": 28.5,
+"start": 27.32,
+"end": 27.6,
 "chunk": 25
 },
 {
 "w": "you",
-"start": 28.5,
-"end": 28.72,
+"start": 27.6,
+"end": 27.8,
 "chunk": 25
+},
+{
+"w": "noticed,",
+"start": 27.8,
+"end": 28.1,
+"chunk": 25
+},
+{
+"w": "proof",
+"start": 28.66,
+"end": 28.8,
+"chunk": 26
+},
+{
+"w": "gets",
+"start": 28.8,
+"end": 29.28,
+"chunk": 26
+},
+{
+"w": "you",
+"start": 29.28,
+"end": 29.5,
+"chunk": 26
 },
 {
 "w": "paid.",
-"start": 28.72,
-"end": 29.02,
-"chunk": 25
-},
-{
-"w": "Reality",
-"start": 29.02,
+"start": 29.5,
 "end": 29.8,
 "chunk": 26
 },
 {
+"w": "Reality",
+"start": 30.28,
+"end": 30.54,
+"chunk": 27
+},
+{
 "w": "is",
-"start": 29.8,
-"end": 30.34,
-"chunk": 26
+"start": 30.54,
+"end": 31.16,
+"chunk": 27
 },
 {
 "w": "your",
-"start": 30.34,
-"end": 30.58,
-"chunk": 26
+"start": 31.16,
+"end": 31.4,
+"chunk": 27
 },
 {
 "w": "choice.",
-"start": 30.58,
-"end": 30.96,
-"chunk": 26
+"start": 31.4,
+"end": 31.76,
+"chunk": 27
 },
 {
 "w": "Show",
-"start": 31.38,
-"end": 31.64,
-"chunk": 27
+"start": 32.28,
+"end": 32.5,
+"chunk": 28
 },
 {
 "w": "your",
-"start": 31.64,
-"end": 31.82,
-"chunk": 27
+"start": 32.5,
+"end": 32.72,
+"chunk": 28
+},
+{
+"w": "fucking",
+"start": 32.72,
+"end": 33.18,
+"chunk": 28
 },
 {
 "w": "work.",
-"start": 31.82,
-"end": 32.12,
-"chunk": 27
+"start": 33.18,
+"end": 33.52,
+"chunk": 28
 }
 ]
 }
