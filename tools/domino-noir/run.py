@@ -11,12 +11,13 @@ MODELS = os.environ.get('DN_MODELS', os.path.join(HERE, 'models'))
 K = Kokoro(os.path.join(MODELS, 'kokoro-v1.0.onnx'), os.path.join(MODELS, 'voices-v1.0.bin'))
 specs = importlib.import_module(sys.argv[1].replace('.py', ''))
 V, CH = specs.V, getattr(specs, 'CHANNEL', 'book')
+VideoCls = getattr(specs, 'VIDEO', NoirVideo)   # specs may choose another renderer (e.g. wow.TableVideo)
 mode = sys.argv[2]
 keys = sys.argv[3].split(',') if len(sys.argv) > 3 and sys.argv[3] != 'all' else list(V)
 os.makedirs('out', exist_ok=True)
 for key in keys:
     date, scenes = V[key]
-    v = NoirVideo(key, date, scenes, f'build/{key}', channel=CH); v.voice(K)
+    v = VideoCls(key, date, scenes, f'build/{key}', channel=CH); v.voice(K)
     if mode == 'stills':
         ts = []
         for i in range(len(scenes)): ts += [v.starts[i] + v.durs[i] * 0.35, v.starts[i] + v.durs[i] * 0.85]

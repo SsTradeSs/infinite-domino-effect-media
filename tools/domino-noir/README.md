@@ -413,3 +413,50 @@ Environment overrides: `DN_MODELS` (voice model folder), `DN_FONTS`, `DN_COVER`.
 - **reality.is.your.choice:** the sample `ryc_001_the_box` is rendered (`videos/reality/`). It has not been posted, and the account is not yet connected to Buffer.
 - **Book account:** the Blueprint and earlier posts stay scheduled as they are. The Domino Noir test `noir_test_dollar` is in `videos/noir/` and not scheduled.
 - **Next:** set up the account (Section 5 checklist), approve a first batch of topics, then render and schedule them.
+
+---
+
+## 12. Kitchen Table (test series, Dec 2026)
+
+A second visual language for the book account, built because the charcoal Noir stage started to feel stale.
+Files: `wow.py` (scenes + `TableVideo` renderer), `specs_test.py` (three test videos), `peek.py` (frame checker).
+Nothing in `noir.py`, `bp.py` or the existing specs changed; `run.py` only gained an optional `VIDEO = ...` hook in a specs module.
+
+**The look.** One cream paper tabletop, lit from the upper left, the same world as the book cover: ivory dominoes
+with real pips, thermal receipts, sticky notes, coins, a phone, pump price wheels, a plate. Everything casts a soft
+two-layer shadow and is *set down* with weight (`drop()`: lift, scale and shadow settle). Ink type (Inter Black) for
+numbers, a serif italic (Liberation Serif) for the author's own words and sticky notes, DejaVu Sans Mono for
+receipts and wheels. Captions are ink with highlighter swipes on keywords (`[word|R/G/A/B]`; `W` = plain ink).
+The countdown badge is a small red-bordered paper ticket. Scenes hand off with a motion-blurred vertical whip pan
+across the table (`tr='whip'`, default) or a hard match cut (`tr='cut'`). A scene can set `P['_dark']` (0..1) to
+darken the caption band (used by the dashboard moment).
+
+Palette: paper `#ECE5D8`, ink `#211F1C`, cover red `#B82B24` (money lost), green `#267D4A` (the way out),
+amber `#DB8F1A`, blue `#265CA3`, ivory dominoes, sticky yellow.
+
+**Pacing.** `TableVideo` speaks at 1.18x and trims punctuation pauses to 0.14 s (`MAXGAP`), so ~90 spoken words fit
+in about 32 s. Scene 0 starts at t = 0, so the hook number is on screen in frame 0.
+
+| type | Shows | Key params |
+|---|---|---|
+| `k_grid` | Hook: macro shot of one domino, camera pulls out to 100 dominoes; N fall and turn red | `big, sub[2], lit, foot, source` |
+| `k_odo` | Mechanical counter wheels roll a rate down; paper date tag flips | `title, label, frm, to, d0, d1, roll0, roll1, source` |
+| `k_chain` | Cover-style side-view chain with paper tags; head-fake title struck in red marker; optional card terminal that flips to DECLINED | `t1, t2, strike, chain, names, labels[[l1,l2]], falls[fractions], terminal, term_label` |
+| `k_buffer` | Coins stack up; the first domino tips and is caught by the stack; the rest get green checks; sticky note | `title, coins0, coins1, fall, hardship, buffer, note_head, note, labels` |
+| `k_deal` | Hook: 10 receipts dealt onto the table, N stamped CARD | `big, sub, lit[idx], stamp, stamp0, source` |
+| `k_cards` | Two generic cards slide in with embossed stats | `title, top/bot=(big, line, rgb), second, source` |
+| `k_print` | Head fake struck, then a thermal printer feeds a receipt up with the answer and tears it off | `t1, strike, print0, print1, length, lines[(y, text, size, face, colour)]` |
+| `k_ring` | Top-down ring of 18 dominoes falls all the way round, resets itself and starts again | `names, labels[4], start, end, center` |
+| `k_phone` | Card app: marker circles the APR row, then the screen slides to a call; two sticky notes | `circle, call, head1, note1, head2, note2` |
+| `k_pump` | `mode='hook'`: pump price wheels slot-spin and land on the price + stamp. `mode='compare'`: two price rows, the second rolls up | `title, to, stamp, foot, source` / `rows[(label, frm, to)]` |
+| `k_plate` | Dark dashboard fuel gauge; lights come up and the gauge is a plate; the needle sweeps to F and eats the pie | `quote, by, lights, sweep0, sweep1, left` |
+| `k_map` | Paper map: separate errand trips fade, one green loop is drawn; sticky note | `title, sub, pins[(label,x,y)], loop, sticky, note_head, note` |
+| `k_end` | Book cover dropped on the table, OUT DEC 15 stamp, sticky note with the comment prompt | `prompt` |
+
+Commands:
+```bash
+python3 peek.py specs_test t3_gas_or_food every:1.5          # contact sheet every 1.5 s -> build/<key>/peek.png
+python3 run.py specs_test stills t1_emergency_1000
+python3 run.py specs_test render t1_emergency_1000,t2_groceries_card,t3_gas_or_food   # ~6-8 min each on 2 cores
+```
+Rendering is heavier than Noir (blurred shadows, paper texture): run at most two renders at once on 2 cores.
