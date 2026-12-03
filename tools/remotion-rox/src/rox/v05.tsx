@@ -28,8 +28,8 @@ export const V05: React.FC = () => {
           <div style={{ position: "absolute", left: 120, top: 520, width: 560, height: 260, borderRadius: 30, background: "#0e0505", border: "8px solid #2a1210", boxShadow: "0 0 80px rgba(255,40,30,.25)", transform: `scale(${1 + 0.07 * punch}) rotate(${Math.sin(t * 60) * 3 * punch}deg)` }}>
             <div style={{ fontFamily: DIGI, fontWeight: 900, fontSize: 170, color: "#ff3b30", textShadow: "0 0 30px #ff2b1d", textAlign: "center", lineHeight: "230px" }}>{clock}</div>
           </div>
-          <div style={{ position: "absolute", left: 130, top: 810, fontFamily: ANTON, fontSize: 84, color: ACCENT }}>{hits ? `SNOOZE ×${hits}` : "6:00 AM"}</div>
-          {t >= tBorrow ? <div style={{ position: "absolute", left: 140, top: 940, fontFamily: INTER, fontWeight: 800, fontSize: 38, color: "#fff", opacity: 0.8 }}>borrowing from a future that never pays you back</div> : null}
+          <div style={{ position: "absolute", left: 130, top: 430, fontFamily: ANTON, fontSize: 84, color: ACCENT }}>{hits ? `SNOOZE ×${hits}` : "6:00 AM"}</div>
+          {t >= tBorrow ? <div style={{ position: "absolute", left: 130, top: 340, width: 440, fontFamily: INTER, fontWeight: 800, fontSize: 30, color: "#fff", opacity: 0.8 }}>borrowing from a future that never pays you back</div> : null}
           {/* bed */}
           <svg width={1080} height={1920} style={{ position: "absolute", inset: 0, opacity: sceneA }}>
             <rect x={20} y={1000} width={720} height={60} rx={14} fill="#1a1e2b" />
@@ -50,14 +50,14 @@ export const V05: React.FC = () => {
               <div style={{ fontFamily: DIGI, fontWeight: 900, fontSize: 44, color: c as string, marginTop: 6 }}>24:00</div>
             </div>
           ))}
-          <div style={{ position: "absolute", left: 340, top: 880, width: 680, fontFamily: ANTON, fontSize: 64, color: ACCENT, opacity: pop(t, tStands), transform: `scale(${pop(t, tStands)})` }}>ONE OF THEM STANDS UP.</div>
+          <div style={{ position: "absolute", left: 420, top: 880, width: 600, fontFamily: ANTON, fontSize: 56, color: ACCENT, opacity: pop(t, tStands) * (t < tStand - 0.1 ? 1 : 0), transform: `scale(${pop(t, tStands)})` }}>ONE OF THEM STANDS UP.</div>
         </AbsoluteFill>
       </Scene>
       <Stage x={250} a={prog(t, tStands - 0.2, tStands + 0.3)} />
       <Rox x={250} t={t} u={380} pose={t < tStand ? "slump" : t < tReal ? "point" : "cheer"} a={prog(t, tStands - 0.2, tStands + 0.3)} y={GROUND + 40 * (1 - up)} />
       <Scene from={tStand - 0.2} to={tReal - 0.05}>
-        <AbsoluteFill style={{ alignItems: "center", paddingTop: 1000 }}>
-          <div style={{ fontFamily: ANTON, fontSize: 130, color: RED, transform: `scale(${pop(t, tStand)}) rotate(-3deg)` }}>STAND THE F*CK UP</div>
+        <AbsoluteFill style={{ alignItems: "flex-end", paddingTop: 640, paddingRight: 40 }}>
+          <div style={{ width: 640, textAlign: "center", fontFamily: ANTON, fontSize: 110, color: RED, transform: `scale(${pop(t, tStand)}) rotate(-3deg)` }}>STAND THE F*CK UP</div>
         </AbsoluteFill>
       </Scene>
       <Scene from={tReal - 0.05} to={99}>

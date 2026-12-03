@@ -35,7 +35,7 @@ export const V08: React.FC = () => {
           {ripT > 0 ? <div style={{ position: "absolute", left: 700 + ripT * 120, top: 600 + ripT * 220, width: 160, height: 180, background: "#f4f1ea", borderRadius: 12, transform: `rotate(${30 + ripT * 120}deg)`, opacity: 1 - ripT }} /> : null}
           {/* years counter + cobwebs + magazines */}
           {t > tYears ? <div style={{ position: "absolute", left: 90, top: 450, fontFamily: ANTON, fontSize: 72, color: "#fff", opacity: pop(t, tYears) }}>WAITING: <span style={{ color: RED }}>{yrs + 1} YR{yrs ? "S" : ""}</span></div> : null}
-          {t > tMag - 0.3 && t < tFuck ? <div style={{ position: "absolute", left: 90, top: 640, width: 380, background: "#1d1d22", border: "4px solid #333", borderRadius: 10, padding: 20, fontFamily: ANTON, fontSize: 52, color: ACCENT, transform: `rotate(3deg) scale(${pop(t, tMag - 0.3)})` }}>OTHER PEOPLE'S LIVES</div> : null}
+          {t > tMag - 0.3 && t < tFuck ? <div style={{ position: "absolute", left: 360, top: 700, width: 300, background: "#1d1d22", border: "4px solid #333", borderRadius: 10, padding: 20, fontFamily: ANTON, fontSize: 52, color: ACCENT, transform: `rotate(3deg) scale(${pop(t, tMag - 0.3)})` }}>OTHER PEOPLE'S LIVES</div> : null}
           <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
             {/* chairs */}
             {[130, 330, 530, 730].map((x, i) => (<g key={i} stroke="#555" strokeWidth={8} fill="none" opacity={0.9}><polyline points={`${x},${GROUND - 170} ${x},${GROUND - 90} ${x + 110},${GROUND - 90}`} /><line x1={x + 10} y1={GROUND - 90} x2={x + 10} y2={GROUND} /><line x1={x + 100} y1={GROUND - 90} x2={x + 100} y2={GROUND} /></g>))}

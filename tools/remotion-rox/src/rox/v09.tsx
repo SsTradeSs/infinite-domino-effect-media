@@ -55,7 +55,7 @@ export const V09: React.FC = () => {
               <div style={{ width: 230, height: 120, background: PAPER, borderRadius: 10, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: ANTON, fontSize: 52, color: INK }}>CH. 1</div>
               <div style={{ fontFamily: INTER, fontWeight: 800, fontSize: 30, color: "#fff", textAlign: "center", marginTop: 8 }}>YOURS</div>
             </div>
-            <div style={{ fontFamily: ANTON, fontSize: 80, color: RED }}>≠</div>
+            <div style={{ fontFamily: ANTON, fontSize: 80, color: RED, opacity: pop(t, D.at("chapter", 1)) }}>≠</div>
             <div style={{ opacity: pop(t, D.at("chapter", 1)), transform: `scale(${pop(t, D.at("chapter", 1))})` }}>
               {[0, 1, 2, 3, 4, 5].map((i) => (<div key={i} style={{ width: 230 + (i % 2) * 14, height: 64, background: i % 2 ? "#ffd23f" : PAPER, borderRadius: 8, marginTop: 6, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: ANTON, fontSize: 36, color: INK }}>{i === 0 ? "CH. 20" : ""}</div>))}
               <div style={{ fontFamily: INTER, fontWeight: 800, fontSize: 30, color: "#fff", textAlign: "center", marginTop: 8 }}>HIS</div>

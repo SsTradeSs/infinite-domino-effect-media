@@ -42,8 +42,8 @@ export const V02: React.FC = () => {
       </Scene>
       <Scene from={tRec} to={tReal - 0.05}>
         <AbsoluteFill>
-          <div style={{ position: "absolute", left: 460, top: 130, width: 270 + 280, height: 12, background: "#111", borderRadius: 8, boxShadow: "0 0 0 6px #2a2a2e" }} />
-          <div style={{ position: "absolute", left: 480, top: 142, width: 530, height: 800, overflow: "hidden", clipPath: "inset(0 0 0 0)" }}>
+          <div style={{ position: "absolute", left: 390, top: 130, width: 640, height: 12, background: "#111", borderRadius: 8, boxShadow: "0 0 0 6px #2a2a2e" }} />
+          <div style={{ position: "absolute", left: 410, top: 142, width: 530, height: 800, overflow: "hidden", transformOrigin: "top left", transform: "scale(1.18)" }}>
             <div style={{ background: PAPER, color: INK, fontFamily: MONO, fontWeight: 700, fontSize: 30, padding: "24px 20px", minHeight: 800, transform: `translateY(${-off}px)`, boxShadow: "0 10px 0 rgba(0,0,0,.3)" }}>
               {shown.map((l, i) => {
                 const p = prog(t, l.t0, l.t0 + 0.25);
@@ -52,10 +52,10 @@ export const V02: React.FC = () => {
             </div>
           </div>
           {t > D.at("fucking") && t < D.at("fucking") + 2.2 ? (
-            <div style={{ position: "absolute", left: 520, top: 760, fontFamily: ANTON, fontSize: 110, color: RED, border: `10px solid ${RED}`, padding: "0 22px", transform: `rotate(-9deg) scale(${pop(t, D.at("fucking"))})` }}>LATTE &gt; FUTURE</div>
+            <div style={{ position: "absolute", left: 430, top: 1010, fontFamily: ANTON, fontSize: 90, color: RED, border: `10px solid ${RED}`, padding: "0 22px", transform: `rotate(-9deg) scale(${pop(t, D.at("fucking"))})` }}>LATTE &gt; FUTURE</div>
           ) : null}
           {t > D.at("cancel") ? (
-            <div style={{ position: "absolute", left: 540, top: 800, fontFamily: ANTON, fontSize: 120, color: "#fff", background: RED, padding: "0 24px", transform: `rotate(5deg) scale(${pop(t, D.at("cancel"))})` }}>CANCEL</div>
+            <div style={{ position: "absolute", left: 560, top: 1020, fontFamily: ANTON, fontSize: 100, color: "#fff", background: RED, padding: "0 24px", transform: `rotate(5deg) scale(${pop(t, D.at("cancel"))})` }}>CANCEL</div>
           ) : null}
         </AbsoluteFill>
       </Scene>
@@ -65,7 +65,7 @@ export const V02: React.FC = () => {
           <rect x={560} y={660} width={300} height={400} rx={40} fill="none" stroke="#fff" strokeWidth={10} />
           <rect x={572} y={1060 - 380 * fund * 0.5} width={276} height={380 * fund * 0.5} rx={28} fill={GREEN} opacity={0.85} />
           <text x={710} y={640} textAnchor="middle" fontFamily={ANTON} fontSize={70} fill="#fff">THE FUND</text>
-          {Array.from({ length: 6 }).map((_, i) => (<circle key={i} cx={620 + i * 40} cy={420 + ((t * 300 + i * 90) % 480)} r={24} fill={ACCENT} opacity={t > D.at("fund") - 0.6 ? 0.9 : 0} />))}
+          {Array.from({ length: 6 }).map((_, i) => (<circle key={i} cx={620 + i * 40} cy={420 + ((t * 300 + i * 90) % 230)} r={24} fill={ACCENT} opacity={t > D.at("fund") - 0.6 ? 0.9 : 0} />))}
         </svg>
       </Scene>
     </Frame>

@@ -23,7 +23,7 @@ export const V01: React.FC = () => {
   const swipe = idx > 0 && loc < 0.15 ? 1 - loc / 0.15 : 0;
   const ticks = Math.floor(interpolate(t, [tEvery, t51], [0, 51], clamp));
   const flip = prog(t, t51 + 0.1, t51 + 0.4);
-  const day = Math.floor(interpolate(t, [b2, tBen], [1, 31], clamp));
+  const day = 3;
   const lid = prog(t, tLap - 0.1, tLap + 0.9);
   const standing = t < tReal - 0.1 ? 1 : 1 - prog(t, tReal + 0.2, tReal + 0.6);
   return (
@@ -56,9 +56,9 @@ export const V01: React.FC = () => {
       <Scene from={b2} to={b3}>
         <AbsoluteFill style={{ left: 420, top: 170 }}>
           <div style={{ width: 600, background: "#16161a", borderRadius: 30, padding: 30, border: "4px solid #2a2a30" }}>
-            <div style={{ fontFamily: ANTON, fontSize: 60, color: "#fff" }}>DECEMBER <span style={{ color: RED }}>{Math.max(0, 31 - day)} DAYS LEFT</span></div>
+            <div style={{ fontFamily: ANTON, fontSize: 60, color: "#fff" }}>DECEMBER <span style={{ color: RED }}>{31 - day} DAYS LEFT</span></div>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 24 }}>
-              {Array.from({ length: 31 }).map((_, i) => (<div key={i} style={{ width: 70, height: 70, borderRadius: 14, background: i < day ? "#2a2a30" : i < 20 ? "#2a2a30" : "#fff", color: i < day ? "#555" : INK, fontFamily: INTER, fontWeight: 800, fontSize: 28, display: "flex", alignItems: "center", justifyContent: "center", textDecoration: i < day ? "line-through" : "none" }}>{i + 1}</div>))}
+              {Array.from({ length: 31 }).map((_, i) => (<div key={i} style={{ width: 70, height: 70, borderRadius: 14, background: i < day ? "#2a2a30" : "#fff", color: i < day ? "#555" : INK, fontFamily: INTER, fontWeight: 800, fontSize: 28, display: "flex", alignItems: "center", justifyContent: "center", textDecoration: i < day ? "line-through" : "none" }}>{i + 1}</div>))}
             </div>
             <div style={{ display: "flex", gap: 14, marginTop: 30, flexWrap: "wrap" }}>
               {[["START", D.at("start")], ["SHIP", D.at("ship")], ["FIRST BENJAMIN", tBen]].map(([l, t0], i) => (

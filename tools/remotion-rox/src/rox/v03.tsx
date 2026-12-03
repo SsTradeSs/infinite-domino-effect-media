@@ -47,7 +47,7 @@ export const V03: React.FC = () => {
       </Scene>
       <Scene from={tReal - 0.1} to={99}>
         <Finale t0={tReal} />
-        <AbsoluteFill style={{ top: 520, alignItems: "center" }}>
+        <AbsoluteFill style={{ top: 400, alignItems: "center" }}>
           <div style={{ fontFamily: ANTON, fontSize: 120, color: CY, opacity: pop(t, D.at("pick")), transform: `scale(${pop(t, D.at("pick"))})` }}>PICK YOUR DECEMBER</div>
         </AbsoluteFill>
         <Rox x={330} t={t} pose="cheer" />

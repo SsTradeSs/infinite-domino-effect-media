@@ -18,7 +18,7 @@ export const V07: React.FC = () => {
   const total = `${Math.floor(mins / 60)}h ${String(mins % 60).padStart(2, "0")}m`;
   const chips = [["A TRADE", tTrade], ["A BUSINESS", D.at("business")], ["A BOOK", tBook]] as const;
   return (
-    <Frame D={D} file="b2_07_screentime" cap="ios" swears={[D.at("fucking")]} bg="#000" capTop={1250}>
+    <Frame D={D} file="b2_07_screentime" cap="ios" swears={[D.at("fucking")]} bg="#000" capTop={1460}>
       <Stage x={170} />
       <Rox x={170} t={t} u={340} pose={t < tHalf ? "slump" : t < tReal ? "point" : "cheer"} />
       <Scene from={0} to={tReal - 0.05}>
@@ -39,7 +39,7 @@ export const V07: React.FC = () => {
             </div>
           </div>
           {t > tJob && t < tHalf - 0.5 ? (
-            <div style={{ position: "absolute", left: 330, top: 1030, width: 700, background: PAPER_, color: INK, borderRadius: 18, padding: "18px 28px", fontFamily: INTER, fontWeight: 800, fontSize: 36, transform: `rotate(-1.5deg) scale(${pop(t, tJob)})` }}>
+            <div style={{ position: "absolute", left: 330, top: 1135, width: 700, background: PAPER_, color: INK, borderRadius: 18, padding: "18px 28px", fontFamily: INTER, fontWeight: 800, fontSize: 36, transform: `rotate(-1.5deg) scale(${pop(t, tJob)})` }}>
               PART-TIME JOB · {t > t46 ? "46" : "…"} HRS/WEEK<br /><span style={{ color: RED, fontFamily: ANTON, fontSize: 56 }}>PAID: $0.00</span>
             </div>
           ) : null}

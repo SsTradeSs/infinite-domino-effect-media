@@ -72,7 +72,7 @@ export type Cap = "pop" | "receipt" | "bubble" | "digital" | "chat" | "ios" | "l
 
 const txt = (w: W) => (MASK[clean(w.w)] ?? w.w).replace(/[.,!?]$/, "");
 
-export const Captions: React.FC<{ D: Ctx; v: Cap; top?: number; tint?: (t: number) => string }> = ({ D, v, top = 1290, tint }) => {
+export const Captions: React.FC<{ D: Ctx; v: Cap; top?: number; tint?: (t: number) => string }> = ({ D, v, top = 1380, tint }) => {
   const { t, fps } = useT();
   const gs = React.useMemo(() => group(D.d.words), [D]);
   const gi = gs.findIndex((g, i) => {
@@ -219,7 +219,7 @@ export const Frame: React.FC<{ D: Ctx; file: string; cap: Cap; swears?: number[]
   return (
     <AbsoluteFill style={{ background: bg }}>
       <Audio src={staticFile(`rox/b2/${file}.wav`)} />
-      <AbsoluteFill style={{ transform: `scale(${1 + 0.05 * k}) translateX(${Math.sin(t * 110) * 9 * k}px)` }}>{children}</AbsoluteFill>
+      <AbsoluteFill style={{ transform: `translateY(110px) scale(${1 + 0.05 * k}) translateX(${Math.sin(t * 110) * 9 * k}px)` }}>{children}</AbsoluteFill>
       <AbsoluteFill style={{ background: "#fff", opacity: flash }} />
       <Captions D={D} v={cap} top={capTop} tint={tint} />
     </AbsoluteFill>
