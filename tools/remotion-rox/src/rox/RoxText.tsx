@@ -447,7 +447,7 @@ const Checklist: React.FC = () => {
 };
 
 // ---------------------------------------------------------------- bedroom opener (moonlight through the curtains)
-const BedScene: React.FC = () => {
+export const BedScene: React.FC = () => {
   const { t } = useT();
   const breathe = Math.sin(t * 2.1) * 3;
   const glow = 0.85 + 0.15 * Math.sin(t * 7) * Math.sin(t * 1.3);
@@ -512,7 +512,7 @@ const BedScene: React.FC = () => {
   );
 };
 
-const Desk: React.FC<{ lid: number }> = ({ lid }) => {
+export const Desk: React.FC<{ lid: number }> = ({ lid }) => {
   const x = 330, y = GROUND;
   return (
     <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
