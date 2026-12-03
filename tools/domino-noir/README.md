@@ -476,3 +476,18 @@ Files: `wow2.py` (new scenes + `W2Video`), `specs_w2.py` (20 videos), `manifest_
 - `k_cal` gained `book=False` to hide the blue BOOK label on the 15th when that cell is marked.
 - `specs_w2.at(say, phrase)` returns the voice fraction where a phrase starts, so reveals land on the word.
 - Avoid `k_odo` for real stats: it rolls through in-between numbers. Use `k_flip mode='change'`.
+
+---
+
+## 14. Wave 3 (Dec 18–25, 2026)
+
+Files: `wow3.py` (new `k_ask` scene + weekdays for the tear-off calendar through Dec 31; `W3Video` = `W2Video`), `specs_w3.py` (24 videos),
+`manifest_w3.py` -> `out/w3_manifest.json`. Renders took about 3 min each, two at a time.
+
+- **Post-launch:** badge and end card read OUT NOW with "link in bio". Dec 25 posts use `end(prompt, date, xmas=True)`:
+  closing line "Merry Christmas, from my table to yours." (no "link in bio" spoken; the card still shows OUT NOW).
+- **`k_ask`:** index card with the comment question (speech-bubble tab), stakes number under it from frame 0, amber underline on the spoken word.
+  Used for the "a question we ask every video" posts; no commenters are shown or invented.
+- Final titles/captions live in `_FINAL` at the bottom of `specs_w3.py` (trimmed to 80 / 300 chars).
+- `k_text` with a `note` puts the sticky on the phone's corner: leave `note` out.
+- Winter solstice 2026 is Mon Dec 21, 2:50 p.m. CT.
