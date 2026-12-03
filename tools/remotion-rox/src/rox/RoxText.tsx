@@ -380,7 +380,7 @@ const S9: React.FC = () => {
   );
 };
 
-// ---------------------------------------------------------------- noir stage + Rox figure + dominos
+// ---------------------------------------------------------------- noir stage + Rox figure
 const Stage: React.FC<{ x: number }> = ({ x }) => (
   <AbsoluteFill>
     <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
@@ -423,32 +423,92 @@ const Rox: React.FC<{ x: number; u?: number; a?: number; phone?: boolean; seated
   );
 };
 
-const Dominos: React.FC = () => {
+const Checklist: React.FC = () => {
   const { t, fps } = useT();
   const items = [
-    { label: "SMALL", t0: at("small"), x: 470 },
-    { label: "UGLY", t0: at("ugly"), x: 620 },
-    { label: "TONIGHT", t0: at("tonight"), x: 770 },
+    { label: "START SMALL", t0: at("small") },
+    { label: "START UGLY", t0: at("ugly") },
+    { label: "START TONIGHT", t0: at("tonight") },
   ];
   return (
-    <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
-      {items.map((d, i) => {
-        const p = t >= d.t0 ? spring({ frame: (t - d.t0) * fps, fps, config: { damping: 14, stiffness: 120, mass: 0.9 } }) : 0;
-        const rot = p * 86;
-        const hot = i === 2 && t >= d.t0;
+    <AbsoluteFill style={{ justifyContent: "center", alignItems: "flex-end", paddingBottom: 1000, paddingRight: 70, gap: 16, flexDirection: "column" }}>
+      {items.map((it, i) => {
+        const p = t >= it.t0 - 0.15 ? spring({ frame: (t - it.t0 + 0.15) * fps, fps, config: { damping: 14, stiffness: 190, mass: 0.7 } }) : 0;
+        const last = i === 2;
         return (
-          <g key={i}>
-            <g transform={`rotate(${rot} ${d.x + 80} ${GROUND})`}>
-              <rect x={d.x} y={GROUND - 190} width={80} height={190} rx={12} fill={hot ? ACCENT : "#F4F1EA"} />
-              <line x1={d.x + 12} y1={GROUND - 95} x2={d.x + 68} y2={GROUND - 95} stroke={INK} strokeWidth={4} />
-              <circle cx={d.x + 40} cy={GROUND - 145} r={7} fill={INK} />
-              <circle cx={d.x + 40} cy={GROUND - 45} r={7} fill={INK} />
-            </g>
-            <text x={d.x + 40} y={GROUND + 70} textAnchor="middle" fontFamily={ANTON} fontSize={44} fill={hot ? ACCENT : "#fff"} opacity={0.9}>{d.label}</text>
-          </g>
+          <div key={i} style={{ display: "flex", alignItems: "center", gap: 22, width: 640, padding: "16px 26px", borderRadius: 22, background: last ? ACCENT : "#1c1c20", color: last ? INK : "#fff", fontFamily: ANTON, fontSize: 64, opacity: p > 0 ? 1 : 0, transform: `translateX(${(1 - p) * 500}px)` }}>
+            <div style={{ width: 54, height: 54, borderRadius: 14, border: `6px solid ${last ? INK : "#fff"}`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 44 }}>{p > 0.6 ? "✓" : ""}</div>
+            {it.label}
+          </div>
         );
       })}
-    </svg>
+    </AbsoluteFill>
+  );
+};
+
+// ---------------------------------------------------------------- bedroom opener (moonlight through the curtains)
+const BedScene: React.FC = () => {
+  const { t } = useT();
+  const breathe = Math.sin(t * 2.1) * 3;
+  const glow = 0.85 + 0.15 * Math.sin(t * 7) * Math.sin(t * 1.3);
+  const flick = 0.9 + 0.1 * Math.sin(t * 0.9);
+  const push = 1 + t * 0.012;
+  return (
+    <AbsoluteFill style={{ transform: `scale(${push})`, transformOrigin: "30% 70%" }}>
+      <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+        <defs>
+          <linearGradient id="room" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#0d1220" /><stop offset="1" stopColor="#07080c" /></linearGradient>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#15213c" /><stop offset="1" stopColor="#2c4673" /></linearGradient>
+          <linearGradient id="beam" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#a9c4ff" stopOpacity="0.34" /><stop offset="1" stopColor="#a9c4ff" stopOpacity="0.04" /></linearGradient>
+          <radialGradient id="moonhalo"><stop offset="0" stopColor="#dfe8ff" stopOpacity="0.9" /><stop offset="1" stopColor="#dfe8ff" stopOpacity="0" /></radialGradient>
+          <radialGradient id="phoneglow"><stop offset="0" stopColor="#9ad1ff" stopOpacity="0.55" /><stop offset="1" stopColor="#9ad1ff" stopOpacity="0" /></radialGradient>
+          <filter id="soft"><feGaussianBlur stdDeviation="14" /></filter>
+          <filter id="soft2"><feGaussianBlur stdDeviation="5" /></filter>
+        </defs>
+        <rect x={0} y={0} width={1080} height={GROUND + 40} fill="url(#room)" />
+        {/* window */}
+        <rect x={80} y={170} width={290} height={400} fill="url(#sky)" stroke="#1d2433" strokeWidth={10} />
+        <circle cx={250} cy={290} r={110} fill="url(#moonhalo)" opacity={flick} />
+        <circle cx={250} cy={290} r={34} fill="#eef3ff" />
+        <line x1={225} y1={170} x2={225} y2={570} stroke="#1d2433" strokeWidth={8} />
+        <line x1={80} y1={380} x2={370} y2={380} stroke="#1d2433" strokeWidth={8} />
+        {/* curtains with a gap that lets the light through */}
+        <rect x={40} y={150} width={120} height={470} fill="#161a27" />
+        <rect x={300} y={150} width={110} height={470} fill="#161a27" />
+        {[70, 100, 130, 330, 365, 395].map((x) => (<line key={x} x1={x} y1={150} x2={x} y2={620} stroke="#0e111b" strokeWidth={7} />))}
+        <line x1={20} y1={150} x2={430} y2={150} stroke="#2a3042" strokeWidth={8} />
+        {/* moonlight falling across the bed */}
+        <g filter="url(#soft)" opacity={flick}>
+          <polygon points="150,570 330,570 780,1050 330,1050" fill="url(#beam)" />
+          <polygon points="205,570 235,570 470,1050 380,1050" fill="#cfe0ff" opacity={0.10} />
+        </g>
+        {/* bed */}
+        <rect x={20} y={960} width={600} height={40} rx={10} fill="#10131c" />
+        <rect x={20} y={900} width={620} height={90} rx={26} fill="#1a1e2b" />
+        <rect x={30} y={820} width={40} height={180} rx={10} fill="#10131c" />
+        <rect x={80} y={846} width={190} height={74} rx={34} fill="#2b3142" />
+        <rect x={20} y={1000} width={14} height={60} fill="#10131c" /><rect x={606} y={1000} width={14} height={60} fill="#10131c" />
+        {/* Rox lying on her side under the blanket */}
+        <g transform={`translate(0 ${breathe * 0.6})`}>
+          <circle cx={165} cy={838} r={42} fill="#f4f1ea" />
+          <ellipse cx={175} cy={800} rx={26} ry={14} fill="#f4f1ea" opacity={0.0} />
+        </g>
+        <g transform={`translate(0 ${breathe})`}>
+          <rect x={200} y={862} width={410} height={124} rx={56} fill="#242c42" />
+          <path d="M 230 880 Q 330 850 430 884 T 600 890" stroke="#37405c" strokeWidth={5} fill="none" opacity={0.7} />
+          <path d="M 250 940 Q 360 915 470 945 T 600 950" stroke="#37405c" strokeWidth={4} fill="none" opacity={0.6} />
+        </g>
+        {/* raised arm holding the phone */}
+        <polyline points="215,885 262,812 300,758" stroke="#f4f1ea" strokeWidth={22} strokeLinecap="round" fill="none" />
+        <circle cx={300} cy={736} r={150} fill="url(#phoneglow)" opacity={glow} />
+        <g transform="rotate(14 300 736)">
+          <rect x={268} y={680} width={66} height={112} rx={12} fill="#cfe7ff" opacity={glow} />
+          <rect x={274} y={688} width={54} height={96} rx={8} fill="#7fb8ff" opacity={0.7 * glow} />
+        </g>
+        {/* face lit by the phone */}
+        <circle cx={185} cy={832} r={150} fill="url(#phoneglow)" opacity={0.18 * glow} filter="url(#soft2)" />
+      </svg>
+    </AbsoluteFill>
   );
 };
 
@@ -509,16 +569,16 @@ export const RoxText: React.FC = () => {
   return (
     <AbsoluteFill style={{ background: INK }}>
       <Audio src={staticFile("rox/voice.wav")} endAt={Math.round(35.0 * ROX_FPS)} />
-      <Stage x={t < tPut ? 260 : 330} />
-      <Rox x={260} a={standing * dim} phone={withPhone} shake={hit ? Math.sin(t * 100) * 10 * k : 0} tilt={hit ? -5 * k : 0} />
-      <Scene from={b.s1[0]} to={b.s1[1]}><S1 /></Scene>
+      {t >= b.s1[1] - 0.2 ? <Stage x={t < tPut ? 260 : 330} /> : null}
+      <Rox x={260} a={standing * dim * prog(t, b.s1[1] - 0.1, b.s1[1] + 0.3)} phone={withPhone} shake={hit ? Math.sin(t * 100) * 10 * k : 0} tilt={hit ? -5 * k : 0} />
+      <Scene from={b.s1[0]} to={b.s1[1]}><BedScene /><S1 /></Scene>
       <Scene from={b.s2[0]} to={b.s2[1]}><S2 from={b.s2[0]} /></Scene>
       <Scene from={b.s3[0]} to={b.s3[1]}><S3 from={b.s3[0]} /></Scene>
       <Scene from={b.s4[0]} to={b.s4[1]}><S4 /></Scene>
       <Scene from={b.s5[0]} to={b.s5[1]}><S5 from={b.s5[0]} /></Scene>
       <Scene from={b.s6[0]} to={b.s6[1]}><S6 /></Scene>
       <Scene from={b.s7[0]} to={b.s7[1]}><S7 from={b.s7[0]} /></Scene>
-      <Scene from={b.s8[0]} to={b.s8[1]}><Dominos /></Scene>
+      <Scene from={b.s8[0]} to={b.s8[1]}><Checklist /></Scene>
       <Scene from={b.s9[0]} to={b.s9[1]}><S9 /></Scene>
       <Captions />
     </AbsoluteFill>
