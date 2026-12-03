@@ -139,21 +139,23 @@ const Scene: React.FC<{ from: number; to: number; children: React.ReactNode }> =
   );
 };
 
-// A phone body for scenes that live on a screen
-const Phone: React.FC<{ children: React.ReactNode; push?: number; slideOut?: number }> = ({ children, push = 0, slideOut = 0 }) => (
+// A phone body for scenes that live on a screen (scaled card to the right of Rox)
+const GROUND = 1060;
+const Phone: React.FC<{ children: React.ReactNode; push?: number }> = ({ children, push = 0 }) => (
   <div
     style={{
       position: "absolute",
-      left: 190,
-      top: 150 + slideOut * 2100,
+      left: 505,
+      top: 150,
       width: 700,
       height: 1040,
       borderRadius: 74,
       background: "#050507",
       border: "10px solid #26262b",
-      boxShadow: "0 40px 120px rgba(0,0,0,0.7)",
+      boxShadow: "0 0 80px rgba(255,255,255,0.10)",
       overflow: "hidden",
-      transform: `scale(${1 + push * 0.05})`,
+      transformOrigin: "top left",
+      transform: `scale(${0.62 * (1 + push * 0.04)})`,
     }}
   >
     {children}
@@ -264,18 +266,18 @@ const S4: React.FC = () => {
     { txt: "ONE IDEA", t0: at("one", 1) ?? at("idea") },
   ];
   return (
-    <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", gap: 26, flexDirection: "column", paddingBottom: 520 }}>
+    <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", gap: 14, flexDirection: "column", paddingBottom: 1000 }}>
       {items.map((it, i) => {
         const p = t >= it.t0 ? spring({ frame: (t - it.t0) * fps, fps, config: { damping: 13, stiffness: 200, mass: 0.7 } }) : 0;
         return (
           <div
             key={i}
             style={{
-              width: 800,
-              padding: "30px 0",
+              width: 620,
+              padding: "14px 0",
               textAlign: "center",
               fontFamily: ANTON,
-              fontSize: 120,
+              fontSize: 92,
               color: INK,
               background: i === 2 ? ACCENT : PAPER,
               borderRadius: 28,
@@ -298,12 +300,12 @@ const S5: React.FC<{ from: number }> = ({ from }) => {
   const pct = interpolate(t, [from, from + 2.2], [0, 99], { ...clamp, easing: ease });
   const flip = prog(t, tPerm - 0.05, tPerm + 0.2);
   return (
-    <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", paddingBottom: 560 }}>
-      <div style={{ width: 860, fontFamily: INTER }}>
+    <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", paddingBottom: 1000, paddingLeft: 300 }}>
+      <div style={{ width: 640, fontFamily: INTER }}>
         <div style={{ fontFamily: ANTON, fontSize: 70, color: "#fff", opacity: 0.8, marginBottom: 18 }}>LOADING…</div>
         <div style={{ position: "relative", height: 74, marginBottom: 26 }}>
-          <div style={{ position: "absolute", fontFamily: ANTON, fontSize: 120, color: "#fff", opacity: 1 - flip, textDecoration: "line-through", textDecorationColor: RED, textDecorationThickness: 10 }}>MONEY</div>
-          <div style={{ position: "absolute", fontFamily: ANTON, fontSize: 120, color: ACCENT, opacity: flip, transform: `translateY(${(1 - flip) * 40}px)` }}>PERMISSION</div>
+          <div style={{ position: "absolute", fontFamily: ANTON, fontSize: 100, color: "#fff", opacity: 1 - flip, textDecoration: "line-through", textDecorationColor: RED, textDecorationThickness: 10 }}>MONEY</div>
+          <div style={{ position: "absolute", fontFamily: ANTON, fontSize: 100, color: ACCENT, opacity: flip, transform: `translateY(${(1 - flip) * 40}px)` }}>PERMISSION</div>
         </div>
         <div style={{ marginTop: 120, height: 44, borderRadius: 22, background: "#26262b", overflow: "hidden" }}>
           <div style={{ width: `${pct}%`, height: 44, background: flip > 0.5 ? RED : "#fff" }} />
@@ -324,9 +326,9 @@ const S6: React.FC = () => {
   const slam = hit ? 1 + 0.16 * k : 1;
   return (
     <>
-      <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", paddingBottom: 520 }}>
+      <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", paddingBottom: 1000, paddingLeft: 200 }}>
         <div style={{ position: "relative", transform: `scale(${slam}) translateX(${hit ? Math.sin(t * 110) * 12 * k : 0}px)` }}>
-          <div style={{ fontFamily: ANTON, fontSize: 158, color: hit ? RED : ACCENT, textAlign: "center", lineHeight: 1 }}>PERMISSION</div>
+          <div style={{ fontFamily: ANTON, fontSize: 140, color: hit ? RED : ACCENT, textAlign: "center", lineHeight: 1 }}>PERMISSION</div>
           {hit ? <div style={{ position: "absolute", left: -30, right: -30, top: "50%", height: 22, background: "#fff", transform: "rotate(-4deg)" }} /> : null}
         </div>
       </AbsoluteFill>
@@ -358,85 +360,157 @@ const S7: React.FC<{ from: number }> = ({ from }) => {
   );
 };
 
-// ---------------------------------------------------------------- S8: calendar -> TONIGHT
-const S8: React.FC<{ from: number }> = ({ from }) => {
-  const { t, fps } = useT();
-  const tTonight = at("tonight");
-  const days = ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"];
-  const hot = t >= tTonight - 0.05;
-  const p = hot ? spring({ frame: (t - tTonight) * fps, fps, config: { damping: 12, stiffness: 180 } }) : 0;
-  return (
-    <AbsoluteFill style={{ alignItems: "center", paddingTop: 240 }}>
-      <div style={{ display: "flex", gap: 14 }}>
-        {days.map((d, i) => (
-          <div key={d} style={{ width: 118, height: 160, borderRadius: 22, background: "#1c1c20", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: ANTON, fontSize: 46, opacity: 0.35 + (i < 3 ? 0 : 0.2), textDecoration: !hot ? "none" : "line-through", textDecorationColor: RED, textDecorationThickness: 6 }}>
-            {d}
-          </div>
-        ))}
-      </div>
-      <div style={{ marginTop: 90, fontFamily: ANTON, fontSize: 240, lineHeight: 1, color: INK, background: ACCENT, padding: "10px 60px", borderRadius: 30, transform: `scale(${0.3 + 0.7 * p}) rotate(${-3 * p}deg)`, opacity: hot ? 1 : 0 }}>
-        TONIGHT
-      </div>
-    </AbsoluteFill>
-  );
-};
-
 // ---------------------------------------------------------------- S9: finale
-const S9: React.FC<{ from: number }> = ({ from }) => {
+const S9: React.FC = () => {
   const { t, fps } = useT();
   const tReal = at("reality");
   const tPut = at("put");
-  const downP = prog(t, tPut, tPut + 0.6);
-  const lid = prog(t, at("open") - 0.1, at("open") + 0.9);
   const rp = t >= tReal ? spring({ frame: (t - tReal) * fps, fps, config: { damping: 16, stiffness: 160 } }) : 0;
+  const deskA = prog(t, tPut + 0.1, tPut + 0.6);
+  const lid = prog(t, at("open") - 0.1, at("open") + 0.9);
   return (
     <>
-      <AbsoluteFill style={{ alignItems: "center", paddingTop: 220 }}>
-        <div style={{ fontFamily: ANTON, fontSize: 118, color: "#fff", textAlign: "center", lineHeight: 1.05, opacity: rp * (1 - downP), transform: `scale(${0.8 + 0.2 * rp})` }}>
+      <AbsoluteFill style={{ alignItems: "center", paddingTop: 190 }}>
+        <div style={{ fontFamily: ANTON, fontSize: 118, color: "#fff", textAlign: "center", lineHeight: 1.05, opacity: rp, transform: `scale(${0.8 + 0.2 * rp})` }}>
           REALITY IS<br /><span style={{ color: ACCENT }}>YOUR CHOICE.</span>
         </div>
       </AbsoluteFill>
-      {t >= tPut ? (
-        <>
-          <Phone slideOut={downP}>
-            <StatusBar time="1:58" battery="2%" low />
-          </Phone>
-          {/* laptop opening */}
-          <div style={{ position: "absolute", left: 130, top: 700, width: 820, height: 500, perspective: 1600 }}>
-            <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 36, background: "#3a3a40", borderRadius: "0 0 40px 40px" }} />
-            <div style={{ position: "absolute", left: 60, right: 60, bottom: 36, height: 440, background: "#0f0f12", border: "10px solid #3a3a40", borderRadius: 24, transformOrigin: "bottom", transform: `rotateX(${-(1 - lid) * 84}deg)`, display: "flex", alignItems: "center", justifyContent: "center" }}>
-              <div style={{ fontFamily: INTER, fontWeight: 800, fontSize: 40, color: ACCENT, opacity: lid }}>new_business.txt ▌</div>
-            </div>
-          </div>
-        </>
-      ) : null}
+      <div style={{ opacity: deskA }}><Desk lid={lid} /></div>
     </>
+  );
+};
+
+// ---------------------------------------------------------------- noir stage + Rox figure + dominos
+const Stage: React.FC<{ x: number }> = ({ x }) => (
+  <AbsoluteFill>
+    <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+      <defs>
+        <linearGradient id="cone" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#fff" stopOpacity="0.20" />
+          <stop offset="1" stopColor="#fff" stopOpacity="0.02" />
+        </linearGradient>
+      </defs>
+      <polygon points={`${x - 50},0 ${x + 50},0 ${x + 300},${GROUND} ${x - 300},${GROUND}`} fill="url(#cone)" />
+      <line x1={40} y1={GROUND} x2={1040} y2={GROUND} stroke="#3a3a40" strokeWidth={3} strokeDasharray="14 14" />
+    </svg>
+  </AbsoluteFill>
+);
+
+const Rox: React.FC<{ x: number; u?: number; a?: number; phone?: boolean; seated?: boolean; shake?: number; tilt?: number }> = ({ x, u = 330, a = 1, phone, seated, shake = 0, tilt = 0 }) => {
+  const y = GROUND;
+  const bodyH = seated ? u * 0.42 : u * 0.5;
+  const bodyTop = seated ? y - u * 0.62 : y - u * 0.82;
+  const headY = bodyTop - u * 0.14;
+  return (
+    <svg width={1080} height={1920} style={{ position: "absolute", inset: 0, opacity: a, transform: `translateX(${shake}px)` }}>
+      <defs>
+        <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="9" result="b" />
+          <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+        </filter>
+      </defs>
+      <g filter="url(#glow)" transform={`rotate(${tilt} ${x} ${y})`}>
+        <circle cx={x} cy={headY} r={u * 0.115} fill="#fff" />
+        <rect x={x - u * 0.15} y={bodyTop} width={u * 0.3} height={bodyH} rx={u * 0.14} fill="#fff" />
+        {phone ? (
+          <g>
+            <polyline points={`${x + u * 0.08},${bodyTop + u * 0.1} ${x + u * 0.28},${bodyTop + u * 0.22} ${x + u * 0.3},${headY - u * 0.02}`} stroke="#fff" strokeWidth={10} fill="none" strokeLinecap="round" />
+            <rect x={x + u * 0.25} y={headY - u * 0.12} width={u * 0.1} height={u * 0.17} rx={7} fill="#9ad1ff" />
+          </g>
+        ) : null}
+      </g>
+    </svg>
+  );
+};
+
+const Dominos: React.FC = () => {
+  const { t, fps } = useT();
+  const items = [
+    { label: "SMALL", t0: at("small"), x: 470 },
+    { label: "UGLY", t0: at("ugly"), x: 620 },
+    { label: "TONIGHT", t0: at("tonight"), x: 770 },
+  ];
+  return (
+    <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+      {items.map((d, i) => {
+        const p = t >= d.t0 ? spring({ frame: (t - d.t0) * fps, fps, config: { damping: 14, stiffness: 120, mass: 0.9 } }) : 0;
+        const rot = p * 86;
+        const hot = i === 2 && t >= d.t0;
+        return (
+          <g key={i}>
+            <g transform={`rotate(${rot} ${d.x + 80} ${GROUND})`}>
+              <rect x={d.x} y={GROUND - 190} width={80} height={190} rx={12} fill={hot ? ACCENT : "#F4F1EA"} />
+              <line x1={d.x + 12} y1={GROUND - 95} x2={d.x + 68} y2={GROUND - 95} stroke={INK} strokeWidth={4} />
+              <circle cx={d.x + 40} cy={GROUND - 145} r={7} fill={INK} />
+              <circle cx={d.x + 40} cy={GROUND - 45} r={7} fill={INK} />
+            </g>
+            <text x={d.x + 40} y={GROUND + 70} textAnchor="middle" fontFamily={ANTON} fontSize={44} fill={hot ? ACCENT : "#fff"} opacity={0.9}>{d.label}</text>
+          </g>
+        );
+      })}
+    </svg>
+  );
+};
+
+const Desk: React.FC<{ lid: number }> = ({ lid }) => {
+  const x = 330, y = GROUND;
+  return (
+    <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+      <defs>
+        <filter id="glow2" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="8" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+        </filter>
+      </defs>
+      <g filter="url(#glow2)" stroke="#fff" strokeLinecap="round" fill="none">
+        {/* chair */}
+        <polyline points={`${x - 80},${y - 230} ${x - 80},${y - 120} ${x + 10},${y - 120}`} strokeWidth={5} opacity={0.8} />
+        <line x1={x - 60} y1={y - 120} x2={x - 60} y2={y} strokeWidth={5} opacity={0.8} />
+        {/* desk */}
+        <line x1={x + 40} y1={y - 165} x2={x + 560} y2={y - 165} strokeWidth={6} />
+        <line x1={x + 70} y1={y - 165} x2={x + 70} y2={y} strokeWidth={5} opacity={0.8} />
+        <line x1={x + 530} y1={y - 165} x2={x + 530} y2={y} strokeWidth={5} opacity={0.8} />
+        {/* laptop: base + lid hinged */}
+        <line x1={x + 190} y1={y - 169} x2={x + 450} y2={y - 169} strokeWidth={8} />
+        <g transform={`translate(${x + 190},${y - 169}) scale(1,${Math.max(0.02, lid)})`}>
+          <rect x={0} y={-230} width={260} height={230} rx={14} fill="#0f0f12" strokeWidth={6} />
+        </g>
+      </g>
+      <text x={x + 320} y={y - 169 - 120 * lid} textAnchor="middle" fontFamily={INTER} fontWeight={800} fontSize={26} fill={ACCENT} opacity={lid}>new_business.txt ▌</text>
+      {/* seated Rox */}
+      <circle cx={x - 25} cy={y - 340} r={40} fill="#fff" />
+      <rect x={x - 70} y={y - 290} width={95} height={150} rx={34} fill="#fff" />
+      <polyline points={`${x},${y - 235} ${x + 100},${y - 195} ${x + 195},${y - 185}`} stroke="#fff" strokeWidth={13} fill="none" strokeLinecap="round" />
+    </svg>
   );
 };
 
 // ---------------------------------------------------------------- main
 export const RoxText: React.FC = () => {
+  const { t } = useT();
+  const tReal = at("reality");
+  const tPut = at("put");
   const b = {
     s1: [0, 5.3],
     s2: [5.3, 8.7],
     s3: [8.7, 13.5],
     s4: [13.5, 16.6],
     s5: [16.6, 22.3],
-    s6: [22.3, 26.3],
-    s7: [26.3, 29.6],
-    s8: [29.6, 31.2],
-    s9: [31.2, 35.2],
+    s6: [22.3, at("nobody's") - 0.1],
+    s7: [at("nobody's") - 0.1, at("start", 2) - 0.1],
+    s8: [at("start", 2) - 0.1, tReal - 0.05],
+    s9: [tReal - 0.05, 35.2],
   };
-  // finale: calendar sits before "reality"; recompute using the words
-  const tReal = at("reality");
-  b.s8 = [26.3 + 0, tReal - 0.05];
-  b.s7 = [at("nobody's") - 0.1, at("start", 2) - 0.1];
-  b.s9 = [tReal - 0.05, 35.2];
-  b.s8 = [at("start", 2) - 0.1, tReal - 0.05];
-  b.s6 = [b.s6[0], b.s7[0]];
+  const tSwear = at("fucking");
+  const hit = t >= tSwear && t < tSwear + 0.6;
+  const k = hit ? Math.max(0, 1 - (t - tSwear) * 3) : 0;
+  const standing = 1 - prog(t, tPut, tPut + 0.4);
+  const dim = t >= b.s7[0] && t < b.s7[1] ? 0.45 : 1;
+  const withPhone = t < b.s4[0];
   return (
     <AbsoluteFill style={{ background: INK }}>
       <Audio src={staticFile("rox/voice.wav")} endAt={Math.round(35.0 * ROX_FPS)} />
+      <Stage x={t < tPut ? 260 : 330} />
+      <Rox x={260} a={standing * dim} phone={withPhone} shake={hit ? Math.sin(t * 100) * 10 * k : 0} tilt={hit ? -5 * k : 0} />
       <Scene from={b.s1[0]} to={b.s1[1]}><S1 /></Scene>
       <Scene from={b.s2[0]} to={b.s2[1]}><S2 from={b.s2[0]} /></Scene>
       <Scene from={b.s3[0]} to={b.s3[1]}><S3 from={b.s3[0]} /></Scene>
@@ -444,8 +518,8 @@ export const RoxText: React.FC = () => {
       <Scene from={b.s5[0]} to={b.s5[1]}><S5 from={b.s5[0]} /></Scene>
       <Scene from={b.s6[0]} to={b.s6[1]}><S6 /></Scene>
       <Scene from={b.s7[0]} to={b.s7[1]}><S7 from={b.s7[0]} /></Scene>
-      <Scene from={b.s8[0]} to={b.s8[1]}><S8 from={b.s8[0]} /></Scene>
-      <Scene from={b.s9[0]} to={b.s9[1]}><S9 from={b.s9[0]} /></Scene>
+      <Scene from={b.s8[0]} to={b.s8[1]}><Dominos /></Scene>
+      <Scene from={b.s9[0]} to={b.s9[1]}><S9 /></Scene>
       <Captions />
     </AbsoluteFill>
   );
