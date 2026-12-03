@@ -460,3 +460,19 @@ python3 run.py specs_test stills t1_emergency_1000
 python3 run.py specs_test render t1_emergency_1000,t2_groceries_card,t3_gas_or_food   # ~6-8 min each on 2 cores
 ```
 Rendering is heavier than Noir (blurred shadows, paper texture): run at most two renders at once on 2 cores.
+
+---
+
+## 13. Wave 2 (Dec 11–17, 2026)
+
+Files: `wow2.py` (new scenes + `W2Video`), `specs_w2.py` (20 videos), `manifest_w2.py` -> `out/w2_manifest.json`.
+`w2_01_gas_or_food` is a copy of the approved `t3_gas_or_food`. Renders took about 4 min each, two at a time.
+
+- **Badge:** `W2Video` reads `OUT DEC 15 · N DAYS`, then `OUT TOMORROW · DEC 15` (Dec 14), `OUT TODAY · DEC 15` (Dec 15), then `OUT NOW`.
+- **End card:** `k_end2` stamps OUT DEC 15 / OUT TOMORROW / OUT TODAY / OUT NOW (green from launch day) and says "link in bio" from Dec 15.
+  `end(prompt, date, long=True)` uses the fuller closing line (launch eve and launch day).
+- **New scenes:** `k_gift` (gift boxes + stamps, hook), `k_env` (cash into a labelled envelope, step), `k_text` (family group chat, step),
+  `k_tear` (tear-off desk calendar, countdown hook), `k_launch` (cover at frame 0 with OUT TODAY stamp).
+- `k_cal` gained `book=False` to hide the blue BOOK label on the 15th when that cell is marked.
+- `specs_w2.at(say, phrase)` returns the voice fraction where a phrase starts, so reveals land on the word.
+- Avoid `k_odo` for real stats: it rolls through in-between numbers. Use `k_flip mode='change'`.

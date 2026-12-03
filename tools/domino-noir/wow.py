@@ -1156,7 +1156,8 @@ def sc_k_cal(c, t, d, P, fx=None):
         tx(c, str(day), x + 14, y + 34, 28, INK2 if past else INK, 0.55 if past else 1, 'Bold')
         if past: c.drawLine(x + 22, y + rh - 22, x + cwid - 22, y + 22, pt(INK2, 0.35, False, 3))
     # launch day, always marked in blue
-    x, y = cell(15); tx(c, 'BOOK', x + cwid / 2, y + rh - 18, 18, BLUE, 1, 'ExtraBold', 'center', track=1)
+    x, y = cell(15)
+    if P.get('book', True): tx(c, 'BOOK', x + cwid / 2, y + rh - 18, 18, BLUE, 1, 'ExtraBold', 'center', track=1)
     for (day, short, col, f_) in marks:
         x, y = cell(day); k = eout(ramp(t, vt(P, f_), vt(P, f_) + 0.5)); cl_ = CL.get(col, RED)
         cx_, cy_ = x + cwid / 2, y + rh / 2
