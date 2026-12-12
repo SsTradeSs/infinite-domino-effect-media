@@ -148,9 +148,12 @@ def sc_k_house(c, t, d, P, fx=None):
         u = (t + T0 + ph) % 3.3; return 1. if u < 0.11 else 0.
     hand = ramp(t, tsh + 0.15, tsh + 0.6) if (tsh is not None and not good) else 0.
     bob = math.sin((t + T0) * 1.6) * 3
-    _person(c, 280, TABLE_Y + 40 + bob, SKIN_M, HAIR_M, SHIRT_M, mood, False, eout(ramp(t, 0.05, 0.6)) if intro else 1.0,
+    am = P.get('couple') == 'am'   # Ashley and Mike instead of Marcus and Tia
+    sm, hm, shm = ((0.70, 0.50, 0.36), (0.30, 0.20, 0.12), (0.30, 0.48, 0.40)) if am else (SKIN_M, HAIR_M, SHIRT_M)
+    st, ht, sht = ((0.92, 0.75, 0.62), (0.80, 0.62, 0.32), (0.50, 0.36, 0.55)) if am else (SKIN_T, HAIR_T, SHIRT_T)
+    _person(c, 280, TABLE_Y + 40 + bob, sm, hm, shm, mood, False, eout(ramp(t, 0.05, 0.6)) if intro else 1.0,
             blink(0.0), fl, lk)
-    _person(c, 800, TABLE_Y + 40 - bob, SKIN_T, HAIR_T, SHIRT_T, mood, True, eout(ramp(t, 0.15, 0.7)) if intro else 1.0,
+    _person(c, 800, TABLE_Y + 40 - bob, st, ht, sht, mood, True, eout(ramp(t, 0.15, 0.7)) if intro else 1.0,
             blink(1.4), fl * 0.8, lk, hand, -1)
     # money: the counter rolls, the bills step down when the piece flies off
     card = P.get('mode') == 'card'
@@ -160,7 +163,7 @@ def sc_k_house(c, t, d, P, fx=None):
         v += (dl if card else -dl) * eout(ramp(t, te, te + 0.6))
         if t >= te: vs -= dl
     if P.get('roll'):
-        f0, f1, to = P['roll']; v += (to - v0) * ease(ramp(t, vt(P, f0), vt(P, f1)))
+        f0, f1, to = P['roll']; rr_ = (to - v0) * ease(ramp(t, vt(P, f0), vt(P, f1))); v += rr_; vs += rr_
     ca = ramp(t, 0.3, 0.6) if intro else 1.0
     tx(c, P.get('label', 'OWED ON THE CARD' if card else 'MONEY LEFT THIS MONTH'), 540, 812, 26, INK2, ca, 'Bold', 'center', track=4)
     pulse = 0.

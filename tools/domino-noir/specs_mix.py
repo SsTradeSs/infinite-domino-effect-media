@@ -96,3 +96,82 @@ add('m03_raise_less', D(2026, 12, 12), ('CHAPTER 14', 'When the Cost of Living R
              (592, '** BEAT YOUR BILLS **', 30, 'MonoB', 'R')]),
     end3('Did your last raise beat your bills?', D(2026, 12, 12)),
 ])
+
+# ======================================================================= Dec 13 (Sunday)
+# 4 ------------------------------------------------------------- Chapter 11: Mike's Saturday shift
+s1 = "He picked up a Saturday shift. So why does he only keep sixty dollars? Mike's shift pays a hundred twenty."
+s2 = "But Ashley works Saturdays too. Childcare: forty-five. Gas and parking: fifteen."
+s3 = "Sixty dollars left. Half the shift, gone."
+s4 = "Extra hours? Their gap is twelve seventy-eight a month. At sixty a shift, that's twenty-one Saturdays. A month has four."
+add('m04_saturday_shift', D(2026, 12, 13), ('CHAPTER 11', 'More Work Can Be a Response'),
+    'He picked up an extra shift. So why does he only keep $60?',
+    "A $120 Saturday shift, minus childcare and gas, keeps $60. Chapter 11 of The Infinite Domino Effect, out Dec 15.", [
+    S('k_house', s1, "HE PICKED UP A [SATURDAY SHIFT.|G] SO WHY DOES HE ONLY KEEP [$60?|R] MIKE'S SHIFT PAYS [$120.|G]", 0.2,
+      couple='am', label='WHAT THE SHIFT PAYS', start=120, intro=True, mood0=0.1, mood1=0.1, _illus=ILL),
+    dict(S('k_house', s2, "BUT ASHLEY WORKS SATURDAYS TOO. CHILDCARE: [$45.|R] GAS AND PARKING: [$15.|R]", 0.3,
+      couple='am', label='WHAT THE SHIFT PAYS', start=120, mood0=0.1, mood1=0.6, _illus=ILL, _t0=5,
+      events=[(at(s2, 'Childcare'), 'CHILDCARE', '−$45', 45), (at(s2, 'Gas'), 'GAS + PARKING', '−$15', 15)]), tr='cut'),
+    dict(S('k_house', s3, "[$60|A] LEFT. [HALF THE SHIFT, GONE.|R]", 0.6,
+      couple='am', label='WHAT THE SHIFT PAYS', start=60, mood0=0.6, mood1=1.0, done=[('CHILDCARE', '−$45'), ('GAS + PARKING', '−$15')],
+      _illus=ILL, _t0=9, short=at(s3, 'Half'), stamp_text='HALF GONE'), tr='cut'),
+    S('k_print', s4, "[EXTRA HOURS?|W] THEIR GAP IS [$1,278|R] A MONTH. AT [$60|A] A SHIFT, THAT'S [21 SATURDAYS.|R] A MONTH HAS [FOUR.|R]", 0.3,
+      t1='EXTRA HOURS?', strike=0.0, print0=0.04, print1=at(s4, 'A month'), length=640,
+      lines=[(64, 'ASHLEY & MIKE', 34, 'MonoB', 'I'), (104, 'CLOSING THE GAP', 28, 'Mono', 'I'), (140, '---', 0, '', ''),
+             (190, 'MONTHLY GAP  $1,278.50', 32, 'MonoB', 'I'), (240, 'PER SHIFT       $60', 32, 'MonoB', 'I'), (276, '---', 0, '', ''),
+             (450, '21', 170, 'MonoB', 'R'), (506, 'SATURDAYS A MONTH', 28, 'MonoB', 'I'), (540, '---', 0, '', ''),
+             (592, '** A MONTH HAS 4 **', 30, 'MonoB', 'R')]),
+    end3('What does your extra shift really pay?', D(2026, 12, 13)),
+])
+
+# 5 ------------------------------------------------------------- Chapter 10: the goal that moves away
+s1 = "They never missed a bill. So why does their family plan keep moving? Marcus and Tia want thirty thousand saved. At five hundred a month: five years."
+s2 = "Then rent goes up. Groceries. Utilities. Gas. And fewer hours. Seventy a month left: almost thirty-six years."
+s3 = "Then a car repair loan. Eighty short. The goal moves away."
+s4 = "Every bill paid. They never missed rent. What changed is the year they can start a family."
+add('m05_goal_moves', D(2026, 12, 13), ('CHAPTER 10', 'The Life That Keeps Getting Postponed'),
+    'They never missed a bill. So why does their family plan keep moving?',
+    "A $30,000 goal: 5 years at $500 a month, almost 36 at $70, never at -$80. Chapter 10 of The Infinite Domino Effect, out Dec 15.", [
+    S('k_house', s1, "THEY NEVER MISSED [A BILL.|G] SO WHY DOES THEIR [FAMILY PLAN|A] KEEP MOVING? MARCUS AND TIA WANT [$30,000|G] SAVED. AT [$500|G] A MONTH: [FIVE YEARS.|G]", 0.2,
+      start=500, intro=True, mood0=0, mood1=0, _illus=ILL, short=at(s1, 'five years'), stamp_text='GOAL: 5 YEARS', stamp_green=True),
+    dict(S('k_house', s2, "THEN RENT GOES UP. GROCERIES. UTILITIES. GAS. AND [FEWER HOURS.|R] [$70|A] A MONTH LEFT: [ALMOST 36 YEARS.|R]", 0.3,
+      start=500, mood0=0.1, mood1=0.7, _illus=ILL, _t0=5, short=at(s2, 'almost'), stamp_text='36 YEARS',
+      events=[(at(s2, 'rent'), 'RENT', '+$100', 100), (at(s2, 'Groceries'), 'GROCERIES', '+$45', 45),
+              (at(s2, 'Utilities'), 'UTILITIES', '+$20', 20), (at(s2, 'Gas'), 'GAS', '+$90', 90),
+              (at(s2, 'fewer'), 'FEWER HOURS', '−$175', 175)]), tr='cut'),
+    dict(S('k_house', s3, "THEN A CAR REPAIR LOAN. [$80 SHORT.|R] [THE GOAL MOVES AWAY.|R]", 0.5,
+      start=70, mood0=0.7, mood1=1.0, _illus=ILL, _t0=9, short=at(s3, 'The goal'), stamp_text='GOAL: NEVER',
+      done=[('RENT', '+$100'), ('GROCERIES', '+$45'), ('UTILITIES', '+$20'), ('GAS', '+$90'), ('FEWER HOURS', '−$175')],
+      events=[(at(s3, 'car'), 'REPAIR LOAN', '+$150', 150)]), tr='cut'),
+    S('k_print', s4, "[EVERY BILL PAID.|G] THEY NEVER MISSED RENT. WHAT CHANGED IS [THE YEAR|R] THEY CAN [START A FAMILY.|A]", 0.3,
+      t1='EVERY BILL PAID.', strike=0.0, print0=0.04, print1=at(s4, 'What'), length=640,
+      lines=[(64, 'THE $30,000 GOAL', 34, 'MonoB', 'I'), (104, 'MARCUS & TIA', 28, 'Mono', 'I'), (140, '---', 0, '', ''),
+             (190, '$500/MO     5 YEARS', 32, 'MonoB', 'I'), (240, ' $70/MO   ~36 YEARS', 32, 'MonoB', 'I'), (276, '---', 0, '', ''),
+             (450, 'NEVER', 150, 'MonoB', 'R'), (506, 'AT -$80 A MONTH', 28, 'MonoB', 'I'), (540, '---', 0, '', ''),
+             (592, '** EVERY BILL PAID **', 30, 'MonoB', 'R')]),
+    end3('What goal did your bills push back?', D(2026, 12, 13)),
+])
+
+# 6 ------------------------------------------------------------- Chapters 6 and 9: the $1,000 emergency
+s1 = "Could you cover a thousand-dollar emergency? Marcus and Tia could. Their cushion: one thousand dollars."
+s2 = "Then the car breaks down. One thousand dollars. Gone in a day."
+s3 = "With seventy a month left, rebuilding it takes over fourteen months. If nothing else breaks."
+s4 = "And they had savings. Families under twenty-five thousand a year: twenty-one percent have three months saved. Over a hundred thousand: seventy-five."
+add('m06_emergency_1000', D(2026, 12, 13), ('CHAPTER 9', 'The Unequal Ability to Absorb a Shock'),
+    'Could you cover a $1,000 emergency?',
+    "One car repair takes a $1,000 cushion in a day. Rebuilding it at $70 a month takes over 14 months. Chapters 6 and 9 of The Infinite Domino Effect, out Dec 15.", [
+    S('k_house', s1, "COULD YOU COVER A [$1,000 EMERGENCY?|R] MARCUS AND TIA COULD. THEIR CUSHION: [$1,000.|G]", 0.2,
+      label='SAVINGS CUSHION', start=1000, intro=True, mood0=0, mood1=0, _illus=ILL),
+    dict(S('k_house', s2, "THEN THE [CAR BREAKS DOWN.|R] [$1,000.|R] GONE IN A DAY.", 0.3,
+      label='SAVINGS CUSHION', start=1000, mood0=0, mood1=0.8, _illus=ILL, _t0=5,
+      events=[(at(s2, 'One thousand'), 'CAR REPAIR', '−$1,000', 1000)]), tr='cut'),
+    dict(S('k_house', s3, "WITH [$70|A] A MONTH LEFT, REBUILDING IT TAKES OVER [14 MONTHS.|R] IF NOTHING ELSE BREAKS.", 0.5,
+      label='SAVINGS CUSHION', start=0, mood0=0.8, mood1=0.6, _illus=ILL, _t0=9, done=[('CAR REPAIR', '−$1,000')],
+      roll=(at(s3, 'rebuilding'), at(s3, 'If'), 1000), short=at(s3, 'fourteen'), stamp_text='14+ MONTHS'), tr='cut'),
+    S('k_print', s4, "AND THEY [HAD SAVINGS.|G] FAMILIES UNDER [$25,000|A] A YEAR: [21%|R] HAVE THREE MONTHS SAVED. OVER [$100,000:|A] [75%.|G]", 0.3,
+      t1='THEY HAD SAVINGS.', strike=0.0, print0=0.04, print1=at(s4, 'Over'), length=640, source='FEDERAL RESERVE SHED 2025 SURVEY, PUBLISHED 2026',
+      lines=[(64, '3 MONTHS SAVED?', 34, 'MonoB', 'I'), (104, 'BY FAMILY INCOME', 28, 'Mono', 'I'), (140, '---', 0, '', ''),
+             (190, 'UNDER $25K     21%', 34, 'MonoB', 'R'), (240, '$100K+         75%', 34, 'MonoB', 'I'), (276, '---', 0, '', ''),
+             (450, '79%', 170, 'MonoB', 'R'), (506, 'UNDER $25K: NOT 3 MONTHS', 28, 'MonoB', 'I'), (540, '---', 0, '', ''),
+             (592, '** SAME EMERGENCY **', 30, 'MonoB', 'R')]),
+    end3('Could your savings cover $1,000 today?', D(2026, 12, 13)),
+])
