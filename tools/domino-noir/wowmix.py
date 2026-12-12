@@ -158,6 +158,7 @@ def sc_k_house(c, t, d, P, fx=None):
     # money: the counter rolls, the bills step down when the piece flies off
     card = P.get('mode') == 'card'
     v0 = P.get('start', 500.); v = v0; vs = v0
+    U = P.get('unit', 100.)   # dollars per paper bill (5 bills on the table)
     for (f, lab, amt, dl) in ev:
         te = vt(P, f) + 0.22
         v += (dl if card else -dl) * eout(ramp(t, te, te + 0.6))
@@ -171,7 +172,8 @@ def sc_k_house(c, t, d, P, fx=None):
         te = vt(P, f) + 0.22
         if te <= t < te + 0.7: pulse = max(pulse, math.sin((t - te) / 0.7 * math.pi))
     s = ('−$' if v < -0.5 else '$') + f'{abs(round(v)):,}'
-    col = (RED if v > 0.5 else GREEN) if card else (RED if v < 100 else INK)
+    col = (RED if v > 0.5 else GREEN) if card else (RED if v < U else INK)
+    if P.get('vcol'): col = {'R': RED, 'G': GREEN, 'I': INK}[P['vcol']]
     tx(c, s, 540, 955 - 4 * pulse, 150 * (1 + 0.06 * pulse), col, ca, 'Black', 'center')
     if card:
         sw = 0.
@@ -185,7 +187,7 @@ def sc_k_house(c, t, d, P, fx=None):
       for k in range(5):
         ba = eout(ramp(t, 0.45 + 0.08 * k, 0.8 + 0.08 * k)) if intro else 1.0
         if ba <= 0: continue
-        _bill100(c, _BX0 + k * 192, BILL_Y - 40 * (1 - ba), clamp((vs - 100 * k) / 100), [-2, 1.5, -1, 2, -1.5][k], min(1, ba * 2))
+        _bill100(c, _BX0 + k * 192, BILL_Y - 40 * (1 - ba), clamp((vs - U * k) / U), [-2, 1.5, -1, 2, -1.5][k], min(1, ba * 2))
     # domino row: one domino per cost, each with its receipt underneath
     for k in range(SLOTS):
         x = _slot_x(k); ang = 0.; lab = amt = None; ra = 0.; lift = 1.; dy = 0.
@@ -215,9 +217,9 @@ def sc_k_house(c, t, d, P, fx=None):
         if 0 < u < 1:
             tgx, tgy = _slot_x(n0 + j), REC_Y
             for k in range(5):
-                lo, hi = max(va, 100 * k), min(vb, 100 * k + 100)
+                lo, hi = max(va, U * k), min(vb, U * k + U)
                 if hi <= lo: continue
-                fr = (hi - lo) / 100; sx0 = _BX0 + k * 192 + 176 * ((lo - 100 * k) / 100) + 88 * fr
+                fr = (hi - lo) / U; sx0 = _BX0 + k * 192 + 176 * ((lo - U * k) / U) + 88 * fr
                 e = ease(u); px = sx0 + (tgx - sx0) * e; py = BILL_Y + 42 + (tgy - BILL_Y - 42) * e - 140 * math.sin(math.pi * e)
                 c.save(); c.translate(px, py); c.rotate(-25 * e + 8 * k); sc = 1 - 0.55 * e; c.scale(sc, sc)
                 _bill100(c, -88 * fr, -42, 1, 0, 1 - ramp(u, 0.75, 1.0), False) if fr >= 0.99 else _piece(c, fr, 1 - ramp(u, 0.75, 1.0))
