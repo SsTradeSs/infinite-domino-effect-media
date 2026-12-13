@@ -410,3 +410,29 @@ add('m15_how_long', D(2026, 12, 16), ('CHAPTER 8', 'How Long Does the Strain Las
              (592, '** SAME TWO PEOPLE **', 30, 'MonoB', 'R')]),
     end3('How long did your last rough patch last?', D(2026, 12, 16)),
 ])
+
+# ======================================================================= hook-first loop format (example, Dec 13)
+# No intro in front: the hook card is on screen from frame 0, narration starts at once, no end card.
+# make_loop.sh adds a short domino outro with the closing line and loops it back into frame 0.
+s1 = "Same dinner. Same date. Why is one couple seventy dollars behind?"
+s2 = "Marcus and Tia have two hundred left. A birthday dinner and a date: a hundred twenty."
+s3 = "Then the car needs a repair. A hundred fifty. Seventy behind."
+s4 = "A couple with two thousand left? Same night, same repair: seventeen thirty left. Should they have stayed home?"
+add('h07_same_120', D(2026, 12, 14), ('CHAPTER 4', 'Being Human in a Budget with No Room'),
+    'Same dinner. Same date. Why is one couple $70 behind?', '', [
+    dict(S('k_house', s1, "SAME DINNER. SAME DATE. WHY IS ONE COUPLE [$70 BEHIND?|R]", 0.15,
+      start=200, unit=40, mood0=0.1, mood1=0.2, _illus=ILL), pad=0.15),
+    dict(S('k_house', s2, "MARCUS AND TIA HAVE [$200|G] LEFT. A BIRTHDAY DINNER AND A DATE: [$120.|R]", 0.2,
+      start=200, unit=40, mood0=0.2, mood1=0.4, _illus=ILL, _t0=3,
+      events=[(at(s2, 'a hundred'), 'DINNER + DATE', '−$120', 120)]), tr='cut'),
+    dict(S('k_house', s3, "THEN THE CAR NEEDS [A REPAIR.|R] [$150.|R] [$70 BEHIND.|R]", 0.4,
+      start=80, unit=40, mood0=0.4, mood1=1.0, done=[('DINNER + DATE', '−$120')], _illus=ILL, _t0=7,
+      short=at(s3, 'Seventy'), stamp_text='$70 BEHIND',
+      events=[(at(s3, 'A hundred'), 'CAR REPAIR', '−$150', 150)]), tr='cut'),
+    S('k_print', s4, "A COUPLE WITH [$2,000|G] LEFT? SAME NIGHT, SAME REPAIR: [$1,730|G] LEFT. [SHOULD THEY HAVE STAYED HOME?|A]", 0.3,
+      t1='SAME $120.', strike=0.0, print0=0.04, print1=at(s4, 'Should'), length=640,
+      lines=[(64, 'THE SAME $120 NIGHT', 34, 'MonoB', 'I'), (104, 'TWO COUPLES', 28, 'Mono', 'I'), (140, '---', 0, '', ''),
+             (190, 'MARCUS & TIA    60%', 34, 'MonoB', 'R'), (240, 'MORE ROOM        6%', 34, 'MonoB', 'I'), (276, '---', 0, '', ''),
+             (450, '-$70', 170, 'MonoB', 'R'), (506, 'VS. $1,730 LEFT', 28, 'MonoB', 'I'), (540, '---', 0, '', ''),
+             (592, '** SAME DINNER **', 30, 'MonoB', 'R')]),
+])
