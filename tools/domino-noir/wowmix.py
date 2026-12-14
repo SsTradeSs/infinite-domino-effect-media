@@ -171,7 +171,7 @@ def sc_k_house(c, t, d, P, fx=None):
     for (f, *_r) in ev:
         te = vt(P, f) + 0.22
         if te <= t < te + 0.7: pulse = max(pulse, math.sin((t - te) / 0.7 * math.pi))
-    s = ('−$' if v < -0.5 else '$') + f'{abs(round(v)):,}'
+    s = ('−' if v < -0.5 else '') + P.get('pre', '$') + (f'{abs(v):,.1f}' if P.get('dec') else f'{abs(round(v)):,}') + P.get('suf', '')
     col = (RED if v > 0.5 else GREEN) if card else (RED if v < U else INK)
     if P.get('vcol'): col = {'R': RED, 'G': GREEN, 'I': INK}[P['vcol']]
     tx(c, s, 540, 955 - 4 * pulse, 150 * (1 + 0.06 * pulse), col, ca, 'Black', 'center')

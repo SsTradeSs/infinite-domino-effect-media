@@ -436,3 +436,312 @@ add('h07_same_120', D(2026, 12, 14), ('CHAPTER 4', 'Being Human in a Budget with
              (450, '-$70', 170, 'MonoB', 'R'), (506, 'VS. $1,730 LEFT', 28, 'MonoB', 'I'), (540, '---', 0, '', ''),
              (592, '** SAME DINNER **', 30, 'MonoB', 'R')]),
 ])
+
+# ======================================================================= week of Dec 17-20 (cold open, Sam's voice)
+# Same scene kit; the end card is added by coldopen.sh. Numbers come from the book chapters named.
+SRC = {}
+def addw(key, date, chapter, title, caption, sources, scenes):
+    add(key, date, chapter, title, caption, scenes); SRC[key] = sources
+
+# n01 ---------------------------------------------------------- Chapter 7: the $500 emergency (SHED 2025)
+s1 = "Could you cover a five hundred dollar emergency with savings alone? Among people already struggling with bills, sixty-eight percent couldn't."
+s2 = "Ashley and Mike start every month twelve seventy-eight behind. Then a five hundred dollar surprise."
+s3 = "So something else has to wait. A bill. The groceries. A doctor visit."
+s4 = "After a big surprise expense, forty-one percent of adults had an unpaid bill, not enough food, or skipped care. Without one: twenty-eight."
+addw('n01_emergency_500', D(2026, 12, 17), ('CHAPTER 7', 'Are These Really the Same People?'),
+    'Could you cover a $500 emergency with savings alone?',
+    "68% of people struggling with bills couldn't cover a $500 emergency with savings alone. Then the surprise lands on everything else. Chapter 7 of The Infinite Domino Effect.",
+    'Federal Reserve, Economic Well-Being of U.S. Households (SHED) 2025: 68% of adults struggling with bills could not cover a $500 emergency with savings alone; 41% vs 28% with at least one hardship (unpaid bills, insufficient food, skipped care) with vs without a major unexpected expense. Ashley and Mike: illustrative household, ALICE basic budget gap $1,278.50/month.', [
+    S('k_house', s1, "COULD YOU COVER A [$500 EMERGENCY|R] WITH SAVINGS ALONE? AMONG PEOPLE ALREADY STRUGGLING WITH BILLS, [68% COULDN'T.|R]", 0.2,
+      couple='am', label='THE EMERGENCY', start=500, vcol='R', intro=True, mood0=0.2, mood1=0.4, _illus=ILL),
+    dict(S('k_house', s2, "ASHLEY AND MIKE START EVERY MONTH [$1,278 BEHIND.|R] THEN A [$500 SURPRISE.|R]", 0.3,
+      couple='am', start=-1278, unit=300, mood0=0.4, mood1=0.7, _illus=ILL, _t0=5,
+      events=[(at(s2, 'five hundred'), 'SURPRISE', '−$500', 500)]), tr='cut'),
+    dict(S('k_house', s3, "SO SOMETHING ELSE [HAS TO WAIT.|R] A BILL. THE GROCERIES. A DOCTOR VISIT.", 0.5,
+      couple='am', start=-1778, unit=300, mood0=0.7, mood1=1.0, done=[('SURPRISE', '−$500')], _illus=ILL, _t0=9,
+      short=at(s3, 'A bill'), stamp_text='SOMETHING WAITS'), tr='cut'),
+    S('k_print', s4, "AFTER A BIG [SURPRISE EXPENSE,|R] [41%|R] OF ADULTS HAD AN UNPAID BILL, NOT ENOUGH FOOD, OR SKIPPED CARE. WITHOUT ONE: [28%.|A]", 0.3,
+      t1='ONE SURPRISE.', strike=0.0, print0=0.04, print1=at(s4, 'Without'), length=640, source='FEDERAL RESERVE SHED 2025',
+      lines=[(64, 'ONE SURPRISE BILL', 34, 'MonoB', 'I'), (104, 'ADULTS, SHED 2025', 28, 'Mono', 'I'), (140, '---', 0, '', ''),
+             (190, 'WITH A SURPRISE  41%', 32, 'MonoB', 'R'), (240, 'WITHOUT ONE      28%', 32, 'MonoB', 'I'), (276, '---', 0, '', ''),
+             (450, '41%', 170, 'MonoB', 'R'), (506, 'HAD A HARDSHIP', 28, 'MonoB', 'I'), (540, '---', 0, '', ''),
+             (592, '** ONE BILL SPREADS **', 28, 'MonoB', 'R')]),
+])
+
+# n02 ---------------------------------------------------------- Chapter 13: the first rung (Stanford / ADP)
+s1 = "He did everything right. So why is his first job harder to find? Marcus is applying for entry-level office jobs."
+s2 = "Picture a hundred young workers in jobs like that in 2022. By mid 2026: about eighty-nine."
+s3 = "In the jobs A.I. touches least, a hundred became a hundred ten."
+s4 = "Marcus isn't less qualified. The first rung just has fewer places to stand. And his bills don't wait."
+addw('n02_first_rung', D(2026, 12, 17), ('CHAPTER 13', 'When the First Rung Gets Narrower'),
+    'He did everything right. Why is his first job harder to find?',
+    "Young workers in the jobs most exposed to AI: 100 became 89. In the least exposed: 100 became 110. Chapter 13 of The Infinite Domino Effect.",
+    'Stanford Digital Economy Lab / ADP payroll data, August 2026 update: workers ages 22-25, Nov 2022 to Jun 2026, employment about -11% in the most AI-exposed jobs and +10% in the least exposed (0.89 / 1.10 = about 19% relative gap). Descriptive, not proof AI caused it. Marcus: illustrative.', [
+    S('k_house', s1, "HE DID [EVERYTHING RIGHT.|G] SO WHY IS HIS [FIRST JOB|A] [HARDER TO FIND?|R] MARCUS IS APPLYING FOR ENTRY-LEVEL OFFICE JOBS.", 0.2,
+      label='ENTRY-LEVEL OFFICE JOBS', start=100, pre='', unit=20, vcol='I', intro=True, mood0=0.1, mood1=0.3, _illus=ILL),
+    dict(S('k_house', s2, "PICTURE [100 YOUNG WORKERS|A] IN JOBS LIKE THAT IN 2022. BY MID 2026: ABOUT [89.|R]", 0.3,
+      label='YOUNG WORKERS, MOST EXPOSED TO AI', start=100, pre='', unit=20, vcol='R', mood0=0.3, mood1=0.7, _illus=ILL, _t0=5,
+      events=[(at(s2, 'eighty-nine'), 'BY 2026', '−11', 11)]), tr='cut'),
+    dict(S('k_house', s3, "IN THE JOBS AI TOUCHES LEAST, [100|A] BECAME [110.|G]", 0.5,
+      label='YOUNG WORKERS, LEAST EXPOSED', start=100, pre='', unit=22, vcol='G', mood0=0.7, mood1=0.8, done=[('MOST EXPOSED', '−11')], _illus=ILL, _t0=9,
+      events=[(at(s3, 'a hundred ten'), 'LEAST EXPOSED', '+10', -10)]), tr='cut'),
+    S('k_print', s4, "MARCUS ISN'T [LESS QUALIFIED.|G] THE FIRST RUNG JUST HAS [FEWER PLACES TO STAND.|R] AND HIS BILLS [DON'T WAIT.|A]", 0.3,
+      t1='LESS QUALIFIED?', strike=at(s4, "isn't"), print0=0.04, print1=at(s4, 'And'), length=640, source='STANFORD / ADP, AGES 22-25, NOV 2022 - JUN 2026',
+      lines=[(64, 'THE FIRST RUNG', 34, 'MonoB', 'I'), (104, 'WORKERS AGES 22-25', 28, 'Mono', 'I'), (140, '---', 0, '', ''),
+             (190, 'MOST EXPOSED   -11%', 32, 'MonoB', 'R'), (240, 'LEAST EXPOSED  +10%', 32, 'MonoB', 'I'), (276, '---', 0, '', ''),
+             (450, '19%', 170, 'MonoB', 'R'), (506, 'FEWER PLACES TO STAND', 28, 'MonoB', 'I'), (540, '---', 0, '', ''),
+             (592, '** SAME DEGREE **', 30, 'MonoB', 'R')]),
+])
+
+# n03 ---------------------------------------------------------- Chapter 7: groceries on a card (Urban Institute)
+s1 = "Are you still paying for last month's groceries? Marcus and Tia are eighty dollars short, so the groceries go on a card."
+s2 = "This week is covered. But next month, that eighty comes back as a bill."
+s3 = "And grocery prices haven't come down. So they swipe again."
+s4 = "They're not alone. Nearly nine percent of adults put groceries on a card and miss the minimum. When prices jumped a lot: over twelve percent."
+addw('n03_groceries_card', D(2026, 12, 17), ('CHAPTER 7', 'Are These Really the Same People?'),
+    "Are you still paying for last month's groceries?",
+    "This week's groceries go on the card. Next month they come back as a bill. Chapter 7 of The Infinite Domino Effect.",
+    'Urban Institute survey, December 2025, adults 18-64: 8.7% used a credit card for groceries and did not always make the minimum (7.1% in 2023); 12.4% among those who said grocery prices rose a lot, 5.2% a little, 4.8% no increase. 34.9% used a card and paid in full. Card at 2% a month as in Chapter 6. Marcus and Tia: illustrative.', [
+    S('k_house', s1, "ARE YOU STILL PAYING FOR [LAST MONTH'S GROCERIES?|R] MARCUS AND TIA ARE [$80 SHORT,|R] SO THE GROCERIES GO [ON A CARD.|A]", 0.2,
+      mode='card', start=0, intro=True, mood0=0.3, mood1=0.45, _illus=ILL,
+      events=[(at(s1, 'card'), 'GROCERIES', '+$80', 80)]),
+    dict(S('k_house', s2, "THIS WEEK IS [COVERED.|G] BUT NEXT MONTH, THAT [$80|R] COMES BACK [AS A BILL.|R]", 0.3,
+      mode='card', start=80, mood0=0.45, mood1=0.6, done=[('GROCERIES', '+$80')], _illus=ILL, _t0=5), tr='cut'),
+    dict(S('k_house', s3, "AND GROCERY PRICES [HAVEN'T COME DOWN.|R] SO THEY [SWIPE AGAIN.|R]", 0.5,
+      mode='card', start=80, mood0=0.6, mood1=1.0, done=[('GROCERIES', '+$80')], _illus=ILL, _t0=9,
+      events=[(at(s3, 'swipe'), 'GROCERIES', '+$82', 81.6)], short=at(s3, 'again'), stamp_text='SWIPE AGAIN'), tr='cut'),
+    S('k_print', s4, "[THEY'RE NOT ALONE.|W] NEARLY [9%|R] OF ADULTS PUT GROCERIES ON A CARD AND [MISS THE MINIMUM.|R] WHEN PRICES JUMPED A LOT: [OVER 12%.|R]", 0.3,
+      t1='JUST THEM?', strike=0.0, print0=0.04, print1=at(s4, 'When'), length=640, source='URBAN INSTITUTE, DEC 2025, ADULTS 18-64',
+      lines=[(64, 'GROCERIES ON A CARD', 34, 'MonoB', 'I'), (104, 'MISSED THE MINIMUM', 28, 'Mono', 'I'), (140, '---', 0, '', ''),
+             (190, 'ALL ADULTS   8.7%', 34, 'MonoB', 'R'), (240, 'IN 2023      7.1%', 34, 'MonoB', 'I'), (276, '---', 0, '', ''),
+             (450, '12.4%', 150, 'MonoB', 'R'), (506, 'WHEN PRICES ROSE A LOT', 28, 'MonoB', 'I'), (540, '---', 0, '', ''),
+             (592, '** NOT JUST YOU **', 30, 'MonoB', 'R')]),
+])
+
+# n04 ---------------------------------------------------------- Chapter 17: a million families, $80 each
+s1 = "Eighty dollars is nothing to a bank. So why does it matter? Marcus and Tia put eighty on a card every month."
+s2 = "Now picture a million families doing the same. Eighty million a month. Nine hundred sixty million a year."
+s3 = "All household debt? Eighteen point eight trillion. The bank barely notices."
+s4 = "That's why one family's struggle can be severe while the averages look fine. Both are true. They measure different things."
+addw('n04_million_families', D(2026, 12, 18), ('CHAPTER 17', 'Household Distress Can Spread Outward'),
+    '$80 is nothing to a bank. So why does it matter?',
+    "One family's $80 is a rounding error to a lender. A million families: $960 million a year. Still small next to $18.8 trillion. Chapter 17 of The Infinite Domino Effect.",
+    'New York Fed Household Debt and Credit Report, Q2 2026: total household debt about $18.771 trillion. $80 x 1,000,000 = $80 million a month; x 12 = $960 million a year. Marcus and Tia: illustrative.', [
+    S('k_house', s1, "[$80|A] IS NOTHING TO A BANK. SO [WHY DOES IT MATTER?|R] MARCUS AND TIA PUT [$80|R] ON A CARD EVERY MONTH.", 0.2,
+      mode='card', start=0, intro=True, mood0=0.3, mood1=0.5, _illus=ILL,
+      events=[(at(s1, 'every'), 'THIS MONTH', '+$80', 80)]),
+    dict(S('k_house', s2, "NOW PICTURE [A MILLION FAMILIES|A] DOING THE SAME. [$80 MILLION|R] A MONTH. [$960 MILLION|R] A YEAR.", 0.3,
+      mode='card', label='A MILLION FAMILIES', start=80, suf='M', mood0=0.5, mood1=0.6, _illus=ILL, _t0=5,
+      roll=(at(s2, 'Nine'), at(s2, 'year'), 960)), tr='cut'),
+    dict(S('k_house', s3, "ALL HOUSEHOLD DEBT? [$18.8 TRILLION.|A] THE BANK [BARELY NOTICES.|G]", 0.5,
+      label='ALL U.S. HOUSEHOLD DEBT', start=18.8, suf='T', dec=True, vcol='I', mood0=0.6, mood1=0.9, _illus=ILL, _t0=9,
+      short=at(s3, 'barely'), stamp_text='BARELY NOTICED', stamp_green=True), tr='cut'),
+    S('k_print', s4, "THAT'S WHY ONE FAMILY'S STRUGGLE CAN BE [SEVERE|R] WHILE THE AVERAGES [LOOK FINE.|G] [BOTH ARE TRUE.|W] THEY MEASURE DIFFERENT THINGS.", 0.3,
+      t1='AVERAGES FINE?', strike=0.0, print0=0.04, print1=at(s4, 'Both'), length=640, source='NEW YORK FED, HOUSEHOLD DEBT, Q2 2026',
+      lines=[(64, 'THE SAME $80', 34, 'MonoB', 'I'), (104, 'TWO WAYS TO LOOK', 28, 'Mono', 'I'), (140, '---', 0, '', ''),
+             (190, 'ONE FAMILY    $80/MO', 32, 'MonoB', 'R'), (240, '1M FAMILIES $960M/YR', 32, 'MonoB', 'I'), (290, 'ALL DEBT    $18.8T', 32, 'MonoB', 'I'), (326, '---', 0, '', ''),
+             (450, '0.005%', 130, 'MonoB', 'R'), (506, 'OF ALL HOUSEHOLD DEBT', 28, 'MonoB', 'I'), (540, '---', 0, '', ''),
+             (592, '** BOTH ARE TRUE **', 30, 'MonoB', 'R')]),
+])
+
+# n05 ---------------------------------------------------------- Chapter 11: a raise and a pay cut
+s1 = "She got a raise. So why is she taking home less? Tia makes twenty dollars an hour, thirty hours a week. Six hundred dollars."
+s2 = "Her manager gives her a raise: twenty-one an hour. The same month, her hours drop to twenty-five."
+s3 = "Five twenty-five. Seventy-five dollars less every week."
+s4 = "Over a month: three hundred less. More than half the five hundred they had left. A raise and a pay cut. Only one made the announcement."
+addw('n05_raise_paycut', D(2026, 12, 18), ('CHAPTER 11', 'More Work Can Be a Response'),
+    'She got a raise. So why is she taking home less?',
+    "$20 an hour for 30 hours: $600. $21 an hour for 25 hours: $525. A raise and a pay cut at the same time. Chapter 11 of The Infinite Domino Effect.",
+    'Chapter 11 math: $20 x 30 = $600 a week; $21 x 25 = $525; $75 less a week, about $300 a month. BLS, September 2026: about 4.5 million people part time for economic reasons. Tia: illustrative.', [
+    S('k_house', s1, "SHE GOT [A RAISE.|G] SO WHY IS SHE [TAKING HOME LESS?|R] TIA MAKES [$20|A] AN HOUR, [30 HOURS|A] A WEEK. [$600.|G]", 0.2,
+      label="TIA'S PAY THIS WEEK", start=600, unit=130, vcol='I', intro=True, mood0=0.0, mood1=0.1, _illus=ILL),
+    dict(S('k_house', s2, "HER MANAGER GIVES HER A RAISE: [$21|G] AN HOUR. THE SAME MONTH, HER HOURS DROP TO [25.|R]", 0.3,
+      label="TIA'S PAY THIS WEEK", start=600, unit=130, vcol='I', mood0=0.1, mood1=0.5, _illus=ILL, _t0=5,
+      events=[(at(s2, 'twenty-one'), 'RAISE', '+$30', -30), (at(s2, 'twenty-five'), 'FEWER HOURS', '−$105', 105)]), tr='cut'),
+    dict(S('k_house', s3, "[$525.|A] [$75 LESS|R] EVERY WEEK.", 0.6,
+      label="TIA'S PAY THIS WEEK", start=525, unit=130, vcol='R', mood0=0.5, mood1=1.0, done=[('RAISE', '+$30'), ('FEWER HOURS', '−$105')], _illus=ILL, _t0=9,
+      short=at(s3, 'Seventy-five'), stamp_text='$75 LESS A WEEK'), tr='cut'),
+    S('k_print', s4, "OVER A MONTH: [$300 LESS.|R] MORE THAN HALF THE [$500|A] THEY HAD LEFT. [A RAISE|G] AND [A PAY CUT.|R] ONLY ONE MADE [THE ANNOUNCEMENT.|W]", 0.3,
+      t1='A RAISE?', strike=at(s4, 'raise'), print0=0.04, print1=at(s4, 'Only'), length=640,
+      lines=[(64, "TIA'S RAISE", 34, 'MonoB', 'I'), (104, 'PER WEEK', 28, 'Mono', 'I'), (140, '---', 0, '', ''),
+             (190, 'BEFORE $20 x 30  $600', 30, 'MonoB', 'I'), (240, 'AFTER  $21 x 25  $525', 30, 'MonoB', 'R'), (276, '---', 0, '', ''),
+             (450, '-$300', 160, 'MonoB', 'R'), (506, 'A MONTH', 28, 'MonoB', 'I'), (540, '---', 0, '', ''),
+             (592, '** RAISE + PAY CUT **', 30, 'MonoB', 'R')]),
+])
+
+# n06 ---------------------------------------------------------- Chapter 10: same goal, 12 more years
+s1 = "Same savings goal. So why does one family wait twelve more years? Thirty thousand dollars. Saving six hundred a month."
+s2 = "That's fifty months. Just over four years."
+s3 = "Now rising costs take four fifty of it. A hundred fifty a month: sixteen years and eight months."
+s4 = "Both families pay every bill. Both save something. The difference is whether the goal stays in reach. At zero a month, you never get there."
+addw('n06_home_goal', D(2026, 12, 18), ('CHAPTER 10', 'The Life That Keeps Getting Postponed'),
+    'Same goal. Why does one family wait 12 more years?',
+    "$30,000 at $600 a month: 4 years 2 months. At $150 a month: 16 years 8 months. Chapter 10 of The Infinite Domino Effect.",
+    'Chapter 10 illustration: fixed $30,000 goal (for example a home down payment plus costs), zero start, no interest or withdrawals. $30,000 / $600 = 50 months; $30,000 / $150 = 200 months. Illustration, not a forecast.', [
+    S('k_house', s1, "SAME [SAVINGS GOAL.|G] SO WHY DOES ONE FAMILY WAIT [12 MORE YEARS?|R] [$30,000.|A] SAVING [$600|G] A MONTH.", 0.2,
+      label='SAVED EACH MONTH', start=600, unit=120, vcol='G', intro=True, mood0=0.0, mood1=0.0, _illus=ILL),
+    dict(S('k_house', s2, "THAT'S [50 MONTHS.|G] JUST OVER [FOUR YEARS.|G]", 0.4,
+      label='SAVED EACH MONTH', start=600, unit=120, vcol='G', mood0=0.0, mood1=0.0, _illus=ILL, _t0=5,
+      short=at(s2, 'four'), stamp_text='4 YEARS, 2 MONTHS', stamp_green=True), tr='cut'),
+    dict(S('k_house', s3, "NOW RISING COSTS TAKE [$450|R] OF IT. [$150|A] A MONTH: [16 YEARS AND 8 MONTHS.|R]", 0.5,
+      label='SAVED EACH MONTH', start=600, unit=120, mood0=0.1, mood1=1.0, _illus=ILL, _t0=9,
+      events=[(at(s3, 'four fifty'), 'RISING COSTS', '−$450', 450)], short=at(s3, 'sixteen'), stamp_text='16 YEARS, 8 MONTHS'), tr='cut'),
+    S('k_print', s4, "BOTH FAMILIES [PAY EVERY BILL.|G] BOTH SAVE SOMETHING. THE DIFFERENCE IS WHETHER THE GOAL [STAYS IN REACH.|A] AT [$0|R] A MONTH, YOU [NEVER GET THERE.|R]", 0.3,
+      t1='SAME GOAL.', strike=0.0, print0=0.04, print1=at(s4, 'At'), length=640,
+      lines=[(64, 'THE $30,000 GOAL', 34, 'MonoB', 'I'), (104, 'TIME TO GET THERE', 28, 'Mono', 'I'), (140, '---', 0, '', ''),
+             (190, '$600/MO   4Y 2M', 34, 'MonoB', 'I'), (240, '$150/MO  16Y 8M', 34, 'MonoB', 'R'), (276, '---', 0, '', ''),
+             (450, '+12.5', 160, 'MonoB', 'R'), (506, 'YEARS TO THE SAME GOAL', 28, 'MonoB', 'I'), (540, '---', 0, '', ''),
+             (592, '** $0/MO: NEVER **', 30, 'MonoB', 'R')]),
+])
+
+# n07 ---------------------------------------------------------- Chapter 7: $90 of gas, 3 million households (Brookings)
+s1 = "Could ninety dollars a month push a family under? Marcus and Tia's gas just went up ninety."
+s2 = "Brookings ran the numbers. Add a thousand dollars a year to the basics. That's about eighty-three a month."
+s3 = "About three million more households fall below the line."
+s4 = "Already below it: forty-five point five percent of households. Not missing every bill. Just earning less than the basics cost where they live."
+addw('n07_three_million', D(2026, 12, 19), ('CHAPTER 7', 'Are These Really the Same People?'),
+    'Could $90 a month push a family under?',
+    "Brookings: add $1,000 a year to basic costs and about 3 million more households fall below the line. 45.5% are already there. Chapter 7 of The Infinite Domino Effect.",
+    'Brookings, 2024 households: 45.5% had after-tax income below local basic-needs costs (housing, food, childcare, health care, transportation, other necessities; model, not a count of missed bills). Adding $1,000 a year (about $83.33 a month) would push about 3 million more households below the line. Marcus and Tia gas +$90: illustrative, Chapter 3.', [
+    S('k_house', s1, "COULD [$90 A MONTH|R] PUSH A FAMILY [UNDER?|R] MARCUS AND TIA'S GAS JUST WENT UP [$90.|R]", 0.2,
+      start=500, intro=True, mood0=0.1, mood1=0.4, _illus=ILL,
+      events=[(at(s1, 'ninety.'), 'GAS', '−$90', 90)]),
+    dict(S('k_house', s2, "BROOKINGS RAN THE NUMBERS. ADD [$1,000 A YEAR|R] TO THE BASICS. THAT'S ABOUT [$83 A MONTH.|R]", 0.3,
+      label='NEW COSTS, PER YEAR', start=1000, unit=200, vcol='R', mood0=0.4, mood1=0.5, _illus=ILL, _t0=5,
+      roll=(at(s2, 'about'), at(s2, 'month'), 83)), tr='cut'),
+    dict(S('k_house', s3, "ABOUT [3 MILLION MORE|R] HOUSEHOLDS [FALL BELOW THE LINE.|R]", 0.5,
+      label='MORE HOUSEHOLDS BELOW THE LINE', start=0, pre='', suf='M', unit=1, vcol='R', mood0=0.5, mood1=1.0, _illus=ILL, _t0=9,
+      roll=(at(s3, 'three'), at(s3, 'households'), 3), short=at(s3, 'below'), stamp_text='+3 MILLION'), tr='cut'),
+    S('k_print', s4, "ALREADY BELOW IT: [45.5%|R] OF HOUSEHOLDS. [NOT MISSING EVERY BILL.|W] JUST EARNING LESS THAN [THE BASICS COST|A] WHERE THEY LIVE.", 0.3,
+      t1='ALREADY UNDER?', strike=0.0, print0=0.04, print1=at(s4, 'Just'), length=640, source='BROOKINGS, 2024 HOUSEHOLDS (MODEL ESTIMATE)',
+      lines=[(64, 'THE BASICS LINE', 34, 'MonoB', 'I'), (104, 'U.S. HOUSEHOLDS, 2024', 28, 'Mono', 'I'), (140, '---', 0, '', ''),
+             (190, '+$1,000/YR   +3M', 34, 'MonoB', 'R'), (240, '= ABOUT $83/MO', 34, 'MonoB', 'I'), (276, '---', 0, '', ''),
+             (450, '45.5%', 150, 'MonoB', 'R'), (506, 'ALREADY BELOW THE LINE', 28, 'MonoB', 'I'), (540, '---', 0, '', ''),
+             (592, '** ALMOST HALF **', 30, 'MonoB', 'R')]),
+])
+
+# n08 ---------------------------------------------------------- Chapter 15: whose tax cut?
+s1 = "An investor got a tax cut. Did any of it reach this kitchen table? Say a thousand dollar dividend, taxed at thirty percent. Seven hundred kept."
+s2 = "Cut the rate to fifteen. Eight fifty kept. A hundred fifty more."
+s3 = "Ashley and Mike's gap: still twelve seventy-eight a month. Unless Ashley's pay goes up."
+s4 = "Big tax cuts for the rich in eighteen countries: inequality grew. No clear effect on growth or jobs. The real test: did it reach the people paying the bills?"
+addw('n08_tax_cut', D(2026, 12, 19), ('CHAPTER 15', 'Do Gains at the Top Reach the Table?'),
+    'An investor got a tax cut. Did any of it reach this kitchen table?',
+    "A $1,000 dividend at 30%: $700 kept. At 15%: $850. The investor gains $150. Ashley and Mike's gap is still $1,278.50 a month, unless something reaches them. Chapter 15 of The Infinite Domino Effect.",
+    'Chapter 15: illustrative tax rates (not current brackets). Hope and Limberg, major tax cuts for the rich, 18 wealthy countries, 1965-2015: income inequality rose, no significant average effect on growth or unemployment. Yagan: 2003 U.S. dividend tax cut, no rise in investment or worker pay. Ashley and Mike: illustrative.', [
+    S('k_house', s1, "AN INVESTOR GOT [A TAX CUT.|G] DID ANY OF IT REACH [THIS KITCHEN TABLE?|R] SAY A [$1,000|A] DIVIDEND, TAXED AT [30%.|R] [$700|G] KEPT.", 0.2,
+      couple='am', label='THE INVESTOR KEEPS', start=1000, unit=200, vcol='I', intro=True, mood0=0.3, mood1=0.4, _illus=ILL,
+      events=[(at(s1, 'thirty'), 'TAX 30%', '−$300', 300)]),
+    dict(S('k_house', s2, "CUT THE RATE TO [15%.|G] [$850|G] KEPT. [$150 MORE.|G]", 0.3,
+      couple='am', label='THE INVESTOR KEEPS', start=700, unit=200, vcol='G', mood0=0.4, mood1=0.5, done=[('TAX 30%', '−$300')], _illus=ILL, _t0=5,
+      events=[(at(s2, 'Eight'), 'TAX CUT', '+$150', -150)]), tr='cut'),
+    dict(S('k_house', s3, "ASHLEY AND MIKE'S GAP: STILL [$1,278|R] A MONTH. UNLESS ASHLEY'S [PAY GOES UP.|A]", 0.5,
+      couple='am', start=-1278, unit=300, mood0=0.5, mood1=1.0, _illus=ILL, _t0=9,
+      short=at(s3, 'Unless'), stamp_text='STILL $1,278 SHORT'), tr='cut'),
+    S('k_print', s4, "BIG TAX CUTS FOR THE RICH IN [18 COUNTRIES:|A] [INEQUALITY GREW.|R] NO CLEAR EFFECT ON GROWTH OR JOBS. THE REAL TEST: DID IT [REACH THE PEOPLE|W] PAYING THE BILLS?", 0.3,
+      t1='TRICKLE DOWN?', strike=0.0, print0=0.04, print1=at(s4, 'The real'), length=640, source='HOPE & LIMBERG, 18 COUNTRIES, 1965-2015',
+      lines=[(64, 'WHERE THE $150 WENT', 34, 'MonoB', 'I'), (104, 'ONE $1,000 DIVIDEND', 28, 'Mono', 'I'), (140, '---', 0, '', ''),
+             (190, 'INVESTOR     +$150', 34, 'MonoB', 'G'), (240, 'ASHLEY & MIKE  $0', 34, 'MonoB', 'R'), (276, '---', 0, '', ''),
+             (450, '$0', 170, 'MonoB', 'R'), (506, 'UNLESS PAY GOES UP', 28, 'MonoB', 'I'), (540, '---', 0, '', ''),
+             (592, '** DID IT REACH THEM? **', 26, 'MonoB', 'R')]),
+])
+
+# n09 ---------------------------------------------------------- Chapter 18: $169 million of medical debt erased
+s1 = "Someone erased a hundred sixty-nine million dollars of medical debt. Did it help? Eighty-three thousand people. Wiped clean."
+s2 = "Two experiments. Then researchers checked their health, their care, and their finances."
+s3 = "On average: no improvement."
+s4 = "Why? Those debts were already in collections. The damage was done. Whether help that comes sooner works better is a different question."
+addw('n09_medical_debt', D(2026, 12, 19), ('CHAPTER 18', 'The Next Five Years'),
+    '$169 million of medical debt erased. Did it help?',
+    "Two randomized experiments wiped out $169 million of medical debt for 83,401 people. The average result surprised researchers. Chapter 18 of The Infinite Domino Effect.",
+    'Kluender et al., The Effects of Medical Debt Relief: Evidence from Two Randomized Experiments (QJE 2025): $169 million relieved for 83,401 people; in the surveyed group, no average improvement in health, use of care or financial well-being; credit effects depended on reporting. Debts were already in or near collections, so this does not test every kind of relief.', [
+    S('k_house', s1, "SOMEONE ERASED [$169 MILLION|A] OF MEDICAL DEBT. [DID IT HELP?|R] [83,000 PEOPLE.|A] [WIPED CLEAN.|G]", 0.2,
+      mode='card', label='MEDICAL DEBT OWED', start=169, suf='M', intro=True, mood0=0.5, mood1=0.1, _illus=ILL,
+      roll=(at(s1, 'Wiped'), at(s1, 'clean'), 0), short=at(s1, 'clean'), stamp_text='WIPED CLEAN', stamp_green=True),
+    dict(S('k_house', s2, "TWO EXPERIMENTS. THEN RESEARCHERS CHECKED THEIR [HEALTH,|A] THEIR [CARE,|A] AND THEIR [FINANCES.|A]", 0.3,
+      mode='card', label='MEDICAL DEBT OWED', start=0, suf='M', vcol='G', mood0=0.1, mood1=0.2, _illus=ILL, _t0=5), tr='cut'),
+    dict(S('k_house', s3, "ON AVERAGE: [NO IMPROVEMENT.|R]", 0.6,
+      mode='card', label='MEDICAL DEBT OWED', start=0, suf='M', vcol='G', mood0=0.2, mood1=0.8, _illus=ILL, _t0=9,
+      short=at(s3, 'no'), stamp_text='NO AVERAGE CHANGE'), tr='cut'),
+    S('k_print', s4, "[WHY?|W] THOSE DEBTS WERE ALREADY [IN COLLECTIONS.|R] THE DAMAGE [WAS DONE.|R] WHETHER HELP THAT COMES [SOONER|G] WORKS BETTER IS A DIFFERENT QUESTION.", 0.3,
+      t1='IT DID NOTHING?', strike=0.0, print0=0.04, print1=at(s4, 'Whether'), length=640, source='RANDOMIZED MEDICAL DEBT RELIEF EXPERIMENTS',
+      lines=[(64, 'MEDICAL DEBT RELIEF', 34, 'MonoB', 'I'), (104, '83,401 PEOPLE', 28, 'Mono', 'I'), (140, '---', 0, '', ''),
+             (190, 'ERASED     $169M', 34, 'MonoB', 'G'), (240, 'ALREADY IN COLLECTIONS', 28, 'MonoB', 'R'), (276, '---', 0, '', ''),
+             (450, 'TIMING', 130, 'MonoB', 'R'), (506, 'HELP CAME LATE', 28, 'MonoB', 'I'), (540, '---', 0, '', ''),
+             (592, '** SOONER? **', 30, 'MonoB', 'R')]),
+])
+
+# n10 ---------------------------------------------------------- Chapter 7: a three-month fund (Pew)
+s1 = "What would three months of savings cost this family? Ashley and Mike's basic budget: sixty-five twenty-four a month."
+s2 = "Three months of that comes to nineteen thousand, five hundred and seventy-two dollars."
+s3 = "But they start every month twelve seventy-eight behind. There's nothing left to save."
+s4 = "Almost half of lower-income adults can't fully pay their bills. Seventy-seven percent have no three-month fund. For them, that's not a goal. It's a different life."
+addw('n10_three_month_fund', D(2026, 12, 20), ('CHAPTER 7', 'Are These Really the Same People?'),
+    'What would three months of savings cost this family?',
+    "A three-month cushion for Ashley and Mike's basic budget: $19,572. They start every month $1,278.50 behind. Chapter 7 of The Infinite Domino Effect.",
+    'Pew Research Center, summer 2026: 49% of lower-income adults could not fully pay bills in a typical month; 77% had no emergency fund covering three months (self-reported). Ashley and Mike: ALICE basic budget $6,524 a month, gap $1,278.50; 3 x $6,524 = $19,572. Illustrative household.', [
+    S('k_house', s1, "WHAT WOULD [THREE MONTHS|A] OF SAVINGS COST [THIS FAMILY?|R] ASHLEY AND MIKE'S BASIC BUDGET: [$6,524|A] A MONTH.", 0.2,
+      couple='am', label='BASIC BUDGET, ONE MONTH', start=6524, unit=1310, vcol='I', intro=True, mood0=0.2, mood1=0.3, _illus=ILL),
+    dict(S('k_house', s2, "THREE MONTHS OF THAT COMES TO [$19,572.|R]", 0.4,
+      couple='am', label='A THREE-MONTH CUSHION', start=6524, unit=4000, vcol='I', mood0=0.3, mood1=0.5, _illus=ILL, _t0=5,
+      roll=(at(s2, 'nineteen'), at(s2, 'dollars.'), 19572)), tr='cut'),
+    dict(S('k_house', s3, "BUT THEY START EVERY MONTH [$1,278 BEHIND.|R] THERE'S [NOTHING LEFT TO SAVE.|R]", 0.5,
+      couple='am', start=-1278, unit=300, mood0=0.5, mood1=1.0, _illus=ILL, _t0=9,
+      short=at(s3, 'nothing'), stamp_text='NOTHING TO SAVE'), tr='cut'),
+    S('k_print', s4, "ALMOST HALF OF LOWER-INCOME ADULTS [CAN'T FULLY PAY|R] THEIR BILLS. [77%|R] HAVE NO THREE-MONTH FUND. FOR THEM, THAT'S NOT A GOAL. [IT'S A DIFFERENT LIFE.|W]", 0.3,
+      t1='JUST SAVE MORE?', strike=0.0, print0=0.04, print1=at(s4, 'For'), length=640, source='PEW RESEARCH CENTER, SUMMER 2026',
+      lines=[(64, 'LOWER-INCOME ADULTS', 34, 'MonoB', 'I'), (104, 'PEW, SUMMER 2026', 28, 'Mono', 'I'), (140, '---', 0, '', ''),
+             (190, "CAN'T PAY BILLS  49%", 32, 'MonoB', 'R'), (240, 'NO 3-MO FUND     77%', 32, 'MonoB', 'R'), (276, '---', 0, '', ''),
+             (450, '$19,572', 120, 'MonoB', 'R'), (506, "ASHLEY & MIKE'S CUSHION", 28, 'MonoB', 'I'), (540, '---', 0, '', ''),
+             (592, '** A DIFFERENT LIFE **', 30, 'MonoB', 'R')]),
+])
+
+# n11 ---------------------------------------------------------- Chapters 7 and 12: twice as likely to fall behind (ALICE)
+s1 = "Same kind of loan. So why is one borrower twice as likely to fall behind? Tia's student loan payment: three thirty-three a month."
+s2 = "On twenty-five thousand a year, that's sixteen percent of her pay."
+s3 = "On sixty thousand, the same payment is about seven percent."
+s4 = "Borrowers below the basic-needs line: twenty-six percent behind or in collections. Above it: thirteen. The loan isn't the whole story. The income is."
+addw('n11_loan_behind', D(2026, 12, 20), ('CHAPTER 12', 'The First Job Pays for More'),
+    'Same kind of loan. Why is one borrower twice as likely to fall behind?',
+    "Student loan borrowers below the basic-needs line: 26% behind or in collections. Above it: 13%. Chapters 7 and 12 of The Infinite Domino Effect.",
+    'United For ALICE: among student-loan borrowers, 26% below the ALICE threshold reported being behind or in collections vs 13% above it (does not show which came first). Tia: $333 a month; on $25,000 a year that is 16% of pay; on $60,000, 6.7%. Illustrative.', [
+    S('k_house', s1, "SAME KIND OF LOAN. SO WHY IS ONE BORROWER [TWICE AS LIKELY|R] TO FALL BEHIND? TIA'S STUDENT LOAN PAYMENT: [$333|R] A MONTH.", 0.2,
+      label='LOAN PAYMENT, EACH MONTH', start=333, unit=70, vcol='R', intro=True, mood0=0.2, mood1=0.3, _illus=ILL),
+    dict(S('k_house', s2, "ON [$25,000|A] A YEAR, THAT'S [16%|R] OF HER PAY.", 0.3,
+      label='SHARE OF HER PAY', start=16, pre='', suf='%', unit=3.2, vcol='R', mood0=0.3, mood1=0.8, _illus=ILL, _t0=5), tr='cut'),
+    dict(S('k_house', s3, "ON [$60,000,|G] THE SAME PAYMENT IS ABOUT [7%.|G]", 0.5,
+      label='SHARE OF HER PAY', start=16, pre='', suf='%', unit=3.2, vcol='G', mood0=0.8, mood1=0.2, _illus=ILL, _t0=9,
+      roll=(at(s3, 'about'), at(s3, 'percent'), 6.7)), tr='cut'),
+    S('k_print', s4, "BORROWERS BELOW THE BASIC-NEEDS LINE: [26%|R] BEHIND OR IN COLLECTIONS. ABOVE IT: [13%.|A] THE LOAN [ISN'T THE WHOLE STORY.|W] [THE INCOME IS.|R]", 0.3,
+      t1='SAME LOAN?', strike=0.0, print0=0.04, print1=at(s4, 'The loan'), length=640, source='UNITED FOR ALICE, STUDENT-LOAN BORROWERS',
+      lines=[(64, 'STUDENT LOANS', 34, 'MonoB', 'I'), (104, 'BEHIND OR IN COLLECTIONS', 26, 'Mono', 'I'), (140, '---', 0, '', ''),
+             (190, 'BELOW THE LINE  26%', 34, 'MonoB', 'R'), (240, 'ABOVE THE LINE  13%', 34, 'MonoB', 'I'), (276, '---', 0, '', ''),
+             (450, '2x', 170, 'MonoB', 'R'), (506, 'AS LIKELY TO FALL BEHIND', 26, 'MonoB', 'I'), (540, '---', 0, '', ''),
+             (592, '** THE INCOME IS **', 30, 'MonoB', 'R')]),
+])
+
+# n12 ---------------------------------------------------------- Chapter 19: what isn't on the statement
+s1 = "They paid every bill. So what isn't on any statement? Marcus and Tia were eighty dollars short a month."
+s2 = "They borrowed four eighty to stay current. Every bill, paid."
+s3 = "The wedding date moved. The talks about a baby got shorter. A five-year plan became a thirty-six year one."
+s4 = "A bank balance can record what an evening cost. It can't record what it costs to have no evenings left to share."
+addw('n12_not_on_statement', D(2026, 12, 20), ('CHAPTER 19', 'While a Life Keeps Shrinking'),
+    "They paid every bill. So what isn't on any statement?",
+    "Marcus and Tia never missed a bill. What it cost them wasn't on any statement. Chapter 19 of The Infinite Domino Effect.",
+    'Chapter 19 recap of the book\'s illustrative household: $80 a month short, $480 borrowed on a card to stay current; $30,000 goal at $500 a month (5 years) vs $70 a month (about 36 years), Chapter 10.', [
+    S('k_house', s1, "THEY PAID [EVERY BILL.|G] SO WHAT [ISN'T ON ANY STATEMENT?|R] MARCUS AND TIA WERE [$80 SHORT|R] A MONTH.", 0.2,
+      mode='card', start=0, intro=True, mood0=0.3, mood1=0.5, _illus=ILL,
+      events=[(at(s1, 'short'), 'MONTH 1', '+$80', 80)]),
+    dict(S('k_house', s2, "THEY BORROWED [$480|R] TO STAY CURRENT. [EVERY BILL, PAID.|G]", 0.3,
+      mode='card', start=80, mood0=0.5, mood1=0.6, done=[('MONTH 1', '+$80')], _illus=ILL, _t0=5,
+      roll=(at(s2, 'four'), at(s2, 'current.'), 480), short=at(s2, 'paid'), stamp_text='EVERY BILL PAID', stamp_green=True), tr='cut'),
+    dict(S('k_house', s3, "THE [WEDDING DATE|A] MOVED. THE TALKS ABOUT [A BABY|A] GOT SHORTER. A [5-YEAR PLAN|G] BECAME A [36-YEAR ONE.|R]", 0.5,
+      label='YEARS TO THEIR GOAL', start=5, pre='', suf=' YRS', unit=8, vcol='R', mood0=0.6, mood1=1.0, _illus=ILL, _t0=9,
+      roll=(at(s3, 'thirty-six'), at(s3, 'one.'), 36)), tr='cut'),
+    S('k_print', s4, "A BANK BALANCE CAN RECORD [WHAT AN EVENING COST.|A] IT CAN'T RECORD WHAT IT COSTS TO HAVE [NO EVENINGS LEFT|R] TO SHARE.", 0.3,
+      t1='EVERY BILL PAID.', strike=0.0, print0=0.04, print1=at(s4, "It"), length=640,
+      lines=[(64, 'WHAT IT COST', 34, 'MonoB', 'I'), (104, 'MARCUS & TIA', 28, 'Mono', 'I'), (140, '---', 0, '', ''),
+             (190, 'BORROWED      $480', 34, 'MonoB', 'R'), (240, 'WEDDING      MOVED', 34, 'MonoB', 'I'), (290, 'BABY         LATER', 34, 'MonoB', 'I'), (326, '---', 0, '', ''),
+             (450, '36 YRS', 130, 'MonoB', 'R'), (506, 'TO THE SAME GOAL', 28, 'MonoB', 'I'), (540, '---', 0, '', ''),
+             (592, '** NOT ON A STATEMENT **', 26, 'MonoB', 'R')]),
+])
