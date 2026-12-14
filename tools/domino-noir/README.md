@@ -1,5 +1,11 @@
 # Domino Noir — video style, engine and playbook
 
+> **Moved Dec 8, 2026:** everything for **reality.is.your.choice (RYC)** now lives in the private repo
+> `SsTradeSs/ryc-store`: videos in `content/videos/`, the RYC engine files, house voice and takes in
+> `content/engine/domino-noir/`, the Rox Remotion project in `content/engine/remotion-rox/`, and brand rules
+> and presets in `brand/BRAND.md`. This repo keeps the shared engine and everything for the book account.
+> RYC sections below are kept for reference only.
+
 The house style for short vertical money videos, built by Samuel Spera with Claude in December 2026.
 It powers two Instagram accounts:
 
