@@ -10,6 +10,20 @@
       "chain_start": 10.45
     },
     "fall_dt": 0.76,
+    "story": [
+      {"at": 0.0, "do": "beat", "what": "the OPEN IMMEDIATELY envelope slides onto the table, on top of a stack of bills", "say": "Every week I get a letter marked Open Immediately."},
+      {"at": 4.25, "do": "drop_in", "domino": 0, "say": "Car payment."},
+      {"at": 5.82, "do": "drop_in", "domino": 1, "say": "Insurance."},
+      {"at": 6.6, "do": "warn", "dominoes": [0, 1], "say": "I know I owe it."},
+      {"at": 8.06, "do": "print_labels", "dominoes": [2, 3, 4, 5], "dt": 0.22, "say": "But nobody prints what it really costs."},
+      {"at": 10.45, "do": "beat", "what": "the chain falls, each domino on its word, into the book", "say": "Every payment knocks into something else: groceries, a night out, savings, a first home."},
+      {"at": 15.5, "do": "beat", "what": "wide: the whole fallen chain and the book under blue light, warm lamp vs cold window", "say": "I call it the Infinite Domino Effect,"},
+      {"at": 18.58, "do": "move_away", "dx": 0.45, "dur": 1.0, "say": "when paying for today uses up tomorrow."},
+      {"at": 21.32, "do": "notebook", "dx": 0.26, "dy": 0.0, "say": "I'm a finance student at Aurora University,"},
+      {"at": 23.5, "do": "book_glow", "energy": 45, "say": "and I wrote the book on it."},
+      {"at": 25.3, "do": "beat", "what": "the title on the cover, close", "say": "The Infinite Domino Effect."},
+      {"at": 27.5, "do": "beat", "what": "compose: end card with the link-in-bio pointer", "say": "The link is in my bio."}
+    ],
     "chain": [
       "CAR PAYMENT",
       "INSURANCE",
@@ -37,6 +51,11 @@
       [
         "wide",
         15.4,
+        18.3
+      ],
+      [
+        "house",
+        18.3,
         20.9
       ],
       [

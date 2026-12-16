@@ -235,6 +235,7 @@ CHAIN_Y = TY + 0.02
 fall0, fall_dt = BEATS['chain_start'], EP.get('fall_dt', 0.55)
 FACE = -DT - 0.0009                       # the broad face that looks back up the chain (-x)
 ROT_FACE = (math.radians(90), 0, math.radians(-90))   # text plane facing -x, reading toward -y
+LABELS, PIVS, GLOWS = [], [], []          # per domino, for the story developments
 PIP_SETS = [[(0, 0)], [(-1, -1), (1, 1)], [(-1, -1), (0, 0), (1, 1)], [(-1, -1), (1, -1), (-1, 1), (1, 1)]]
 for i, label in enumerate(CHAIN):
     piv = bpy.data.objects.new(f'piv{i}', None); sc.collection.objects.link(piv)
@@ -244,13 +245,14 @@ for i, label in enumerate(CHAIN):
     for py, pz in PIP_SETS[i % 4]:
         cyl('pip', 0.0075, 0.002, (FACE, -py * 0.022, DH * 0.21 + pz * 0.05), M_PIP,
             rot=(0, math.radians(90), 0), verts=16).parent = piv
-    words = label.split(' ')
+    words = label.split(' '); LABELS.append([]); PIVS.append(piv)
     for k, w in enumerate(words[:2]):
         z = DH * (0.80 if k == 0 else 0.62) if len(words) > 1 else DH * 0.70
-        text(w, (FACE, 0, z), 0.019 if len(w) <= 6 else (0.016 if len(w) <= 8 else 0.0135), M_INK, rot=ROT_FACE, font=FONT_SANS, parent=piv)
+        LABELS[-1].append(text(w, (FACE, 0, z), 0.019 if len(w) <= 6 else (0.016 if len(w) <= 8 else 0.0135), M_INK, rot=ROT_FACE, font=FONT_SANS, parent=piv))
     glow = box('glow', (DT * 1.02, DW * 1.02, 0.006), (-DT / 2, 0, DH - 0.004), mat(f'glow{i}', IVORY, emit=0.0, emit_rgb=RED))
     glow.parent = piv
     gm = glow.data.materials[0].node_tree.nodes['Principled BSDF'].inputs['Emission Strength']
+    GLOWS.append(glow.data.materials[0].node_tree.nodes['Principled BSDF'])
     t_fall = fall0 + i * fall_dt
     piv.rotation_euler = (0, 0, 0); piv.keyframe_insert('rotation_euler', frame=T(t_fall))
     piv.rotation_euler = (0, math.radians(LEAN), 0); piv.keyframe_insert('rotation_euler', frame=T(t_fall + 0.42))
@@ -293,11 +295,78 @@ bl.data.energy = 0; bl.data.keyframe_insert('energy', frame=T(t_book + 0.4))
 bl.data.energy = 25; bl.data.keyframe_insert('energy', frame=T(t_book + 1.2))
 
 # a small model house at the end of the table: "a first home", pushed further away by the chain
-hx = bx + BOOK_T + BOOK_H + 0.22
-box('house_body', (0.12, 0.12, 0.09), (hx, CHAIN_Y + 0.28, TZ + 0.045), M_HOUSE)
-bpy.ops.mesh.primitive_cone_add(radius1=0.10, depth=0.07, vertices=4, location=(hx, CHAIN_Y + 0.28, TZ + 0.125),
+hx = bx + BOOK_T + 0.20     # near the book, so it has room to slide away down the table (story: move_away)
+house = bpy.data.objects.new('house', None); sc.collection.objects.link(house)
+house.location = (hx, CHAIN_Y + 0.28, TZ)
+box('house_body', (0.12, 0.12, 0.09), (0, 0, 0.045), M_HOUSE).parent = house
+bpy.ops.mesh.primitive_cone_add(radius1=0.10, depth=0.07, vertices=4, location=(0, 0, 0.125),
                                 rotation=(0, 0, math.radians(45)))
-bpy.context.object.data.materials.append(M_ROOF)
+roof = bpy.context.object; roof.data.materials.append(M_ROOF); roof.parent = house
+M_HOUSE_WIN = mat('house_win', (1.0, 0.75, 0.40), emit=4.0)
+box('house_window', (0.035, 0.002, 0.03), (0.02, -0.061, 0.05), M_HOUSE_WIN).parent = house
+box('house_door', (0.025, 0.002, 0.05), (-0.03, -0.061, 0.025), M_ROOF).parent = house
+
+# ---------------------------------------------------------------- 3D storytelling (Sam, Dec 16)
+# The narration builds the world: every development the voice mentions happens on screen, on its word.
+# Each episode lists them in episodes.json "story" as {"at": seconds, "do": action, ..., "say": the words it shows}.
+AMBER = (1.0, 0.55, 0.08)    # warning (WORLD.md palette)
+
+
+def key_scale(ob, f, v):
+    ob.scale = (v, v, v); ob.keyframe_insert('scale', frame=f)
+
+
+def notebook_prop():
+    nb = bpy.data.objects.new('notebook', None); sc.collection.objects.link(nb)
+    box('nb_page', (0.15, 0.20, 0.006), (0, 0, 0.003), M_PAPER, bevel=0.002).parent = nb
+    box('nb_spine', (0.15, 0.012, 0.008), (0, 0.096, 0.004), M_INK).parent = nb
+    # the book camera looks along +x, so text runs along -y with its top toward +x
+    text('$500', (0.04, 0.0, 0.0065), 0.034, M_INK, rot=(0, 0, math.radians(-90)), font=FONT_SERIF, parent=nb)
+    text('$70', (-0.035, 0.0, 0.0065), 0.034, mat('nb_red', RED, rough=0.6), rot=(0, 0, math.radians(-90)), font=FONT_SERIF, parent=nb)
+    box('nb_rule', (0.002, 0.11, 0.001), (0.005, 0.0, 0.0062), M_INK).parent = nb
+    cyl('pencil', 0.004, 0.15, (-0.06, -0.01, 0.009), mat('pencil', (0.95, 0.70, 0.15), rough=0.5), rot=(math.radians(90), 0, math.radians(8))).parent = nb
+    return nb
+
+
+for ev in EP.get('story', []):
+    t, do = ev['at'], ev['do']
+    if do == 'drop_in':            # a cost is set down on the table as it is named
+        piv = PIVS[ev['domino']]; z = piv.location.z
+        piv.location.z = z + 1.6; piv.keyframe_insert('location', frame=1); piv.keyframe_insert('location', frame=T(t) - 1)   # out of shot
+        piv.location.z = z + 0.30; piv.keyframe_insert('location', frame=T(t))
+        piv.location.z = z; piv.keyframe_insert('location', frame=T(t + 0.30))
+    elif do == 'warn':             # costs that are owed: top edges glow amber until they fall (then red)
+        for i in ev['dominoes']:
+            b = GLOWS[i]; col = b.inputs['Emission Color']; st_ = b.inputs['Emission Strength']
+            col.default_value = (*AMBER, 1); col.keyframe_insert('default_value', frame=1)
+            col.keyframe_insert('default_value', frame=T(fall0 + i * fall_dt))
+            col.default_value = (*RED, 1); col.keyframe_insert('default_value', frame=T(fall0 + i * fall_dt) + 1)
+            st_.default_value = 0.0; st_.keyframe_insert('default_value', frame=T(t))
+            st_.default_value = 7.0; st_.keyframe_insert('default_value', frame=T(t + 0.35))
+            st_.keyframe_insert('default_value', frame=T(fall0 + i * fall_dt) - 1)
+    elif do == 'print_labels':     # "nobody prints what it really costs": the hidden costs print onto their dominoes
+        for k, i in enumerate(ev['dominoes']):
+            for lab in LABELS[i]:
+                key_scale(lab, 1, 0.0); key_scale(lab, T(t + k * ev.get('dt', 0.2)), 0.0)
+                key_scale(lab, T(t + k * ev.get('dt', 0.2) + 0.18), 1.0)
+    elif do == 'move_away':        # the goal moves away (Ch 10): the first home slides down the table, its light goes out
+        dx = min(ev.get('dx', 0.4), TX + TW / 2 - 0.09 - house.location.x)
+        house.keyframe_insert('location', frame=T(t))
+        house.location.x += dx; house.keyframe_insert('location', frame=T(t + ev.get('dur', 1.0)))
+        e = M_HOUSE_WIN.node_tree.nodes['Principled BSDF'].inputs['Emission Strength']
+        e.default_value = 4.0; e.keyframe_insert('default_value', frame=T(t))
+        e.default_value = 0.0; e.keyframe_insert('default_value', frame=T(t + ev.get('dur', 1.0)))
+    elif do == 'notebook':         # "a finance student": his notebook with the book's math slides in beside the book
+        nb = notebook_prop(); home = Vector((BOOK_FLAT.x + ev.get('dx', 0.0), CHAIN_Y + ev.get('dy', -0.22), TZ))
+        nb.location = home + Vector((0, -0.45, 0)); nb.keyframe_insert('location', frame=1); nb.keyframe_insert('location', frame=T(t))
+        nb.location = home; nb.keyframe_insert('location', frame=T(t + 0.5))
+    elif do == 'book_glow':        # "I wrote the book on it": the blue light on the book swells
+        bl.data.keyframe_insert('energy', frame=T(t))
+        bl.data.energy = ev.get('energy', 45); bl.data.keyframe_insert('energy', frame=T(t + 0.6))
+    elif do == 'beat':             # a development built elsewhere in the scene (letter, chain, cover) or added in compose
+        pass
+    else:
+        raise ValueError(f'unknown story action {do}')
 
 # ---------------------------------------------------------------- world: winter night outside the cutaway
 world = bpy.data.worlds.new('night'); sc.world = world; world.use_nodes = True
@@ -320,6 +389,8 @@ SHOTS = {   # name -> (camera location, target location, lens)
     'follow_to': (Vector((CHAIN_END - 0.05, CHAIN_Y - 0.62, TZ + 0.32)), None, 40),
     'wide':    (Vector((0.0, -2.7, 1.30)), Vector((0.0, 0.7, 1.05)), 26),
     'book':    (Vector((BOOK_FLAT.x - 0.36, CHAIN_Y, TZ + 0.62)), BOOK_FLAT, 50),
+    # low behind the book, looking down the table at the model house as it slides away ("uses up tomorrow")
+    'house':   (Vector((hx - 0.55, CHAIN_Y + 0.06, TZ + 0.24)), Vector((hx + 0.15, CHAIN_Y + 0.28, TZ + 0.06)), 45),
 }
 PUSH = 0.10   # each shot creeps 10% toward its subject (the series' slow push)
 

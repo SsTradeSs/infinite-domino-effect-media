@@ -9,6 +9,18 @@ seen like a dollhouse with the front wall removed. Every cost is a real object, 
 The camera follows one domino falling into the next, so the viewer sees the chain the book describes.
 The last domino is always the book.
 
+## 3D storytelling (Sam's rule, Dec 16)
+The narration builds the world. **Every development the voice mentions happens on screen, in the 3D set, on its words.**
+Nothing is only said. Each episode lists its developments in `episodes.json` under `story`, one per phrase, with the exact
+words it shows (`say`); `storycheck.py` fails an episode if any word of the narration has no development.
+Actions in `domino_house.py`: `drop_in` (a cost is set down as it is named), `warn` (owed costs glow amber),
+`print_labels` (hidden costs print onto their dominoes), `move_away` (the first home slides away, its light goes out),
+`notebook` (Sam's notebook with the book's math), `book_glow`, and `beat` (a development built elsewhere: letter, chain,
+cover, or the compose end card). New episodes add new actions here rather than leaving a line undramatized.
+Pilot 1 example: "Car payment." the CAR PAYMENT domino drops onto the table; "But nobody prints what it really costs."
+GROCERIES, NIGHT OUT, SAVINGS and FIRST HOME print onto blank dominoes; "uses up tomorrow" the model house slides away
+down the table and its window goes dark.
+
 ## Cast
 - **Marcus and Tia**: never miss a bill, but pay for it in ways no statement shows (Ch 19).
 - **Ashley and Mike**: start every month $1,278.50 behind (Ch 7, Ch 15).
@@ -48,7 +60,7 @@ the TV in the next room, a letter through the door, each with its source shown o
 
 ## Camera rules
 - Portrait 1080 x 1920, 30 fps (rendered every 2nd frame, smoothed to 30 fps in compose, like RYC).
-- Five shot types: `letter` (close on the table prop that opens the episode), `row` (low along the standing chain,
+- Six shot types (`house` added Dec 16: low behind the book, looking down the table at the model house): `letter` (close on the table prop that opens the episode), `row` (low along the standing chain,
   reading the names), `follow` (travels with the falling chain), `wide` (the whole cutaway: warm lamp vs cold window),
   `book` (top-down on the book as the last domino).
 - A new shot is a hard cut. Inside a shot the camera only creeps in (10%) or travels with the chain. No spins, no orbit.
