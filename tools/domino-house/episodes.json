@@ -4,12 +4,12 @@
     "chapter": "Intro / kitchen table",
     "length": 31.0,
     "say": "Every week I get a letter marked Open Immediately. Car payment. Insurance. I know I owe it. But nobody prints what it really costs. Every payment knocks into something else: groceries, a night out, savings, a first home. I call it the Infinite Domino Effect, when paying for today uses up tomorrow. I'm a finance student at Aurora University, and I wrote the book on it. The Infinite Domino Effect. The link is in my bio.",
-    "note": "Timed to Sam's cloned-voice take of Dec 16 (all 6 lines pass lineqc). Lines start at 0.4, 4.2, 9.6, 15.5, 20.9, 25.3 s. Each domino falls on its word in line 3 (Whisper word times): CAR PAYMENT on 'knocks', GROCERIES 11.9, NIGHT OUT 12.7, SAVINGS 13.4, FIRST HOME 14.2.",
+    "note": "Timed to Sam's cloned-voice take v2 of Dec 16 (re-voiced for a natural delivery; all 6 lines and the whole narration pass lineqc v2). Lines start at 0.4, 4.2, 9.75, 15.5, 20.9, 25.3 s. Each domino falls on its word in line 3 (Whisper word times): CAR PAYMENT on 'knocks' 10.45, GROCERIES 12.0, NIGHT OUT 12.65, SAVINGS 13.65, FIRST HOME 14.1.",
     "beats": {
       "letter_in": 0.0,
-      "chain_start": 10.4
+      "chain_start": 10.45
     },
-    "fall_dt": 0.752,
+    "fall_dt": 0.76,
     "chain": [
       "CAR PAYMENT",
       "INSURANCE",
@@ -59,7 +59,7 @@
     "voice": {
       "vo0": 0.4,
       "vo1": 4.2,
-      "vo2": 9.6,
+      "vo2": 9.75,
       "vo3": 15.5,
       "outro_a": 20.9,
       "outro_b": 25.3
