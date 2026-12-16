@@ -1,0 +1,20 @@
+{
+  "pilot1": {
+    "title": "Open Immediately",
+    "chapter": "Intro / kitchen table",
+    "length": 35.0,
+    "say": "Every week I get a letter marked Open Immediately. Car payment. Insurance. I know I owe it. But nobody prints what it really costs. Every payment knocks into something else: groceries, a night out, savings, a first home. I call it the Infinite Domino Effect, when paying for today uses up tomorrow. I'm a finance student, and I wrote the book on it. The Infinite Domino Effect. Link in bio.",
+    "note": "Beat times are placeholders until the voice take is aligned (align.py); then they come from the word timestamps.",
+    "beats": {"letter_in": 0.2, "chain_start": 11.0},
+    "fall_dt": 1.0,
+    "chain": ["CAR PAYMENT", "INSURANCE", "GROCERIES", "NIGHT OUT", "SAVINGS", "FIRST HOME"],
+    "camera": [
+      ["letter", 0.0, 4.0],
+      ["row", 4.0, 10.5],
+      ["follow", 10.5, 18.0],
+      ["wide", 18.0, 26.5],
+      ["book", 26.5, 35.0]
+    ],
+    "stills": [30, 160, 290, 400, 480, 560, 640, 900, 1040]
+  }
+}
