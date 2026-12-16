@@ -1,0 +1,26 @@
+"""Render a chunk of an episode's frames with Blender (a gpuq job; one job per --chunks range).
+Queue job: {python} <wave4>\\render.py <wave4> {out} {blender} {start} {end} [episode] [res_pct] [samples] [step] [gpu|cpu]
+Renders frames start..end that fall on the step grid (1, 1+step, ...), so chunks never overlap or leave gaps.
+Writes {out}\\fNNNN.jpg; frames already on disk are skipped, so a cut-off chunk resumes."""
+import os, subprocess, sys, time
+
+here, out, blender, start, end = sys.argv[1:6]
+ep = sys.argv[6] if len(sys.argv) > 6 else 'pilot1'
+res = sys.argv[7] if len(sys.argv) > 7 else '100'
+samples = sys.argv[8] if len(sys.argv) > 8 else '96'
+step = int(sys.argv[9]) if len(sys.argv) > 9 else 2
+dev = sys.argv[10] if len(sys.argv) > 10 else 'gpu'
+frames = [f for f in range(int(start), int(end) + 1) if (f - 1) % step == 0]
+todo = [f for f in frames if not os.path.exists(os.path.join(out, f'f{f:04d}.jpg'))]
+if not todo:
+    print('nothing left to render', start, end, flush=True); sys.exit(0)
+env = dict(os.environ, IDH_EP=ep, IDH_FRAMES=','.join(map(str, todo)))
+if dev == 'gpu':
+    env['IDH_GPU'] = '1'
+cmd = [blender, '-b', '--python', os.path.join(here, 'domino_house.py'), '--', out, res, samples, '1', '1', '1']
+print(' '.join(cmd), len(todo), 'frames', flush=True)
+t = time.time()
+code = subprocess.run(cmd, env=env).returncode
+done = [f for f in todo if os.path.exists(os.path.join(out, f'f{f:04d}.jpg'))]
+print(f'rendered {len(done)}/{len(todo)} frames in {time.time() - t:.0f} s on the {dev} (exit {code})', flush=True)
+sys.exit(code or (0 if len(done) == len(todo) else 3))

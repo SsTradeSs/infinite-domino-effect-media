@@ -2,19 +2,67 @@
   "pilot1": {
     "title": "Open Immediately",
     "chapter": "Intro / kitchen table",
-    "length": 35.0,
-    "say": "Every week I get a letter marked Open Immediately. Car payment. Insurance. I know I owe it. But nobody prints what it really costs. Every payment knocks into something else: groceries, a night out, savings, a first home. I call it the Infinite Domino Effect, when paying for today uses up tomorrow. I'm a finance student, and I wrote the book on it. The Infinite Domino Effect. Link in bio.",
-    "note": "Beat times are placeholders until the voice take is aligned (align.py); then they come from the word timestamps.",
-    "beats": {"letter_in": 0.2, "chain_start": 11.0},
-    "fall_dt": 1.0,
-    "chain": ["CAR PAYMENT", "INSURANCE", "GROCERIES", "NIGHT OUT", "SAVINGS", "FIRST HOME"],
-    "camera": [
-      ["letter", 0.0, 4.0],
-      ["row", 4.0, 10.5],
-      ["follow", 10.5, 18.0],
-      ["wide", 18.0, 26.5],
-      ["book", 26.5, 35.0]
+    "length": 31.0,
+    "say": "Every week I get a letter marked Open Immediately. Car payment. Insurance. I know I owe it. But nobody prints what it really costs. Every payment knocks into something else: groceries, a night out, savings, a first home. I call it the Infinite Domino Effect, when paying for today uses up tomorrow. I'm a finance student at Aurora University, and I wrote the book on it. The Infinite Domino Effect. The link is in my bio.",
+    "note": "Timed to Sam's cloned-voice take of Dec 16 (all 6 lines pass lineqc). Lines start at 0.4, 4.2, 9.6, 15.5, 20.9, 25.3 s. Each domino falls on its word in line 3 (Whisper word times): CAR PAYMENT on 'knocks', GROCERIES 11.9, NIGHT OUT 12.7, SAVINGS 13.4, FIRST HOME 14.2.",
+    "beats": {
+      "letter_in": 0.0,
+      "chain_start": 10.4
+    },
+    "fall_dt": 0.752,
+    "chain": [
+      "CAR PAYMENT",
+      "INSURANCE",
+      "GROCERIES",
+      "NIGHT OUT",
+      "SAVINGS",
+      "FIRST HOME"
     ],
-    "stills": [30, 160, 290, 400, 480, 560, 640, 900, 1040]
+    "camera": [
+      [
+        "letter",
+        0.0,
+        4.2
+      ],
+      [
+        "row",
+        4.2,
+        9.6
+      ],
+      [
+        "follow",
+        9.6,
+        15.4
+      ],
+      [
+        "wide",
+        15.4,
+        20.9
+      ],
+      [
+        "book",
+        20.9,
+        31.0
+      ]
+    ],
+    "stills": [
+      31,
+      151,
+      241,
+      331,
+      391,
+      451,
+      541,
+      691,
+      871
+    ],
+    "voice": {
+      "vo0": 0.4,
+      "vo1": 4.2,
+      "vo2": 9.6,
+      "vo3": 15.5,
+      "outro_a": 20.9,
+      "outro_b": 25.3
+    }
   }
 }
