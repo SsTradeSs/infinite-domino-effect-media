@@ -11,7 +11,7 @@
     },
     "fall_dt": 0.76,
     "story": [
-      {"at": 0.0, "do": "beat", "what": "the OPEN IMMEDIATELY envelope slides onto the table, on top of a stack of bills", "say": "Every week I get a letter marked Open Immediately."},
+      {"at": 0.0, "do": "beat", "what": "the video opens on the OPEN IMMEDIATELY envelope already on the table, readable from the first frame (v5: the slide-in was cut; it smeared when smoothed)", "say": "Every week I get a letter marked Open Immediately."},
       {"at": 4.25, "do": "drop_in", "domino": 0, "say": "Car payment."},
       {"at": 5.82, "do": "drop_in", "domino": 1, "say": "Insurance."},
       {"at": 6.6, "do": "warn", "dominoes": [0, 1], "say": "I know I owe it."},
