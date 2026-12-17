@@ -31,7 +31,10 @@ down the table and its window goes dark.
 ## Rooms and set
 - **Kitchen (built):** cutaway room 5.2 x 4.0 x 2.7 m, dark cut faces on the floor slab and ceiling, wood floor,
   warm putty walls, baseboard. Kitchen table 1.9 x 1.0 m in the center, two chairs pulled back.
-- **Window:** back wall, left. Cold winter night blue. The only cold light in the room.
+- **Window:** back wall, left, a real opening with rust curtains: outside, a snowy night street (navy sky, a neighbour's dark house with two lit windows). The only cold light in the room.
+- **Kitchen (v6, Dec 17):** sage cabinets and a wood counter on the right of the back wall (kettle, jar, fruit bowl), a fridge with notes, a clock, a thermostat and a calendar, a rug under the table, plaster walls with texture. The room should never read as a toy box.
+- **Dominoes (v6):** 0.14 x 0.22 m faces, 0.19 m apart. Each one is pushed on its word, falls under gravity and rests on the next (about 45 deg); when the book goes down the whole chain collapses flat, like a real one. Labels are as big as the face allows. Red edge glow stays soft (peak 2.5) so it never glares on the book.
+- **Model house (v6):** gable roof, chimney, lawn base, two warm windows and a door facing the front. In `move_away` it slides sideways across the `house` shot and its windows go dark.
 - **Pendant lamp:** over the table, warm 2700 K pool of light. The table is always the brightest place.
 - **Thermostat:** back wall, right. A cost that lives on the wall (heating episodes).
 - **Next rooms (not built yet):** front door with mail slot (letters arrive), TV through a doorway (news events).
@@ -60,8 +63,8 @@ the TV in the next room, a letter through the door, each with its source shown o
 
 ## Camera rules
 - Portrait 1080 x 1920, 30 fps (rendered every 2nd frame, smoothed to 30 fps in compose, like RYC).
-- Six shot types (`house` added Dec 16: low behind the book, looking down the table at the model house): `letter` (close on the table prop that opens the episode), `row` (low along the standing chain,
-  reading the names), `follow` (travels with the falling chain), `wide` (the whole cutaway: warm lamp vs cold window),
+- Six shot types (`house` added Dec 16; v6: from the front, the book in the foreground and the house sliding across the frame behind it): `letter` (close on the table prop that opens the episode), `row` (low along the standing chain,
+  reading the names), `follow` (travels with the falling chain; v6: three-quarter from behind and above so the labels face the camera), `wide` (the whole cutaway: warm lamp vs cold window),
   `book` (top-down on the book as the last domino).
 - A new shot is a hard cut. Inside a shot the camera only creeps in (10%) or travels with the chain. No spins, no orbit.
 - Shallow depth of field (f/2.8) focused on the subject of the line being said.

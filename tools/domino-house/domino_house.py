@@ -103,6 +103,19 @@ def cyl(name, r, h, loc, m, rot=(0, 0, 0), verts=32):
     return o
 
 
+def fcurves(ob):
+    """an object's (or datablock's) F-curves; Blender 5 keeps them in layered actions"""
+    ad = ob.animation_data
+    if not ad or not ad.action:
+        return []
+    fcs = []
+    for layer in getattr(ad.action, 'layers', []):
+        for strip in layer.strips:
+            for cb in strip.channelbags:
+                fcs += list(cb.fcurves)
+    return fcs + list(getattr(ad.action, 'fcurves', []) or [])
+
+
 FONT_SERIF = os.path.join(ASSETS, 'fonts', 'LiberationSerif-Bold.ttf')
 FONT_SANS = os.path.join(ASSETS, 'fonts', 'Inter-Bold.otf')
 _fonts = {}
@@ -123,7 +136,6 @@ def text(body, loc, size, m, rot=(math.radians(90), 0, 0), font=FONT_SERIF, alig
 # ---------------------------------------------------------------- materials
 M_FLOOR = wood_mat('floor', (0.34, 0.20, 0.11), (0.22, 0.12, 0.06), scale=(0.6, 3, 0.6))
 M_TABLE = wood_mat('table', WOOD, WOOD_DARK, scale=(0.8, 4, 0.8))
-M_WALL = mat('wall', WALL, rough=0.9, spec=0.1)
 M_SECTION = mat('section', SECTION, rough=0.9, spec=0.05)
 M_IVORY = mat('ivory', IVORY, rough=0.25, spec=0.5)
 M_PIP = mat('pip', CHARCOAL, rough=0.4)
@@ -145,34 +157,166 @@ M_LCD = mat('lcd', (0.55, 0.85, 0.75), emit=1.2)
 M_HOUSE = mat('house', (0.80, 0.74, 0.62), rough=0.7)
 M_ROOF = mat('roof', (0.45, 0.17, 0.08), rough=0.7)
 
+
+def plaster_mat(name, rgb):
+    """painted plaster: soft colour variation and a fine bump, so walls don't read as flat card"""
+    m = mat(name, rgb, rough=0.85, spec=0.15)
+    nt = m.node_tree; b = nt.nodes['Principled BSDF']
+    geo = nt.nodes.new('ShaderNodeNewGeometry')
+    nz = nt.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 1.2; nz.inputs['Detail'].default_value = 6.0
+    nt.links.new(geo.outputs['Position'], nz.inputs['Vector'])
+    ramp = nt.nodes.new('ShaderNodeValToRGB')
+    ramp.color_ramp.elements[0].color = (*[c * 0.86 for c in rgb], 1); ramp.color_ramp.elements[1].color = (*[min(1, c * 1.08) for c in rgb], 1)
+    nt.links.new(nz.outputs['Fac'], ramp.inputs['Fac']); nt.links.new(ramp.outputs['Color'], b.inputs['Base Color'])
+    fine = nt.nodes.new('ShaderNodeTexNoise'); fine.inputs['Scale'].default_value = 40.0; fine.inputs['Detail'].default_value = 8.0
+    nt.links.new(geo.outputs['Position'], fine.inputs['Vector'])
+    bump = nt.nodes.new('ShaderNodeBump'); bump.inputs['Strength'].default_value = 0.12
+    nt.links.new(fine.outputs['Fac'], bump.inputs['Height']); nt.links.new(bump.outputs['Normal'], b.inputs['Normal'])
+    return m
+
+
+def sky_mat(name):
+    """winter night sky: deep navy overhead, lighter near the rooftops, a few stars"""
+    m = bpy.data.materials.new(name); m.use_nodes = True
+    nt = m.node_tree; nt.nodes.clear()
+    out = nt.nodes.new('ShaderNodeOutputMaterial'); em = nt.nodes.new('ShaderNodeEmission')
+    tc = nt.nodes.new('ShaderNodeTexCoord'); sep = nt.nodes.new('ShaderNodeSeparateXYZ')
+    ramp = nt.nodes.new('ShaderNodeValToRGB')
+    ramp.color_ramp.elements[0].color = (0.10, 0.17, 0.36, 1); ramp.color_ramp.elements[1].color = (0.010, 0.018, 0.055, 1)
+    ramp.color_ramp.elements[0].position = 0.25; ramp.color_ramp.elements[1].position = 0.80
+    nt.links.new(tc.outputs['Generated'], sep.inputs['Vector']); nt.links.new(sep.outputs['Z'], ramp.inputs['Fac'])
+    st = nt.nodes.new('ShaderNodeTexVoronoi'); st.inputs['Scale'].default_value = 90.0
+    sr = nt.nodes.new('ShaderNodeValToRGB'); sr.color_ramp.elements[0].position = 0.0; sr.color_ramp.elements[1].position = 0.035
+    sr.color_ramp.elements[0].color = (1, 1, 1, 1); sr.color_ramp.elements[1].color = (0, 0, 0, 1)
+    nt.links.new(st.outputs['Distance'], sr.inputs['Fac'])
+    mix = nt.nodes.new('ShaderNodeMix'); mix.data_type = 'RGBA'; mix.blend_type = 'ADD'; mix.inputs['Factor'].default_value = 0.5
+    nt.links.new(ramp.outputs['Color'], mix.inputs['A']); nt.links.new(sr.outputs['Color'], mix.inputs['B'])
+    nt.links.new(mix.outputs['Result'], em.inputs['Color']); em.inputs['Strength'].default_value = 1.6
+    nt.links.new(em.outputs['Emission'], out.inputs['Surface'])
+    return m
+
+
+def glass_mat(name, alpha=0.07):
+    m = mat(name, (0.85, 0.92, 1.0), rough=0.05, spec=0.6)
+    m.node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value = alpha
+    return m
+
+
+M_WALL = plaster_mat('wall', WALL)
+M_GLASS = glass_mat('glass')
+M_GLASSJAR = glass_mat('jar', 0.35)
+M_CURTAIN = mat('curtain', (0.55, 0.22, 0.12), rough=0.95, spec=0.05)   # rust, the cover's accent
+M_SKY = sky_mat('sky')
+M_SILHOUETTE = mat('silhouette', (0.012, 0.014, 0.022), rough=0.9)
+M_SNOW = mat('snow', (0.55, 0.62, 0.80), rough=0.9, emit=0.25, emit_rgb=(0.45, 0.55, 0.85))
+M_NB_WIN = mat('nb_win', (1.0, 0.72, 0.38), emit=3.0)
+M_CABINET = mat('cabinet', (0.42, 0.47, 0.40), rough=0.6, spec=0.3)     # muted sage
+M_COUNTER = wood_mat('counter', (0.50, 0.33, 0.18), (0.36, 0.22, 0.11), scale=(0.8, 6, 0.8))
+M_TILE = mat('tile', (0.86, 0.84, 0.78), rough=0.3, spec=0.5)
+M_STEEL = mat('steel', (0.62, 0.62, 0.60), rough=0.3, spec=0.8)
+M_UNDER = mat('under', (1.0, 0.80, 0.55), emit=2.5)
+M_FRUIT = mat('fruit', (0.75, 0.30, 0.05), rough=0.4)
+M_FRUIT2 = mat('fruit2', (0.55, 0.60, 0.12), rough=0.4)
+M_FRIDGE = mat('fridge', (0.88, 0.87, 0.83), rough=0.35, spec=0.5)
+M_RUG = mat('rug', (0.30, 0.12, 0.09), rough=0.95, spec=0.05)
+M_RUG_EDGE = mat('rug_edge', (0.70, 0.60, 0.44), rough=0.95, spec=0.05)
+
 # ---------------------------------------------------------------- the room (cutaway, open to camera at -y)
+# v6: plaster walls with texture, a real window opening onto a snowy night street, curtains, a kitchen
+# counter, upper cabinets, a fridge, a clock and a calendar, a rug under the table (fresh-eyes: "toy-like room")
 ROOM_W, ROOM_D, ROOM_H = 5.2, 4.0, 2.7
+BACK_Y = 0.6 + ROOM_D / 2                 # inner face of the back wall
 box('floor', (ROOM_W, ROOM_D, 0.02), (0, 0.6, 0.0), M_FLOOR)
 box('slab', (ROOM_W + 0.3, ROOM_D + 0.2, 0.30), (0, 0.6, -0.16), M_SECTION)             # cut floor slab
-box('wall_back', (ROOM_W + 0.3, 0.18, ROOM_H), (0, 0.6 + ROOM_D / 2 + 0.09, ROOM_H / 2), M_WALL)
+WX, WZ, WW, WH = -1.35, 1.55, 1.25, 1.15
+WY = BACK_Y - 0.005
+# back wall in four pieces around the window opening
+bw_x0, bw_x1 = -(ROOM_W + 0.3) / 2, (ROOM_W + 0.3) / 2
+wy_c = BACK_Y + 0.09
+box('wall_back_l', (WX - WW / 2 - bw_x0, 0.18, ROOM_H), ((bw_x0 + WX - WW / 2) / 2, wy_c, ROOM_H / 2), M_WALL)
+box('wall_back_r', (bw_x1 - (WX + WW / 2), 0.18, ROOM_H), ((WX + WW / 2 + bw_x1) / 2, wy_c, ROOM_H / 2), M_WALL)
+box('wall_back_b', (WW, 0.18, WZ - WH / 2), (WX, wy_c, (WZ - WH / 2) / 2), M_WALL)
+box('wall_back_t', (WW, 0.18, ROOM_H - (WZ + WH / 2)), (WX, wy_c, (ROOM_H + WZ + WH / 2) / 2), M_WALL)
 box('wall_left', (0.18, ROOM_D + 0.2, ROOM_H), (-ROOM_W / 2 - 0.09, 0.6, ROOM_H / 2), M_WALL)
 box('wall_right', (0.18, ROOM_D + 0.2, ROOM_H), (ROOM_W / 2 + 0.09, 0.6, ROOM_H / 2), M_WALL)
 box('ceiling', (ROOM_W + 0.3, ROOM_D + 0.2, 0.25), (0, 0.6, ROOM_H + 0.125), M_SECTION)
-# baseboard
-box('base_back', (ROOM_W, 0.03, 0.10), (0, 0.6 + ROOM_D / 2 - 0.015, 0.05), M_FRAME)
+box('base_back', (ROOM_W, 0.03, 0.10), (0, BACK_Y - 0.015, 0.05), M_FRAME)
+box('base_left', (0.03, ROOM_D, 0.10), (-ROOM_W / 2 + 0.015, 0.6, 0.05), M_FRAME)
 
-# window in the back wall: cold winter blue night, mullions, sill
-WX, WZ, WW, WH = -1.35, 1.55, 1.25, 1.15
-WY = 0.6 + ROOM_D / 2 - 0.005
-box('window_glow', (WW, 0.02, WH), (WX, WY, WZ), M_WINDOW)
+# window: frame, mullions, sill, curtains; outside, a winter night street (sky, a neighbour's house, snow)
 for dx in (-WW / 2, 0, WW / 2):
     box('mullion_v', (0.045, 0.06, WH + 0.05), (WX + dx, WY - 0.03, WZ), M_FRAME)
 for dz in (-WH / 2, 0, WH / 2):
     box('mullion_h', (WW + 0.05, 0.06, 0.045), (WX, WY - 0.03, WZ + dz), M_FRAME)
 box('sill', (WW + 0.25, 0.16, 0.04), (WX, WY - 0.08, WZ - WH / 2 - 0.03), M_FRAME)
-# cold window light falling into the room
+box('glass', (WW, 0.004, WH), (WX, BACK_Y + 0.09, WZ), M_GLASS)
+for side in (-1, 1):                       # gathered curtains either side of the window
+    for k in range(5):
+        cyl('curtain', 0.035, WH + 0.55, (WX + side * (WW / 2 + 0.06 + k * 0.045), WY - 0.10 - (k % 2) * 0.025,
+            WZ + 0.12), M_CURTAIN, verts=12)
+cyl('rod', 0.012, WW + 0.75, (WX, WY - 0.10, WZ + WH / 2 + 0.38), M_SHADE, rot=(0, math.radians(90), 0))
+SKY_Y = BACK_Y + 2.4
+plane = box('sky', (6.0, 0.02, 4.0), (WX, SKY_Y, 1.6), M_SKY)
+for hx_, hw_, hh_ in ((-2.3, 1.5, 1.25), (-0.4, 1.3, 1.45)):          # neighbours' houses, dark against the sky
+    box('nb_house', (hw_, 0.6, hh_), (hx_, SKY_Y - 0.9, hh_ / 2 - 0.2), M_SILHOUETTE)
+    bpy.ops.mesh.primitive_cone_add(radius1=hw_ * 0.62, depth=0.5, vertices=4, location=(hx_, SKY_Y - 0.9, hh_ - 0.2 + 0.25),
+                                    rotation=(0, 0, math.radians(45)))
+    rf = bpy.context.object; rf.scale = (1.0, 0.45, 1.0); rf.data.materials.append(M_SNOW)
+    for wx_ in (-hw_ * 0.25, hw_ * 0.25):
+        box('nb_win', (0.22, 0.01, 0.26), (hx_ + wx_, SKY_Y - 1.21, hh_ * 0.62 - 0.2), M_NB_WIN)
+box('snow_ground', (8.0, 3.0, 0.05), (WX, SKY_Y - 1.2, -0.15), M_SNOW)
+# cold window light falling into the room (invisible itself: the window shows the street)
 bpy.ops.object.light_add(type='AREA', location=(WX, WY - 0.15, WZ))
 wl = bpy.context.object; wl.data.shape = 'RECTANGLE'; wl.data.size = WW; wl.data.size_y = WH
 wl.data.energy = 90; wl.data.color = (0.40, 0.58, 1.0); wl.rotation_euler = (math.radians(-90), 0, 0)  # shines into the room (-y)
+wl.visible_camera = False
 
-# thermostat on the back wall (a cost that lives on the wall)
-box('thermostat', (0.14, 0.03, 0.14), (0.95, WY - 0.02, 1.45), M_THERMO, bevel=0.01)
-box('thermo_lcd', (0.08, 0.01, 0.045), (0.95, WY - 0.04, 1.47), M_LCD)
+# thermostat and a clock between the window and the cabinets; a calendar by the window
+box('thermostat', (0.14, 0.03, 0.14), (-0.30, WY - 0.02, 1.40), M_THERMO, bevel=0.01)
+box('thermo_lcd', (0.08, 0.01, 0.045), (-0.30, WY - 0.04, 1.42), M_LCD)
+cyl('clock', 0.16, 0.035, (-0.30, WY - 0.02, 1.95), M_THERMO, rot=(math.radians(90), 0, 0), verts=48)
+cyl('clock_rim', 0.17, 0.03, (-0.30, WY - 0.01, 1.95), M_SHADE, rot=(math.radians(90), 0, 0), verts=48)
+box('hand_h', (0.012, 0.004, 0.09), (-0.30 + 0.02, WY - 0.045, 1.95 + 0.035), M_INK, rot=(0, math.radians(-35), 0))
+box('hand_m', (0.008, 0.004, 0.13), (-0.30 - 0.035, WY - 0.048, 1.95 + 0.045), M_INK, rot=(0, math.radians(40), 0))
+cal = box('calendar', (0.34, 0.01, 0.48), (-2.30, WY - 0.01, 1.45), M_PAPER)
+box('cal_head', (0.34, 0.012, 0.10), (-2.30, WY - 0.015, 1.64), M_STAMP)
+for r in range(4):
+    box('cal_row', (0.30, 0.013, 0.004), (-2.30, WY - 0.016, 1.52 - r * 0.075), M_INK)
+
+# kitchen counter, upper cabinets and a fridge on the right of the back wall
+CX0, CX1 = 0.10, 1.80
+cw = CX1 - CX0
+box('counter_base', (cw, 0.60, 0.86), ((CX0 + CX1) / 2, BACK_Y - 0.30, 0.43), M_CABINET)
+box('counter_top', (cw + 0.04, 0.64, 0.04), ((CX0 + CX1) / 2, BACK_Y - 0.32, 0.88), M_COUNTER, bevel=0.005)
+box('backsplash', (cw, 0.01, 0.55), ((CX0 + CX1) / 2, BACK_Y - 0.005, 1.17), M_TILE)
+box('upper_cab', (cw, 0.34, 0.72), ((CX0 + CX1) / 2, BACK_Y - 0.17, 1.86), M_CABINET)
+for k in range(4):
+    dxk = CX0 + cw * (k + 0.5) / 4
+    box('door_lo', (cw / 4 - 0.03, 0.012, 0.70), (dxk, BACK_Y - 0.605, 0.45), M_CABINET, bevel=0.004)
+    box('door_up', (cw / 4 - 0.03, 0.012, 0.66), (dxk, BACK_Y - 0.345, 1.86), M_CABINET, bevel=0.004)
+    box('handle', (0.012, 0.02, 0.10), (dxk + cw / 8 - 0.05, BACK_Y - 0.62, 0.70), M_STEEL)
+    box('handle', (0.012, 0.02, 0.10), (dxk + cw / 8 - 0.05, BACK_Y - 0.36, 1.60), M_STEEL)
+box('under_light', (cw - 0.1, 0.03, 0.01), ((CX0 + CX1) / 2, BACK_Y - 0.10, 1.495), M_UNDER)
+bpy.ops.object.light_add(type='AREA', location=((CX0 + CX1) / 2, BACK_Y - 0.12, 1.48))
+ul = bpy.context.object; ul.data.shape = 'RECTANGLE'; ul.data.size = cw - 0.1; ul.data.size_y = 0.06
+ul.data.energy = 14; ul.data.color = (1.0, 0.72, 0.45); ul.visible_camera = False
+# things on the counter: a kettle, a jar, a bowl of fruit, a stack of mail
+cyl('kettle', 0.09, 0.20, (CX0 + 0.35, BACK_Y - 0.30, 1.00), M_STEEL)
+cyl('jar', 0.06, 0.18, (CX0 + 0.75, BACK_Y - 0.22, 0.99), M_GLASSJAR)
+cyl('bowl', 0.14, 0.06, (CX0 + 1.20, BACK_Y - 0.32, 0.93), M_MUG)
+for k, (fx, fy) in enumerate(((-0.05, 0.0), (0.05, 0.03), (0.0, -0.05))):
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.045, location=(CX0 + 1.20 + fx, BACK_Y - 0.32 + fy, 0.98))
+    bpy.context.object.data.materials.append(M_FRUIT if k != 1 else M_FRUIT2)
+FX = 2.22
+box('fridge', (0.72, 0.68, 1.82), (FX, BACK_Y - 0.36, 0.91), M_FRIDGE, bevel=0.03)
+box('fridge_gap', (0.70, 0.01, 0.01), (FX, BACK_Y - 0.705, 1.22), M_SHADE)
+box('fridge_handle', (0.02, 0.03, 0.40), (FX - 0.28, BACK_Y - 0.72, 1.45), M_STEEL)
+box('fridge_handle', (0.02, 0.03, 0.30), (FX - 0.28, BACK_Y - 0.72, 0.95), M_STEEL)
+for k, (mx, mz, mc) in enumerate(((0.05, 1.55, M_PAPER), (0.18, 1.40, M_ENVELOPE), (-0.08, 1.35, M_PAPER))):
+    box('fridge_note', (0.12, 0.004, 0.16), (FX + mx, BACK_Y - 0.703, mz), mc, rot=(0, math.radians(6 - 5 * k), 0))
+# rug under the table
+box('rug_edge', (2.6, 1.9, 0.008), (0.0, 0.55, 0.011), M_RUG_EDGE)
+box('rug', (2.44, 1.74, 0.008), (0.0, 0.55, 0.013), M_RUG)
 
 # ---------------------------------------------------------------- the kitchen table
 TX, TY, TZ = 0.0, 0.55, 0.76
@@ -218,7 +362,7 @@ env.keyframe_insert('location', frame=T(BEATS['letter_in'] + 1.2))
 
 # stack of bills, a credit card, a paystub, a mug, a grocery bag on the floor by the table
 for i in range(5):
-    box('bill', (0.22, 0.29, 0.003), (TX + 0.62, TY + 0.22, TZ + 0.002 + i * 0.004), M_PAPER, rot=(0, 0, math.radians(6 - i * 4)))
+    box('bill', (0.22, 0.29, 0.003), (TX - 0.38, TY + 0.31, TZ + 0.002 + i * 0.004), M_PAPER, rot=(0, 0, math.radians(6 - i * 4)))
 box('card', (0.086, 0.054, 0.003), (TX + 0.35, TY - 0.33, TZ + 0.0015), M_CARD, bevel=0.002, rot=(0, 0, math.radians(20)))
 ps = box('paystub', (0.20, 0.10, 0.002), (TX - 0.62, TY - 0.28, TZ + 0.001), M_PAPER, rot=(0, 0, math.radians(12)))
 text('NET PAY', (-0.05, 0.0, 0.002), 0.016, M_INK, rot=(0, 0, 0), font=FONT_SANS, parent=ps)
@@ -226,11 +370,14 @@ mug = cyl('mug', 0.045, 0.10, (TX - 0.70, TY + 0.25, TZ + 0.05), M_MUG)
 box('bag', (0.30, 0.20, 0.38), (TX + 1.45, TY - 0.15, 0.19), M_BAG)
 
 # ---------------------------------------------------------------- the domino chain
-DW, DT, DH = 0.10, 0.035, 0.20           # domino width (y), thickness (x), height
-GAP = 0.12                                # hinge-to-hinge spacing along the chain (+x)
-LEAN = math.degrees(math.asin(min(1.0, (GAP - DT) / DH)))   # tips until it rests on the next one
+# v6 (Dec 17, after fresh-eyes): bigger dominoes, wider spacing and a real topple. Each domino is pushed on
+# its word, falls under gravity until it rests on the next one (about 45 deg while the next still stands),
+# and once the book goes down the whole chain collapses into a shingled, fully fallen row.
+DW, DT, DH = 0.14, 0.035, 0.22           # domino width (y), thickness (x), height
+GAP = 0.19                                # hinge-to-hinge spacing along the chain (+x)
+LEAN = math.degrees(math.asin(min(1.0, (GAP - DT) / DH)))   # resting lean on a standing neighbour (~45 deg)
 n = len(CHAIN)
-x0 = TX - ((n + 2) * GAP) / 2
+x0 = TX - TW / 2 + 0.07                   # leaves room down the table for the book, the notebook and the house
 CHAIN_Y = TY + 0.02
 fall0, fall_dt = BEATS['chain_start'], EP.get('fall_dt', 0.55)
 FACE = -DT - 0.0009                       # the broad face that looks back up the chain (-x)
@@ -243,25 +390,21 @@ for i, label in enumerate(CHAIN):
     box(f'domino{i}', (DT, DW, DH), (-DT / 2, 0, DH / 2), M_IVORY, bevel=0.006).parent = piv
     box('div', (0.001, DW * 0.7, 0.004), (FACE, 0, DH * 0.42), M_PIP).parent = piv
     for py, pz in PIP_SETS[i % 4]:
-        cyl('pip', 0.0075, 0.002, (FACE, -py * 0.022, DH * 0.21 + pz * 0.05), M_PIP,
+        cyl('pip', 0.0085, 0.002, (FACE, -py * 0.026, DH * 0.21 + pz * 0.05), M_PIP,
             rot=(0, math.radians(90), 0), verts=16).parent = piv
-    words = label.split(' '); LABELS.append([]); PIVS.append(piv)
-    for k, w in enumerate(words[:2]):
-        z = DH * (0.80 if k == 0 else 0.62) if len(words) > 1 else DH * 0.70
-        LABELS[-1].append(text(w, (FACE, 0, z), 0.019 if len(w) <= 6 else (0.016 if len(w) <= 8 else 0.0135), M_INK, rot=ROT_FACE, font=FONT_SANS, parent=piv))
-    glow = box('glow', (DT * 1.02, DW * 1.02, 0.006), (-DT / 2, 0, DH - 0.004), mat(f'glow{i}', IVORY, emit=0.0, emit_rgb=RED))
+    words = label.split(' ')[:2]; LABELS.append([]); PIVS.append(piv)
+    size = min(0.030, min(DW * 0.88 / (0.66 * len(w)) for w in words))   # as big as fits the face, same size per domino
+    for k, w in enumerate(words):
+        z = DH * (0.81 if k == 0 else 0.63) if len(words) > 1 else DH * 0.72
+        LABELS[-1].append(text(w, (FACE, 0, z), size, M_INK, rot=ROT_FACE, font=FONT_SANS, parent=piv))
+    glow = box('glow', (DT * 1.02, DW * 1.02, 0.004), (-DT / 2, 0, DH - 0.003), mat(f'glow{i}', IVORY, emit=0.0, emit_rgb=RED))
     glow.parent = piv
     gm = glow.data.materials[0].node_tree.nodes['Principled BSDF'].inputs['Emission Strength']
     GLOWS.append(glow.data.materials[0].node_tree.nodes['Principled BSDF'])
     t_fall = fall0 + i * fall_dt
-    piv.rotation_euler = (0, 0, 0); piv.keyframe_insert('rotation_euler', frame=T(t_fall))
-    piv.rotation_euler = (0, math.radians(LEAN), 0); piv.keyframe_insert('rotation_euler', frame=T(t_fall + 0.42))
-    if i == n - 1:   # the last cost lies down on the book once the book is flat
-        piv.keyframe_insert('rotation_euler', frame=T(fall0 + n * fall_dt + 0.15))
-        piv.rotation_euler = (0, math.radians(90), 0); piv.keyframe_insert('rotation_euler', frame=T(fall0 + n * fall_dt + 0.6))
     gm.default_value = 0.0; gm.keyframe_insert('default_value', frame=T(t_fall))
-    gm.default_value = 6.0; gm.keyframe_insert('default_value', frame=T(t_fall + 0.3))
-    gm.default_value = 2.0; gm.keyframe_insert('default_value', frame=T(t_fall + 1.5))
+    gm.default_value = 2.5; gm.keyframe_insert('default_value', frame=T(t_fall + 0.3))   # v5 peaked at 6: red glare on the book
+    gm.default_value = 1.0; gm.keyframe_insert('default_value', frame=T(t_fall + 1.5))
 
 # the last domino is the book: it stands at the end of the chain and falls flat, cover up
 BOOK_W, BOOK_H, BOOK_T = 0.24, 0.32, 0.035      # 6x9 proportions, scaled to the table
@@ -280,12 +423,79 @@ co = bpy.data.objects.new('cover', cover); sc.collection.objects.link(co)
 co.data.materials.append(image_mat('cover', os.path.join(ASSETS, 'book_cover.jpg'), rough=0.45))
 co.parent = bpiv
 t_book = fall0 + n * fall_dt
-bpiv.rotation_euler = (0, 0, 0); bpiv.keyframe_insert('rotation_euler', frame=T(t_book))
-bpiv.rotation_euler = (0, math.radians(90), 0); bpiv.keyframe_insert('rotation_euler', frame=T(t_book + 0.55))
-BOOK_SLIDE = 0.13   # the hit pushes the book forward, so the last cost lies flat on the table at its edge
-bpiv.keyframe_insert('location', frame=T(t_book))
-bpiv.location.x += BOOK_SLIDE; bpiv.keyframe_insert('location', frame=T(t_book + 0.55))
+BOOK_FALL, BOOK_SLIDE = 0.55, 0.13   # the hit pushes the book forward, so the last cost lies flat on the table at its edge
+
+
+def book_pose(t):
+    """(hinge x, angle in rad) of the book at time t: it tips like a domino, accelerating, and slides a little."""
+    u = min(1.0, max(0.0, (t - t_book) / BOOK_FALL))
+    s = u * u * (3 - 2 * u)
+    return bx + BOOK_T + BOOK_SLIDE * s, math.radians(90) * u * u
+
+
 BOOK_FLAT = Vector((bx + BOOK_T + BOOK_SLIDE + BOOK_H / 2, CHAIN_Y, TZ + BOOK_T))
+
+
+def rect(hx, ang, t_, h):
+    """corners (x, z) of a slab of thickness t_ and height h hinged at its leading bottom edge hx, tipped ang rad toward +x"""
+    c, s = math.cos(ang), math.sin(ang)
+    return [(hx + x * c + z * s, -x * s + z * c) for x, z in ((-t_, 0), (0, 0), (0, h), (-t_, h))]
+
+
+def overlap(a, b, eps=0.0006):
+    """separating-axis test for two convex quads; touching within eps counts as apart"""
+    for poly in (a, b):
+        for k in range(4):
+            (x1, z1), (x2, z2) = poly[k], poly[(k + 1) % 4]
+            nx, nz = z1 - z2, x2 - x1
+            pa = [nx * x + nz * z for x, z in a]; pb = [nx * x + nz * z for x, z in b]
+            L = math.hypot(nx, nz)
+            if max(pa) < min(pb) + eps * L or max(pb) < min(pa) + eps * L:
+                return False
+    return True
+
+
+# the topple, simulated: gravity on a slab hinged at its edge, a push on its word, stopped by the next slab
+G = 3 * 9.81 / (2 * DH)                  # angular acceleration factor of a thin slab tipping about its edge
+KICK = 3.2                                # rad/s from the push
+f_sim0, f_sim1 = T(fall0) - 1, T(t_book + 3.0)
+SUB = 8
+ang, vel = [0.0] * n, [0.0] * n
+hinge = [x0 + i * GAP for i in range(n)]
+for f in range(f_sim0, f_sim1 + 1):
+    for sub in range(SUB):
+        t = (f - 1 + sub / SUB) / FPS
+        dt = 1.0 / (FPS * SUB)
+        for i in reversed(range(n)):     # the far end first, so each slab sees where its neighbour is now
+            t_fall = fall0 + i * fall_dt
+            if t < t_fall:
+                continue
+            if vel[i] == 0.0 and ang[i] == 0.0:
+                vel[i] = KICK
+            vel[i] += G * math.sin(max(ang[i], 0.02)) * dt
+            want = min(math.radians(90), ang[i] + vel[i] * dt)
+            nxt = rect(*book_pose(t), BOOK_T, BOOK_H) if i == n - 1 else rect(hinge[i + 1], ang[i + 1], DT, DH)
+            if overlap(rect(hinge[i], want, DT, DH), nxt):
+                lo, hi = ang[i], want
+                for _ in range(18):
+                    mid = (lo + hi) / 2
+                    if overlap(rect(hinge[i], mid, DT, DH), nxt):
+                        hi = mid
+                    else:
+                        lo = mid
+                want, vel[i] = lo, 0.0       # comes to rest against the next one
+            elif want >= math.radians(90):
+                vel[i] = 0.0                 # flat on the table
+            ang[i] = want
+    for i in range(n):
+        PIVS[i].rotation_euler = (0, ang[i], 0); PIVS[i].keyframe_insert('rotation_euler', frame=f)
+    hx_, a_ = book_pose((f - 1) / FPS)
+    bpiv.location.x = hx_; bpiv.keyframe_insert('location', frame=f)
+    bpiv.rotation_euler = (0, a_, 0); bpiv.keyframe_insert('rotation_euler', frame=f)
+for ob in PIVS + [bpiv]:
+    for fc in fcurves(ob):
+        for kp in fc.keyframe_points:
+            kp.interpolation = 'LINEAR'
 # blue light on the book once it lands (blue = insight, the book)
 bpy.ops.object.light_add(type='AREA', location=(BOOK_FLAT.x - 0.30, CHAIN_Y - 0.30, TZ + 0.55))
 bl = bpy.context.object; bl.data.size = 0.5; bl.data.color = BLUE
@@ -294,17 +504,36 @@ tb = bl.constraints.new('TRACK_TO'); tb.target = bt; tb.track_axis = 'TRACK_NEGA
 bl.data.energy = 0; bl.data.keyframe_insert('energy', frame=T(t_book + 0.4))
 bl.data.energy = 25; bl.data.keyframe_insert('energy', frame=T(t_book + 1.2))
 
-# a small model house at the end of the table: "a first home", pushed further away by the chain
+# a small model house down the table: "a first home", pushed further away by the chain.
+# v6: a proper little house (gable roof, chimney, lit windows and a door on the -y face that the house shot sees)
 hx = bx + BOOK_T + 0.20     # near the book, so it has room to slide away down the table (story: move_away)
 house = bpy.data.objects.new('house', None); sc.collection.objects.link(house)
-house.location = (hx, CHAIN_Y + 0.28, TZ)
-box('house_body', (0.12, 0.12, 0.09), (0, 0, 0.045), M_HOUSE).parent = house
-bpy.ops.mesh.primitive_cone_add(radius1=0.10, depth=0.07, vertices=4, location=(0, 0, 0.125),
-                                rotation=(0, 0, math.radians(45)))
-roof = bpy.context.object; roof.data.materials.append(M_ROOF); roof.parent = house
-M_HOUSE_WIN = mat('house_win', (1.0, 0.75, 0.40), emit=4.0)
-box('house_window', (0.035, 0.002, 0.03), (0.02, -0.061, 0.05), M_HOUSE_WIN).parent = house
-box('house_door', (0.025, 0.002, 0.05), (-0.03, -0.061, 0.025), M_ROOF).parent = house
+house.location = (hx, CHAIN_Y + 0.27, TZ)
+HB_W, HB_D, HB_H = 0.15, 0.12, 0.10
+box('house_base', (HB_W + 0.05, HB_D + 0.06, 0.008), (0, 0, 0.004), mat('lawn', (0.20, 0.30, 0.14), rough=0.9)).parent = house
+box('house_body', (HB_W, HB_D, HB_H), (0, 0, 0.008 + HB_H / 2), M_HOUSE, bevel=0.002).parent = house
+rz = 0.008 + HB_H
+rmesh = bpy.data.meshes.new('roof')
+ov = 0.012
+rmesh.from_pydata([(-HB_W / 2 - ov, -HB_D / 2 - ov, rz), (HB_W / 2 + ov, -HB_D / 2 - ov, rz), (HB_W / 2 + ov, 0, rz + 0.065),
+                   (-HB_W / 2 - ov, 0, rz + 0.065), (-HB_W / 2 - ov, HB_D / 2 + ov, rz), (HB_W / 2 + ov, HB_D / 2 + ov, rz)], [],
+                  [(0, 1, 2, 3), (3, 2, 5, 4), (0, 3, 4), (1, 5, 2), (0, 4, 5, 1)])
+roof = bpy.data.objects.new('roof', rmesh); sc.collection.objects.link(roof); roof.data.materials.append(M_ROOF); roof.parent = house
+gable = bpy.data.meshes.new('gable')
+gable.from_pydata([(-HB_W / 2, -HB_D / 2 + 0.001, rz), (-HB_W / 2, HB_D / 2 - 0.001, rz), (-HB_W / 2, 0, rz + 0.06)], [], [(0, 1, 2)])
+for sx_ in (-1, 1):
+    g = bpy.data.objects.new('gable', gable if sx_ < 0 else gable.copy()); sc.collection.objects.link(g)
+    g.data.materials.append(M_HOUSE); g.parent = house; g.scale = (sx_, 1, 1)
+box('chimney', (0.022, 0.022, 0.05), (0.04, 0.025, rz + 0.045), M_ROOF).parent = house
+M_HOUSE_WIN = mat('house_win', (1.0, 0.50, 0.15), emit=28.0)
+FY = -HB_D / 2 - 0.0015
+for wx_ in (-0.045, 0.045):
+    box('house_window', (0.03, 0.003, 0.03), (wx_, FY, 0.008 + 0.065), M_HOUSE_WIN).parent = house
+    box('win_bar', (0.003, 0.004, 0.03), (wx_, FY - 0.0005, 0.008 + 0.065), M_FRAME).parent = house
+box('house_door', (0.028, 0.003, 0.05), (0.0, FY, 0.008 + 0.025), M_ROOF).parent = house
+box('house_win_side', (0.003, 0.03, 0.03), (-HB_W / 2 - 0.0015, 0.0, 0.008 + 0.065), M_HOUSE_WIN).parent = house   # seen from the chain
+bpy.ops.object.light_add(type='POINT', location=(0, -HB_D / 2 - 0.03, 0.07))
+hl = bpy.context.object; hl.data.energy = 1.5; hl.data.color = (1.0, 0.7, 0.4); hl.data.shadow_soft_size = 0.02; hl.parent = house
 
 # ---------------------------------------------------------------- 3D storytelling (Sam, Dec 16)
 # The narration builds the world: every development the voice mentions happens on screen, on its word.
@@ -342,20 +571,23 @@ for ev in EP.get('story', []):
             col.keyframe_insert('default_value', frame=T(fall0 + i * fall_dt))
             col.default_value = (*RED, 1); col.keyframe_insert('default_value', frame=T(fall0 + i * fall_dt) + 1)
             st_.default_value = 0.0; st_.keyframe_insert('default_value', frame=T(t))
-            st_.default_value = 7.0; st_.keyframe_insert('default_value', frame=T(t + 0.35))
+            st_.default_value = 3.0; st_.keyframe_insert('default_value', frame=T(t + 0.35))
             st_.keyframe_insert('default_value', frame=T(fall0 + i * fall_dt) - 1)
     elif do == 'print_labels':     # "nobody prints what it really costs": the hidden costs print onto their dominoes
         for k, i in enumerate(ev['dominoes']):
             for lab in LABELS[i]:
                 key_scale(lab, 1, 0.0); key_scale(lab, T(t + k * ev.get('dt', 0.2)), 0.0)
                 key_scale(lab, T(t + k * ev.get('dt', 0.2) + 0.18), 1.0)
-    elif do == 'move_away':        # the goal moves away (Ch 10): the first home slides down the table, its light goes out
-        dx = min(ev.get('dx', 0.4), TX + TW / 2 - 0.09 - house.location.x)
+    elif do == 'move_away':        # the goal moves away (Ch 10): the first home slides down the table, its lights go out
+        dx = min(ev.get('dx', 0.4), TX + TW / 2 - 0.12 - house.location.x)
+        dur = ev.get('dur', 1.0)
         house.keyframe_insert('location', frame=T(t))
-        house.location.x += dx; house.keyframe_insert('location', frame=T(t + ev.get('dur', 1.0)))
+        house.location.x += dx; house.keyframe_insert('location', frame=T(t + dur))
         e = M_HOUSE_WIN.node_tree.nodes['Principled BSDF'].inputs['Emission Strength']
-        e.default_value = 4.0; e.keyframe_insert('default_value', frame=T(t))
-        e.default_value = 0.0; e.keyframe_insert('default_value', frame=T(t + ev.get('dur', 1.0)))
+        e.default_value = 28.0; e.keyframe_insert('default_value', frame=T(t + dur * 0.35))
+        e.default_value = 0.0; e.keyframe_insert('default_value', frame=T(t + dur + 0.25))
+        hl.data.energy = 1.5; hl.data.keyframe_insert('energy', frame=T(t + dur * 0.35))
+        hl.data.energy = 0.0; hl.data.keyframe_insert('energy', frame=T(t + dur + 0.25))
     elif do == 'notebook':         # "a finance student": his notebook with the book's math slides in beside the book
         nb = notebook_prop(); home = Vector((BOOK_FLAT.x + ev.get('dx', 0.0), CHAIN_Y + ev.get('dy', -0.22), TZ))
         nb.location = home + Vector((0, -0.45, 0)); nb.keyframe_insert('location', frame=1); nb.keyframe_insert('location', frame=T(t))
@@ -383,14 +615,16 @@ cam.data.dof.focus_object = target
 CHAIN_END = x0 + (n - 1) * GAP
 SHOTS = {   # name -> (camera location, target location, lens)
     'letter':  (Vector((TX - 0.20, TY - 0.62, TZ + 0.50)), Vector((TX - 0.18, TY - 0.30, TZ)), 50),
-    'row':     (Vector((x0 - 0.55, CHAIN_Y - 0.32, TZ + 0.17)), Vector((x0 + 0.20, CHAIN_Y, TZ + 0.11)), 40),
-    'row_to':  (Vector((x0 + (n - 1) * GAP * 0.55 - 0.55, CHAIN_Y - 0.32, TZ + 0.19)), None, 40),
-    'follow':  (Vector((x0 - 0.15, CHAIN_Y - 0.62, TZ + 0.32)), Vector((x0 + 0.25, CHAIN_Y, TZ + 0.08)), 40),
-    'follow_to': (Vector((CHAIN_END - 0.05, CHAIN_Y - 0.62, TZ + 0.32)), None, 40),
-    'wide':    (Vector((0.0, -2.7, 1.30)), Vector((0.0, 0.7, 1.05)), 26),
+    'row':     (Vector((x0 - 0.48, CHAIN_Y - 0.36, TZ + 0.22)), Vector((x0 + 0.10, CHAIN_Y, TZ + 0.11)), 40),
+    'row_to':  (Vector((x0 + GAP * 1.4 - 0.48, CHAIN_Y - 0.36, TZ + 0.24)), None, 40),
+    # v6: three-quarter view from behind and above, so the labels face the camera and tip up toward it as they fall
+    'follow':  (Vector((x0 - 0.40, CHAIN_Y - 0.40, TZ + 0.42)), Vector((x0 + 0.02, CHAIN_Y, TZ + 0.10)), 50),
+    'follow_to': (Vector((bx - 0.40, CHAIN_Y - 0.40, TZ + 0.42)), None, 50),
+    'wide':    (Vector((-0.30, -0.80, 1.42)), Vector((-0.18, 0.85, 0.92)), 26),
     'book':    (Vector((BOOK_FLAT.x - 0.36, CHAIN_Y, TZ + 0.62)), BOOK_FLAT, 50),
-    # low behind the book, looking down the table at the model house as it slides away ("uses up tomorrow")
-    'house':   (Vector((hx - 0.55, CHAIN_Y + 0.06, TZ + 0.24)), Vector((hx + 0.15, CHAIN_Y + 0.28, TZ + 0.06)), 45),
+    # v6: from the front, the book in the foreground; the model house slides across the frame and its lights go out
+    'house':   (Vector((hx + 0.08, CHAIN_Y - 0.30, TZ + 0.23)), Vector((hx + 0.08, CHAIN_Y + 0.27, TZ + 0.05)), 26),
+    'house_to': (Vector((hx + 0.26, CHAIN_Y - 0.30, TZ + 0.24)), None, 26),
 }
 PUSH = 0.10   # each shot creeps 10% toward its subject (the series' slow push)
 
@@ -408,15 +642,31 @@ for name, ta, tb_ in EP['camera']:     # [shot, start s, end s]; a new shot is a
     end_tgt = tgt + (end_loc - loc) if to else tgt          # a travelling shot keeps its angle
     key_cam(loc, tgt, lens, T(ta))
     key_cam(end_loc, end_tgt, lens, max(T(ta) + 1, T(tb_) - 1))
+# the wide shot gets a soft fill from the camera side and a little more exposure (v5 wide was dim, mean < 80/255)
+bpy.ops.object.light_add(type='AREA', location=(0.4, -1.6, 2.3))
+fl = bpy.context.object; fl.data.size = 2.0; fl.data.color = (1.0, 0.86, 0.70); fl.visible_camera = False
+ft = bpy.data.objects.new('fill_target', None); sc.collection.objects.link(ft); ft.location = (0, 0.9, 0.9)
+fc_ = fl.constraints.new('TRACK_TO'); fc_.target = ft; fc_.track_axis = 'TRACK_NEGATIVE_Z'; fc_.up_axis = 'UP_Y'
+fl.data.energy = 0.0; fl.data.keyframe_insert('energy', frame=1)
+for name, ta, tb_ in EP['camera']:
+    if name == 'wide':
+        fl.data.energy = 0.0; fl.data.keyframe_insert('energy', frame=T(ta) - 1)
+        fl.data.energy = 170.0; fl.data.keyframe_insert('energy', frame=T(ta))
+        fl.data.keyframe_insert('energy', frame=T(tb_) - 1)
+        fl.data.energy = 0.0; fl.data.keyframe_insert('energy', frame=T(tb_))
+for fc in fcurves(fl.data):
+    for kp in fc.keyframe_points:
+        kp.interpolation = 'CONSTANT'
+FSTOP = {'row': 4.5, 'follow': 4.0, 'house': 8.0}   # deeper focus where several things must read at once
+for name, ta, tb_ in EP['camera']:
+    cam.data.dof.aperture_fstop = FSTOP.get(name, 2.8); cam.data.dof.keyframe_insert('aperture_fstop', frame=T(ta))
+for fc in fcurves(cam.data):
+    for kp in fc.keyframe_points:
+        kp.interpolation = 'CONSTANT'
 for ob in (cam, target, cam.data):
-    ad = ob.animation_data
-    fcs = []
-    for layer in getattr(ad.action, 'layers', []):
-        for strip in layer.strips:
-            for cb in strip.channelbags:
-                fcs += list(cb.fcurves)
-    fcs += list(getattr(ad.action, 'fcurves', []) or [])
-    for fc in fcs:
+    for fc in fcurves(ob):
+        if 'aperture' in fc.data_path:
+            continue                      # focus changes on the cut, not across the shot
         for kp in fc.keyframe_points:
             kp.interpolation = 'LINEAR'
 

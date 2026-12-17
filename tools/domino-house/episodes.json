@@ -65,7 +65,7 @@
       {
         "at": 18.58,
         "do": "move_away",
-        "dx": 0.45,
+        "dx": 0.30,
         "dur": 1.0,
         "say": "when paying for today uses up tomorrow."
       },
