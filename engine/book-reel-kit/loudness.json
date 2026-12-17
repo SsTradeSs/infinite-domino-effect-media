@@ -1,0 +1,12 @@
+{
+ "_why": "Book reel loudness preset (DEV-36). Hub send-back on pilot 1 (Dec 17): reels master to about -14 LUFS with true peak at or below -1.0 dBTP (RULEBOOK 4), not -16. Measure the FINAL file (AAC), not only the WAV: AAC encoding can add peak.",
+ "integrated_lufs": -14.0,
+ "integrated_tolerance": 1.0,
+ "master_tolerance": 0.2,
+ "true_peak_max_dbtp": -1.0,
+ "limiter_ceiling_dbtp": -2.0,
+ "oversample_hz": 192000,
+ "sample_rate": 48000,
+ "aac_bitrate": "256k",
+ "voice_only_before_master": "Sam's cloned voice, continuous one-take read (sam-voice standard); music, if any, at -12 dB under the voice"
+}
