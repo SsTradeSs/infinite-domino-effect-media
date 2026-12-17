@@ -1,6 +1,7 @@
 """Render a chunk of an episode's frames with Blender (a gpuq job; one job per --chunks range).
 Queue job: {python} <wave4>\\render.py <wave4> {out} {blender} {start} {end} [episode] [res_pct] [samples] [step] [gpu|cpu]
 Renders frames start..end that fall on the step grid (1, 1+step, ...), so chunks never overlap or leave gaps.
+step 'even' renders only the even frames (to fill full-rate windows after a step-2 pass).
 Writes {out}\\fNNNN.jpg; frames already on disk are skipped, so a cut-off chunk resumes."""
 import os, subprocess, sys, time
 
@@ -8,9 +9,13 @@ here, out, blender, start, end = sys.argv[1:6]
 ep = sys.argv[6] if len(sys.argv) > 6 else 'pilot1'
 res = sys.argv[7] if len(sys.argv) > 7 else '100'
 samples = sys.argv[8] if len(sys.argv) > 8 else '96'
-step = int(sys.argv[9]) if len(sys.argv) > 9 else 2
+step_arg = sys.argv[9] if len(sys.argv) > 9 else '2'
 dev = sys.argv[10] if len(sys.argv) > 10 else 'gpu'
-frames = [f for f in range(int(start), int(end) + 1) if (f - 1) % step == 0]
+if step_arg == 'even':     # the in-between frames for full-rate windows (cuts, fast moves): odd frames come from the step-2 pass
+    frames = [f for f in range(int(start), int(end) + 1) if f % 2 == 0]
+else:
+    step = int(step_arg)
+    frames = [f for f in range(int(start), int(end) + 1) if (f - 1) % step == 0]
 todo = [f for f in frames if not os.path.exists(os.path.join(out, f'f{f:04d}.jpg'))]
 if not todo:
     print('nothing left to render', start, end, flush=True); sys.exit(0)
