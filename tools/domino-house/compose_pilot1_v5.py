@@ -21,6 +21,7 @@ SRC = W + '/src30'     # 30 fps smoothed source frames, s00001.jpg = old t 0
 FULL = W + '/full'     # frames rendered at EVERY frame (fNNNN.jpg = old t (N-1)/30); used unblended
 LETTER_END = 2.80      # old time: the first ~1.75 s of the video use only frames rendered at every frame
 WIDE = (15.40, 18.30)  # old time of the wide shot: brightened and pushed in
+END_CARD = 26.12   # after "bio" is spoken (ends 26.08)
 FONT = '/home/user/infinite-domino-effect-media/tools/domino-noir/assets/fonts/'
 SCRIPT = ("Every week I get a letter marked Open Immediately. Car payment. Insurance. I know I owe it. "
           "But nobody prints what it really costs. Every payment knocks into something else: groceries, "
@@ -67,7 +68,7 @@ F_CAP = ImageFont.truetype(FONT + 'Inter-ExtraBold.otf', 74)
 CAP_Y = 1320                   # inside the safe zone (y 270-1370)
 
 def caption(img, t):
-    if t >= 25.98 - 0.05: return
+    if t >= END_CARD: return
     live = None
     for i, c in enumerate(chunks):
         start = c[0][0] - 0.05
@@ -91,16 +92,16 @@ F_BIG = ImageFont.truetype(FONT + 'Inter-Black.otf', 92)
 F_MID = ImageFont.truetype(FONT + 'Inter-Bold.otf', 46)
 F_SM = ImageFont.truetype(FONT + 'Inter-Medium.otf', 40)
 def endcard(img, t):
-    t0 = 25.98
+    t0 = END_CARD
     if t < t0: return
     a = min(1.0, (t - t0) / 0.25)
     ov = Image.new('RGBA', img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
-    d.rounded_rectangle((90, 262, 990, 548), 36, fill=(20, 16, 14, int(225 * a)))
-    d.text((540, 302), 'OUT NOW', font=F_MID, fill=(232, 160, 90, int(255 * a)), anchor='mm')
-    d.text((540, 378), 'Link in bio', font=F_BIG, fill=(255, 255, 255, int(255 * a)), anchor='mm')
-    d.text((540, 449), 'Paperback · Hardcover · Kindle', font=F_SM, fill=(225, 220, 210, int(255 * a)), anchor='mm')
-    d.line((200, 481, 880, 481), fill=(225, 220, 210, int(80 * a)), width=2)
-    d.text((540, 514), 'Education, not financial advice', font=F_SM, fill=(225, 220, 210, int(255 * a)), anchor='mm')
+    d.rounded_rectangle((90, 272, 990, 556), 36, fill=(20, 16, 14, int(225 * a)))
+    d.text((540, 310), 'OUT NOW', font=F_MID, fill=(232, 160, 90, int(255 * a)), anchor='mm')
+    d.text((540, 386), 'Link in bio', font=F_BIG, fill=(255, 255, 255, int(255 * a)), anchor='mm')
+    d.text((540, 457), 'Paperback · Hardcover · Kindle', font=F_SM, fill=(225, 220, 210, int(255 * a)), anchor='mm')
+    d.line((200, 489, 880, 489), fill=(225, 220, 210, int(80 * a)), width=2)
+    d.text((540, 522), 'Education, not financial advice', font=F_SM, fill=(225, 220, 210, int(255 * a)), anchor='mm')
     ai = "Narrated with an AI clone of the author's voice"   # disclosure travels with the file, not only the caption
     w = d.textlength(ai, font=F_TAG)
     d.rounded_rectangle((540 - w / 2 - 24, 1282, 540 + w / 2 + 24, 1338), 28, fill=(20, 16, 14, int(200 * a)))
@@ -109,15 +110,15 @@ def endcard(img, t):
 
 # ---------------------------------------------------------------- label for the notebook math (facts file: Ch. 3)
 F_TAG = ImageFont.truetype(FONT + 'Inter-SemiBold.otf', 36) if os.path.exists(FONT + 'Inter-SemiBold.otf') else F_SM
-NB_TAG = (20.75, 25.98)        # notebook has settled beside the book .. end card
+NB_TAG = (20.75, 24.0)        # notebook has settled beside the book .. end card
 def nb_tag(img, t):
     if not (NB_TAG[0] <= t < NB_TAG[1]): return
     a = min(1.0, (t - NB_TAG[0]) / 0.2, (NB_TAG[1] - t) / 0.12)
     ov = Image.new('RGBA', img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
     txt = 'Book example, Ch. 3: $500 left → $70'
     w = d.textlength(txt, font=F_TAG)
-    d.rounded_rectangle((540 - w / 2 - 26, 1196, 540 + w / 2 + 26, 1256), 30, fill=(20, 16, 14, int(215 * a)))
-    d.text((540, 1226), txt, font=F_TAG, fill=(240, 235, 225, int(255 * a)), anchor='mm')
+    d.rounded_rectangle((540 - w / 2 - 26, 1130, 540 + w / 2 + 26, 1190), 30, fill=(20, 16, 14, int(215 * a)))
+    d.text((540, 1160), txt, font=F_TAG, fill=(240, 235, 225, int(255 * a)), anchor='mm')
     img.alpha_composite(ov)
 
 # ---------------------------------------------------------------- domino taps (synthesized wood knocks)
@@ -202,8 +203,8 @@ if __name__ == '__main__':
     hit_times = taps(W + '/taps.wav'); print('taps at', hit_times)
     mix = W + '/mix.wav'
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', NARR, '-i', W + '/taps.wav', '-filter_complex',
-                    f'[0:a]aresample=48000,adelay={int(A*1000)}:all=1,apad[v];[1:a]volume=0.384[t];'
-                    f'[v][t]amix=inputs=2:normalize=0:duration=first,atrim=0:{END},afade=t=out:st={END-0.3}:d=0.3[a]',
+                    f'[0:a]aresample=48000,adelay={int(A*1000)}:all=1,apad[v];[1:a]volume=0.85[t];anoisesrc=color=brown:amplitude=0.004:sample_rate=48000:seed=3,lowpass=f=900,atrim=0:{END}[r];'
+                    f'[v][t][r]amix=inputs=3:normalize=0:duration=first,atrim=0:{END},afade=t=out:st={END-0.3}:d=0.3[a]',
                     '-map', '[a]', '-c:a', 'pcm_f32le', mix], check=True)
     print('mix (before mastering): I %.1f LUFS, TP %.1f dBTP' % loud(mix))
     I, TP, g = master(mix, W + '/master.wav')
@@ -219,7 +220,8 @@ if __name__ == '__main__':
         t = k / FPS
         o = float(old_of_new(t)); path, kind = source(o)
         img = Image.open(path).convert('RGB')
-        if WIDE[0] <= o < WIDE[1]:
+        fno = int(os.path.basename(path)[1:5]) if os.path.basename(path).startswith('f') else int(os.path.basename(path)[1:6])
+        if int(WIDE[0] * FPS + 0.5) + 1 <= fno < int(WIDE[1] * FPS + 0.5) + 1:   # by the frame's own shot, not the remapped time
             img = wide_fix(img); kind += '+wide'
         img = img.convert('RGBA')
         caption(img, t); nb_tag(img, t); endcard(img, t)
