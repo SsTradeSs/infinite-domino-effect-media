@@ -137,7 +137,7 @@ def endcard(img, t):
     if t < t0: return
     a = min(1.0, (t - t0) / 0.25)
     ov = Image.new('RGBA', img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
-    d.rounded_rectangle((90, 272, 990, 520), 36, fill=(20, 16, 14, int(225 * a)))   # v7: compact, clear of the cover title
+    d.rounded_rectangle((90, 272, 990, 520), 36, fill=(20, 16, 14, int(240 * a)))   # v7: compact, clear of the cover title; v9: more opaque (the zoomed cover is brighter behind it)
     d.text((540, 304), 'OUT NOW', font=F_MID, fill=(232, 160, 90, int(255 * a)), anchor='mm')
     d.text((540, 370), 'Link in bio', font=F_BIG, fill=(255, 255, 255, int(255 * a)), anchor='mm')
     d.text((540, 432), 'Paperback · Hardcover · Kindle', font=F_SM, fill=(225, 220, 210, int(255 * a)), anchor='mm')
@@ -171,15 +171,15 @@ SFX = [  # (video time s, kind, gain, what it marks)
     (3.41, 'setdown', 0.50, 'CAR PAYMENT set down on "Car"'),
     (4.34, 'setdown', 0.50, 'INSURANCE set down on "Insurance"'),
     (5.26, 'swell', 0.22, 'amber warning glow on "I know I owe it"'),
-    (7.06, 'stamp', 0.60, 'GROCERIES stamped on "prints"'),
-    (7.16, 'stamp', 0.55, 'NIGHT OUT stamped'),
-    (7.26, 'stamp', 0.55, 'SAVINGS stamped'),
-    (7.36, 'stamp', 0.60, 'FIRST HOME stamped'),
-    (8.16, 'boom', 0.85, 'every stamped label flashes rust on "costs" (the beat\'s punch)'),
-    (17.26, 'slide', 0.30, 'the house slides away on "when paying for today"'),
-    (19.55, 'boom', 0.90, 'the house tips off the table on "tomorrow" (the punch line)'),
+    (7.06, 'stamp', 0.45, 'GROCERIES stamped on "prints"'),
+    (7.16, 'stamp', 0.40, 'NIGHT OUT stamped'),
+    (7.26, 'stamp', 0.40, 'SAVINGS stamped'),
+    (7.36, 'stamp', 0.45, 'FIRST HOME stamped'),
+    (8.16, 'boom', 0.55, 'every stamped label flashes rust on "costs" (the beat\'s punch)'),
+    (17.26, 'slide', 0.25, 'the house slides away on "when paying for today"'),
+    (19.55, 'boom', 0.75, 'the house tips off the table on "tomorrow" (the punch line)'),
     (20.20, 'paper', 0.35, 'notebook slides in on "finance student"'),
-    (22.45, 'shimmer', 0.16, 'book glows on "I wrote the book on it"'),
+    (22.45, 'shimmer', 0.10, 'book glows on "I wrote the book on it"'),
     (26.75, 'paper', 0.25, 'end card in'),
 ]
 
@@ -386,8 +386,9 @@ if __name__ == '__main__':
             img = img.resize((1080, 1920), Image.LANCZOS, box=((1080 - w_) / 2, (1920 - h_) / 2 + 60 * (z - 1), (1080 + w_) / 2, (1920 + h_) / 2 + 60 * (z - 1)))
         elif t >= END_CARD:                  # v9: a hard cut into the end card (a tighter frame on the title, still pushing in),
             u = (t - END_CARD) / (END - END_CARD); z = 1.18 + 0.06 * u   # so it reads as its own short shot (reel_check: end card < 4 s, moving)
-            cy = 700; w_, h_ = 1080 / z, 1920 / z
+            cy = 500; w_, h_ = 1080 / z, 1920 / z   # zoom about y 500: the title moves down, clear of the plate
             img = img.resize((1080, 1920), Image.LANCZOS, box=(540 - w_ / 2, cy - cy / z, 540 + w_ / 2, cy - cy / z + h_))
+            from PIL import ImageEnhance; img = ImageEnhance.Brightness(img).enhance(0.58)   # the end card is its own shot: the cover dimmed under the plate (a clear cut)
         img = nb_blur(img, t).convert('RGBA')
         caption(img, t); ai_early(img, t); endcard(img, t)
         enc.stdin.write(img.convert('RGB').tobytes())
