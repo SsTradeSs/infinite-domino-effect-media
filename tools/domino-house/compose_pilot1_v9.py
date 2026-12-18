@@ -175,11 +175,10 @@ SFX = [  # (video time s, kind, gain, what it marks)
     (7.16, 'stamp', 0.40, 'NIGHT OUT stamped'),
     (7.26, 'stamp', 0.40, 'SAVINGS stamped'),
     (7.36, 'stamp', 0.45, 'FIRST HOME stamped'),
-    (8.16, 'boom', 0.55, 'every stamped label flashes rust on "costs" (the beat\'s punch)'),
-    (17.26, 'slide', 0.25, 'the house slides away on "when paying for today"'),
+    (8.24, 'boom', 0.55, 'every stamped label flashes rust on "costs" (the beat\'s punch)'),
+    (17.26, 'slide', 0.10, 'the house slides away on "when paying for today"'),
     (19.55, 'boom', 0.75, 'the house tips off the table on "tomorrow" (the punch line)'),
-    (20.20, 'paper', 0.35, 'notebook slides in on "finance student"'),
-    (22.45, 'shimmer', 0.10, 'book glows on "I wrote the book on it"'),
+    (23.72, 'shimmer', 0.06, 'book glow blooms after "I wrote the book on it."'),
     (26.75, 'paper', 0.25, 'end card in'),
 ]
 
@@ -304,7 +303,7 @@ def source(o):
 
 
 CUTS = [4.20, 9.60, 15.40, 18.30, 20.90]          # old times of the hard cuts: never fade across one
-FADE_OFF = [(4.15, 4.60), (5.80, 6.20), (9.55, 10.45), (10.40, 15.70), (18.55, 19.95)]   # v8c: the follow shot (old 9.60-10.45) now has every frame rendered, so it fades between real frames   # fast object moves (falls, the house): a fade would double them
+FADE_OFF = [(8.55, 9.10), (4.15, 4.60), (5.80, 6.20), (9.55, 10.45), (10.40, 15.70), (18.55, 19.95)]   # v8c: the follow shot (old 9.60-10.45) now has every frame rendered, so it fades between real frames   # fast object moves (falls, the house): a fade would double them
 NB_BLUR = 19.8                                      # v8: the notebook ($500/$70) is never spoken: keep it out of focus
 def nb_blur(img, t):
     if t < NB_BLUR: return img
