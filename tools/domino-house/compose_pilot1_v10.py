@@ -44,7 +44,7 @@ FR = os.environ.get('P1F', '/home/user/p1v6')   # v6 frames: FR/full (every rend
 SRC = FR + '/src30'     # 30 fps smoothed source frames, s00001.jpg = old t 0
 FULL = FR + '/full'
 EXACT = FR + '/exact'   # v10: oNNNNNN.jpg = the scene rendered at exactly NNNNNN ms (one per video frame in EXACT_WIN)
-EXACT_WIN = (4.20, 15.40)   # old time: from the cut to the row to the cut to the wide     # frames rendered at EVERY frame (fNNNN.jpg = old t (N-1)/30); used unblended
+EXACT_WINS = [(1.0, 15.40), (18.30, 20.90)]   # old time: opening to the cut to the wide, and the house shot (no repeated frames)     # frames rendered at EVERY frame (fNNNN.jpg = old t (N-1)/30); used unblended
 LETTER_END = 2.80      # old time: the first ~1.75 s of the video use only frames rendered at every frame
 WIDE = (15.40, 18.30)  # old time of the wide shot: brightened and pushed in
 END_CARD = 26.75   # v7: after "bio" is spoken (ends 26.68)
@@ -305,7 +305,7 @@ def exact_ms(o):
 
 def source(o):
     """old time -> (path, kind)."""
-    if EXACT_WIN[0] <= o < EXACT_WIN[1]:
+    if any(a <= o < b for a, b in EXACT_WINS):
         ex = f'{EXACT}/o{exact_ms(o):06d}.jpg'
         if os.path.exists(ex):
             return ex, 'exact'
@@ -376,7 +376,7 @@ def master(mix, out):
 if __name__ == '__main__':
     if sys.argv[1] == '--times':     # the exact scene times (ms) to render: one per video frame in EXACT_WIN
         ms = sorted({exact_ms(float(old_of_new(k / FPS))) for k in range(int(round(END * FPS)))
-                     if EXACT_WIN[0] <= float(old_of_new(k / FPS)) < EXACT_WIN[1]})
+                     if any(a <= float(old_of_new(k / FPS)) < b for a, b in EXACT_WINS)})
         print(','.join(map(str, ms))); sys.exit(0)
     out = sys.argv[1]
     print('speed range (old s per new s):', speeds())
