@@ -420,8 +420,9 @@ for li, uv in zip(cover.loops, [(0, 0), (1, 0), (1, 1), (0, 1)]):
 co = bpy.data.objects.new('cover', cover); sc.collection.objects.link(co)
 co.data.materials.append(image_mat('cover', os.path.join(ASSETS, 'book_cover.jpg'), rough=0.45))
 co.parent = bpiv
-t_book = fall0 + n * fall_dt
-BOOK_FALL, BOOK_SLIDE = 0.55, 0.13   # the hit pushes the book forward, so the last cost lies flat on the table at its edge
+BOOK_DELAY = 0.10   # v10: the book starts to tip 0.10 s after the last domino hits it (was a fixed 0.6 s wait)
+t_book = fall0 + (n - 1) * fall_dt + 0.175 + BOOK_DELAY
+BOOK_FALL, BOOK_SLIDE = 0.75, 0.13   # v10: a slower, readable fall (0.55 s was over before the eye found it); the hit pushes the book forward
 
 
 def book_pose(t):
@@ -644,7 +645,9 @@ CHAIN_END = x0 + (n - 1) * GAP
 SHOTS = {   # name -> (camera location, target location, lens)
     'letter':  (Vector((TX - 0.20, TY - 0.62, TZ + 0.50)), Vector((TX - 0.18, TY - 0.30, TZ)), 50),
     'row':     (Vector((x0 - 0.48, CHAIN_Y - 0.36, TZ + 0.22)), Vector((x0 + 0.10, CHAIN_Y, TZ + 0.11)), 40),
-    'row_to':  (Vector((x0 + GAP * 2.0 - 0.48, CHAIN_Y - 0.36, TZ + 0.24)), None, 40),
+    'row_to':  (Vector((x0 + GAP * 1.43 - 0.48, CHAIN_Y - 0.36, TZ + 0.24)), None, 40),   # v10: shot ends at 8.06 (same drift speed)
+    # v10: the stamp beat gets its own shot: high three-quarter view of dominoes 2-5, so all four stamped labels read
+    'stamp':   (Vector((x0 + GAP * 1.0 - 0.62, CHAIN_Y - 0.42, TZ + 0.95)), Vector((x0 + GAP * 3.5, CHAIN_Y, TZ + 0.11)), 50),
     # v6: three-quarter view from behind and above, so the labels face the camera and tip up toward it as they fall
     'follow':  (Vector((x0 - 0.40, CHAIN_Y - 0.40, TZ + 0.42)), Vector((x0 + 0.02, CHAIN_Y, TZ + 0.10)), 50),
     'follow_to': (Vector((bx - 0.40, CHAIN_Y - 0.40, TZ + 0.42)), None, 50),
@@ -655,6 +658,9 @@ SHOTS = {   # name -> (camera location, target location, lens)
     'house':   (Vector((hx + 0.08, CHAIN_Y - 0.30, TZ + 0.23)), Vector((hx + 0.08, CHAIN_Y + 0.27, TZ + 0.05)), 22),
     'house_to': (Vector((hx + 0.44, CHAIN_Y - 0.30, TZ + 0.24)), None, 22),
 }
+if os.environ.get('IDH_STAMP_TEST'):   # framing tests: dx,dy,dz (camera from domino 1.0), target domino index, lens
+    _v = [float(v) for v in os.environ['IDH_STAMP_TEST'].split(',')]
+    SHOTS['stamp'] = (Vector((x0 + GAP * 1.0 + _v[0], CHAIN_Y + _v[1], TZ + _v[2])), Vector((x0 + GAP * _v[3], CHAIN_Y, TZ + 0.11)), _v[4])
 PUSH = 0.10   # each shot creeps 10% toward its subject (the series' slow push)
 
 
@@ -687,7 +693,7 @@ for name, ta, tb_ in EP['camera']:
 for fc in fcurves(fl.data):
     for kp in fc.keyframe_points:
         kp.interpolation = 'CONSTANT'
-FSTOP = {'row': 4.5, 'follow': 4.0, 'house': 8.0}   # deeper focus where several things must read at once
+FSTOP = {'row': 4.5, 'follow': 4.0, 'house': 8.0, 'stamp': 8.0}   # deeper focus where several things must read at once
 for name, ta, tb_ in EP['camera']:
     cam.data.dof.aperture_fstop = FSTOP.get(name, 2.8); cam.data.dof.keyframe_insert('aperture_fstop', frame=T(ta))
 for fc in fcurves(cam.data):
@@ -732,11 +738,17 @@ if os.environ.get('IDH_SAVE'):
 frames = [int(x) for x in os.environ['IDH_FRAMES'].split(',')] if os.environ.get('IDH_FRAMES') else range(f0, f1 + 1, step)
 os.makedirs(out_dir, exist_ok=True)
 ext = 'jpg' if fmt == 'JPEG' else 'png'
-for f in frames:
-    path = os.path.join(out_dir, f'f{f:04d}.{ext}')
+# v10: IDH_TIMES = comma list of exact scene times in ms; each is rendered at its own (sub)frame and saved as oNNNNNN.jpg,
+# so the compose can show one fresh frame per video frame where the picture is retimed (no held or blended frames)
+jobs = [(int(ms), f'o{int(ms):06d}') for ms in os.environ['IDH_TIMES'].split(',')] if os.environ.get('IDH_TIMES') else [(None, f'f{f:04d}') for f in frames]
+for ms, stem in jobs:
+    path = os.path.join(out_dir, f'{stem}.{ext}')
     if os.path.exists(path):
         continue
-    sc.frame_set(f)
+    if ms is None:
+        sc.frame_set(int(stem[1:]))
+    else:
+        x = ms / 1000.0 * FPS + 1; fi = int(math.floor(x)); sc.frame_set(fi, subframe=x - fi)
     sc.render.filepath = path
     bpy.ops.render.render(write_still=True)
-    print('frame', f, 'done', flush=True)
+    print('frame', stem, 'done', flush=True)
