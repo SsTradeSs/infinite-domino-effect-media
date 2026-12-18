@@ -647,7 +647,7 @@ SHOTS = {   # name -> (camera location, target location, lens)
     'row':     (Vector((x0 - 0.48, CHAIN_Y - 0.36, TZ + 0.22)), Vector((x0 + 0.10, CHAIN_Y, TZ + 0.11)), 40),
     'row_to':  (Vector((x0 + GAP * 1.43 - 0.48, CHAIN_Y - 0.36, TZ + 0.24)), None, 40),   # v10: shot ends at 8.06 (same drift speed)
     # v10: the stamp beat gets its own shot: high three-quarter view of dominoes 2-5, so all four stamped labels read
-    'stamp':   (Vector((x0 + GAP * 1.0 - 0.62, CHAIN_Y - 0.42, TZ + 0.95)), Vector((x0 + GAP * 3.5, CHAIN_Y, TZ + 0.11)), 50),
+    'stamp':   (Vector((x0 + GAP * 1.0 - 0.62, CHAIN_Y - 0.42, TZ + 0.95)), Vector((x0 + GAP * 2.9, CHAIN_Y, TZ + 0.11)), 46),   # v10b: labels above the caption band
     # v6: three-quarter view from behind and above, so the labels face the camera and tip up toward it as they fall
     'follow':  (Vector((x0 - 0.40, CHAIN_Y - 0.40, TZ + 0.42)), Vector((x0 + 0.02, CHAIN_Y, TZ + 0.10)), 50),
     'follow_to': (Vector((bx - 0.40, CHAIN_Y - 0.40, TZ + 0.42)), None, 50),
