@@ -294,6 +294,12 @@ NO_BLEND = [(4.15, 4.60), (5.80, 6.20), (9.535, 9.70), (10.40, 15.70), (18.25, 1
 
 
 def exact_ms(o):
+    # v10: Blender interpolates the camera between the last key of a shot (frame T(cut)-1) and the first key of the
+    # next (T(cut)), so a subframe in that gap mixes two shots: hold the last whole frame of the shot instead
+    for c in CUTS:
+        last = (int(math.floor(c * FPS + 0.5)) - 1) / FPS   # old time of frame T(c)-1
+        if last < o < c:
+            o = last
     return int(round(o * 1000))
 
 
