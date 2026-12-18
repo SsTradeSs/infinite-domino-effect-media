@@ -54,7 +54,7 @@ ANCH = [(1.2, 0.0),                                  # open on the settled, read
         (5.82, 4.34), (6.12, 4.64),                  # INSURANCE on "Insurance"
         (6.60, 5.26), (6.95, 5.61),                  # amber warning on "I know I owe it"
         (8.06, 6.52), (9.12, 7.58),                  # hidden costs print on "But nobody prints"
-        (9.60, 8.60),                                # cut to follow, in the pause before "Every payment"
+        (9.25, 8.019), (9.40, 8.526), (9.53, 8.966), (9.60, 8.98),   # v8c: two curves split at the cut; cut later (still in the pause), so the follow shot plays at 1x on real frames;                                # cut to follow, in the pause before "Every payment"
         (10.45, 9.84), (11.97, 11.56), (12.73, 12.28), (13.49, 13.24), (14.25, 13.98),  # each domino on its word
         (15.01, 14.62),                              # book falls
         (15.40, 14.98),                              # cut to wide on "I call it"
@@ -66,11 +66,16 @@ ANCH = [(1.2, 0.0),                                  # open on the settled, read
         (27.50, 25.98),                              # end card on "Link in bio"
         (31.0 - 1 / 30, END)]
 JUMP = 19.79       # v8: the house shot ends at old 19.95 and the cover starts at old 20.90: two curves, a hard cut between
-_p1 = PchipInterpolator([n for o, n in ANCH if n < JUMP], [o for o, n in ANCH if n < JUMP])
-_p2 = PchipInterpolator([n for o, n in ANCH if n > JUMP], [o for o, n in ANCH if n > JUMP])
+SPLITS = [8.973, JUMP]   # v8c: one curve per piece, so the speed never sags at a cut
+_edges = [-1.0] + SPLITS + [99.0]
+_pc = [PchipInterpolator([n for o, n in ANCH if a < n < b], [o for o, n in ANCH if a < n < b]) for a, b in zip(_edges, _edges[1:])]
 def old_of_new(t):
-    t = np.asarray(t, dtype=float)
-    return np.where(t < JUMP, _p1(np.minimum(t, JUMP)), _p2(np.maximum(t, JUMP + 0.01)))
+    t = np.asarray(t, dtype=float); out = np.zeros_like(t)
+    for (a, b), p in zip(zip(_edges, _edges[1:]), _pc):
+        lo = min(n for o, n in ANCH if a < n < b); hi = max(n for o, n in ANCH if a < n < b)
+        m = (t > a) & (t <= b) if a > -1 else (t <= b)
+        out = np.where(m, p(np.clip(t, lo, hi)), out)
+    return out
 new_grid = np.linspace(0, END, 4000); old_grid = old_of_new(new_grid)
 new_of_old = lambda o: float(np.interp(o, old_grid, new_grid))
 
@@ -179,6 +184,8 @@ def taps(path):
         click = rng.standard_normal(L) * np.exp(-tt * 260)
         crack = np.diff(np.concatenate([[0], rng.standard_normal(L)])) * np.exp(-tt * 140)   # v8: bright 2-6 kHz crack, above the voice
         y[i:i + L] += (0.55 * body + 0.35 * click + 0.45 * crack) * gain
+    from scipy.signal import butter, sosfilt
+    y = sosfilt(butter(4, 6500, 'low', fs=sr, output='sos'), y)   # v8c: no content above 6.5 kHz (the AAC encode overshot on the crack)
     import soundfile as sf
     sf.write(path, y.astype(np.float32), sr)
     return [round(new_of_old(h), 2) for h in hits]
@@ -196,9 +203,9 @@ def pad(path):
         t1 = CHORDS[k + 1][0] if k + 1 < len(CHORDS) else END + 0.5
         env = np.clip((t - t0 + 0.6) / 1.2, 0, 1) * np.clip((t1 + 0.6 - t) / 1.2, 0, 1)   # v8b: 1.2 s cross-fades (no swell at the cuts)
         for j, f in enumerate(notes):
-            for det in (-0.6, 0.6):
-                ph = 2 * np.pi * (f + det) * t + j
-                y += env * (np.sin(ph) + 0.40 * np.sin(2 * ph) + 0.20 * np.sin(3 * ph) + 0.10 * np.sin(4 * ph)) / (1 + 0.3 * j)   # v8b: more mids for phone speakers
+            for det, oc, lv in ((-0.6, 1, 1.0), (0.6, 1, 1.0), (0.3, 2, 0.45)):   # v8c: + an octave up, for phone speakers
+                ph = 2 * np.pi * (f * oc + det) * t + j
+                y += lv * env * (np.sin(ph) + 0.40 * np.sin(2 * ph) + 0.20 * np.sin(3 * ph) + 0.10 * np.sin(4 * ph)) / (1 + 0.3 * j)   # v8b: more mids for phone speakers
     y *= (0.85 + 0.15 * np.sin(2 * np.pi * 0.17 * t))                     # slow breathing
     y *= np.clip(t / 1.2, 0, 1) * np.clip((END - t) / 0.4, 0, 1)
     import soundfile as sf
@@ -217,7 +224,7 @@ def wide_fix(img):
 # Windows (old seconds) where the smoothed in-between frames are NOT used: hard cuts (a blend across a
 # cut is a cross-fade) and fast object moves (minterpolate ghosts them). There, a frame rendered at
 # full rate is used if one exists, else the nearest real 15 fps frame. Never a blended frame.
-NO_BLEND = [(4.15, 4.60), (5.80, 6.20), (9.55, 9.70), (10.40, 15.70), (18.25, 18.35),
+NO_BLEND = [(4.15, 4.60), (5.80, 6.20), (9.535, 9.70), (10.40, 15.70), (18.25, 18.35),
             (18.55, 19.95), (20.85, 20.95), (21.30, 21.95)]
 
 
@@ -241,7 +248,7 @@ def source(o):
 
 
 CUTS = [4.20, 9.60, 15.40, 18.30, 20.90]          # old times of the hard cuts: never fade across one
-FADE_OFF = [(4.15, 4.60), (5.80, 6.20), (9.50, 10.50), (10.40, 15.70), (18.55, 19.95)]   # v8b: + the follow shot (labels doubled)   # fast object moves (falls, the house): a fade would double them
+FADE_OFF = [(4.15, 4.60), (5.80, 6.20), (9.55, 10.45), (10.40, 15.70), (18.55, 19.95)]   # v8c: the follow shot (old 9.60-10.45) now has every frame rendered, so it fades between real frames   # fast object moves (falls, the house): a fade would double them
 NB_BLUR = 19.8                                      # v8: the notebook ($500/$70) is never spoken: keep it out of focus
 def nb_blur(img, t):
     if t < NB_BLUR: return img
@@ -326,5 +333,13 @@ if __name__ == '__main__':
         enc.stdin.write(img.convert('RGB').tobytes())
         log.append((k, round(t, 3), round(o, 3), os.path.basename(path), kind))
     enc.stdin.close(); enc.wait()
+    for _ in range(4):          # v8c: the true peak is measured on the AAC file itself; trim the audio until it is under the ceiling
+        I_, TP_ = loud(out)
+        print(f'final file: I {I_:.1f} LUFS, TP {TP_:.1f} dBTP')
+        if TP_ <= CEIL_TP - 0.3: break
+        tmp = out + '.tmp.mp4'
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', out, '-i', W + '/master.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
+                        '-af', f'volume={CEIL_TP - 0.5 - TP_:.2f}dB', '-c:a', 'aac', '-b:a', '256k', '-ar', '48000', '-movflags', '+faststart', tmp], check=True)
+        os.replace(tmp, out)
     json.dump(log, open(W + '/framelog.json', 'w'))
     print('frames', nframes, 'full-rate frames used', sum(1 for l in log if l[4].startswith('full')))
