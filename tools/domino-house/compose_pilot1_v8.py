@@ -203,11 +203,12 @@ def pad(path):
         t1 = CHORDS[k + 1][0] if k + 1 < len(CHORDS) else END + 0.5
         env = np.clip((t - t0 + 0.6) / 1.2, 0, 1) * np.clip((t1 + 0.6 - t) / 1.2, 0, 1)   # v8b: 1.2 s cross-fades (no swell at the cuts)
         for j, f in enumerate(notes):
-            for det, oc, lv in ((-0.6, 1, 1.0), (0.6, 1, 1.0), (0.3, 2, 0.45)):   # v8c: + an octave up, for phone speakers
+            for det, oc, lv in ((-0.6, 1, 1.0), (0.6, 1, 1.0), (0.3, 2, 0.8), (0.2, 4, 0.25)):   # v8d: more of the pad in the 400 Hz-3 kHz band   # v8c: + an octave up, for phone speakers
                 ph = 2 * np.pi * (f * oc + det) * t + j
                 y += lv * env * (np.sin(ph) + 0.40 * np.sin(2 * ph) + 0.20 * np.sin(3 * ph) + 0.10 * np.sin(4 * ph)) / (1 + 0.3 * j)   # v8b: more mids for phone speakers
     y *= (0.85 + 0.15 * np.sin(2 * np.pi * 0.17 * t))                     # slow breathing
     y *= np.clip(t / 1.2, 0, 1) * np.clip((END - t) / 0.4, 0, 1)
+    y *= 1 + 0.41 * np.clip((t - END_CARD + 0.3) / 0.6, 0, 1)        # v8d: +3 dB under the end card (no voice there)
     import soundfile as sf
     sf.write(path, (y / np.abs(y).max() * 0.5).astype(np.float32), sr)
 
@@ -298,7 +299,7 @@ if __name__ == '__main__':
     pad(W + '/pad.wav'); pad_db = PAD_LUFS - loud(W + '/pad.wav')[0]
     mix = W + '/mix.wav'
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', NARR, '-i', W + '/taps.wav', '-i', W + '/pad.wav', '-filter_complex',
-                    f'[0:a]aresample=48000,adelay={int(A*1000)}:all=1,apad[v];[1:a]volume=0.85[t];[2:a]highpass=f=90,lowpass=f=2600,volume={pad_db:.2f}dB[p];anoisesrc=color=pink:amplitude=0.011:sample_rate=48000:seed=3,highpass=f=120,lowpass=f=3000,atrim=0:{END}[r];'
+                    f'[0:a]aresample=48000,adelay={int(A*1000)}:all=1,apad,equalizer=f=5500:t=q:w=1.2:g=-4:enable=\'between(t,8.48,8.80)\'[v];[1:a]volume=0.85[t];[2:a]highpass=f=90,lowpass=f=2600,volume={pad_db:.2f}dB[p];anoisesrc=color=pink:amplitude=0.011:sample_rate=48000:seed=3,highpass=f=120,lowpass=f=3000,atrim=0:{END}[r];'
                     f'[v][t][r][p]amix=inputs=4:normalize=0:duration=first,atrim=0:{END},afade=t=out:st={END-0.3}:d=0.3[a]',
                     '-map', '[a]', '-c:a', 'pcm_f32le', mix], check=True)
     print('mix (before mastering): I %.1f LUFS, TP %.1f dBTP' % loud(mix))
@@ -318,7 +319,7 @@ if __name__ == '__main__':
         sp = float(old_of_new(t + 0.5 / FPS) - old_of_new(t - 0.5 / FPS)) * FPS   # old s per new s
         fr = o * FPS - int(o * FPS)
         if (sp < 0.85 and o >= LETTER_END and 0.15 < fr < 0.85 and not any(a <= o <= b for a, b in FADE_OFF)
-                and not any(o - 2 / FPS <= c <= o + 3 / FPS for c in CUTS)):   # v8b: keep well clear of every cut
+                and not any((o < c and (int(o * FPS) + 1) / FPS > c - 1.9 / FPS) or c <= o < c + 2 / FPS for c in CUTS)):   # v8d: fade right up to the last frame before a cut, never across it
             p2, k2 = source((int(o * FPS) + 1) / FPS); p1, _ = source(int(o * FPS) / FPS)
             if p2 != p1:            # v8: a slow creep shows each frame 2-3 times (stutter): cross-fade the two neighbours
                 img = Image.blend(Image.open(p1).convert('RGB'), Image.open(p2).convert('RGB'), fr); kind += '+fade'
