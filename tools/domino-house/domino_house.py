@@ -402,9 +402,7 @@ for i, label in enumerate(CHAIN):
     gm = glow.data.materials[0].node_tree.nodes['Principled BSDF'].inputs['Emission Strength']
     GLOWS.append(glow.data.materials[0].node_tree.nodes['Principled BSDF'])
     t_fall = fall0 + i * fall_dt
-    gm.default_value = 0.0; gm.keyframe_insert('default_value', frame=T(t_fall))
-    gm.default_value = 2.5; gm.keyframe_insert('default_value', frame=T(t_fall + 0.3))   # v5 peaked at 6: red glare on the book
-    gm.default_value = 1.0; gm.keyframe_insert('default_value', frame=T(t_fall + 1.5))
+    gm.default_value = 0.0; gm.keyframe_insert('default_value', frame=1)   # v7: no red edge glow after the fall (read as neon)
 
 # the last domino is the book: it stands at the end of the chain and falls flat, cover up
 BOOK_W, BOOK_H, BOOK_T = 0.24, 0.32, 0.035      # 6x9 proportions, scaled to the table
@@ -564,30 +562,35 @@ for ev in EP.get('story', []):
         piv.location.z = z + 1.6; piv.keyframe_insert('location', frame=1); piv.keyframe_insert('location', frame=T(t) - 1)   # out of shot
         piv.location.z = z + 0.30; piv.keyframe_insert('location', frame=T(t))
         piv.location.z = z; piv.keyframe_insert('location', frame=T(t + 0.30))
-    elif do == 'warn':             # costs that are owed: top edges glow amber until they fall (then red)
+    elif do == 'warn':             # costs that are owed: top edges glow a soft amber until they fall
         for i in ev['dominoes']:
             b = GLOWS[i]; col = b.inputs['Emission Color']; st_ = b.inputs['Emission Strength']
             col.default_value = (*AMBER, 1); col.keyframe_insert('default_value', frame=1)
-            col.keyframe_insert('default_value', frame=T(fall0 + i * fall_dt))
-            col.default_value = (*RED, 1); col.keyframe_insert('default_value', frame=T(fall0 + i * fall_dt) + 1)
             st_.default_value = 0.0; st_.keyframe_insert('default_value', frame=T(t))
-            st_.default_value = 3.0; st_.keyframe_insert('default_value', frame=T(t + 0.35))
+            st_.default_value = 1.2; st_.keyframe_insert('default_value', frame=T(t + 0.35))   # a soft amber warning, off once it falls
             st_.keyframe_insert('default_value', frame=T(fall0 + i * fall_dt) - 1)
+            st_.default_value = 0.0; st_.keyframe_insert('default_value', frame=T(fall0 + i * fall_dt) + 6)
     elif do == 'print_labels':     # "nobody prints what it really costs": the hidden costs print onto their dominoes
         for k, i in enumerate(ev['dominoes']):
             for lab in LABELS[i]:
-                key_scale(lab, 1, 0.0); key_scale(lab, T(t + k * ev.get('dt', 0.2)), 0.0)
-                key_scale(lab, T(t + k * ev.get('dt', 0.2) + 0.18), 1.0)
+                t0 = t + k * ev.get('dt', 0.2)          # v7: stamped on, with a little overshoot, so the print reads
+                key_scale(lab, 1, 0.0); key_scale(lab, T(t0), 0.0)
+                key_scale(lab, T(t0 + 0.10), 1.25); key_scale(lab, T(t0 + 0.20), 1.0)
     elif do == 'move_away':        # the goal moves away (Ch 10): the first home slides down the table, its lights go out
-        dx = min(ev.get('dx', 0.4), TX + TW / 2 - 0.12 - house.location.x)
+        # v7: it slides all the way to the table's edge, its lights fade out on the way, then it tips off and is gone
         dur = ev.get('dur', 1.0)
-        house.keyframe_insert('location', frame=T(t))
-        house.location.x += dx; house.keyframe_insert('location', frame=T(t + dur))
+        edge_x = TX + TW / 2 + 0.03
+        house.keyframe_insert('location', frame=T(t)); house.keyframe_insert('rotation_euler', frame=T(t))
+        house.location.x = edge_x; house.keyframe_insert('location', frame=T(t + dur))
+        house.keyframe_insert('rotation_euler', frame=T(t + dur))
+        house.rotation_euler = (0, math.radians(75), 0); house.location.x = edge_x + 0.10; house.location.z = TZ - 0.12
+        house.keyframe_insert('rotation_euler', frame=T(t + dur + 0.30)); house.keyframe_insert('location', frame=T(t + dur + 0.30))
+        house.rotation_euler = (0, math.radians(110), 0); house.location.x = edge_x + 0.16; house.location.z = TZ - 0.80
+        house.keyframe_insert('rotation_euler', frame=T(t + dur + 0.55)); house.keyframe_insert('location', frame=T(t + dur + 0.55))
         e = M_HOUSE_WIN.node_tree.nodes['Principled BSDF'].inputs['Emission Strength']
-        e.default_value = 28.0; e.keyframe_insert('default_value', frame=T(t + dur * 0.35))
-        e.default_value = 0.0; e.keyframe_insert('default_value', frame=T(t + dur + 0.25))
-        hl.data.energy = 1.5; hl.data.keyframe_insert('energy', frame=T(t + dur * 0.35))
-        hl.data.energy = 0.0; hl.data.keyframe_insert('energy', frame=T(t + dur + 0.25))
+        for frac, v in ((0.15, 28.0), (0.40, 9.0), (0.60, 3.0), (0.80, 0.8), (0.95, 0.0)):
+            e.default_value = v; e.keyframe_insert('default_value', frame=T(t + dur * frac))
+            hl.data.energy = 1.5 * v / 28.0; hl.data.keyframe_insert('energy', frame=T(t + dur * frac))
     elif do == 'notebook':         # "a finance student": his notebook with the book's math slides in beside the book
         nb = notebook_prop(); home = Vector((BOOK_FLAT.x + ev.get('dx', 0.0), CHAIN_Y + ev.get('dy', -0.22), TZ))
         nb.location = home + Vector((0, -0.45, 0)); nb.keyframe_insert('location', frame=1); nb.keyframe_insert('location', frame=T(t))
@@ -616,15 +619,16 @@ CHAIN_END = x0 + (n - 1) * GAP
 SHOTS = {   # name -> (camera location, target location, lens)
     'letter':  (Vector((TX - 0.20, TY - 0.62, TZ + 0.50)), Vector((TX - 0.18, TY - 0.30, TZ)), 50),
     'row':     (Vector((x0 - 0.48, CHAIN_Y - 0.36, TZ + 0.22)), Vector((x0 + 0.10, CHAIN_Y, TZ + 0.11)), 40),
-    'row_to':  (Vector((x0 + GAP * 1.4 - 0.48, CHAIN_Y - 0.36, TZ + 0.24)), None, 40),
+    'row_to':  (Vector((x0 + GAP * 2.0 - 0.48, CHAIN_Y - 0.36, TZ + 0.24)), None, 40),
     # v6: three-quarter view from behind and above, so the labels face the camera and tip up toward it as they fall
     'follow':  (Vector((x0 - 0.40, CHAIN_Y - 0.40, TZ + 0.42)), Vector((x0 + 0.02, CHAIN_Y, TZ + 0.10)), 50),
     'follow_to': (Vector((bx - 0.40, CHAIN_Y - 0.40, TZ + 0.42)), None, 50),
-    'wide':    (Vector((-0.30, -0.80, 1.42)), Vector((-0.18, 0.85, 0.92)), 26),
+    # v7: high, from the start of the chain, looking down the whole fallen row into the book (a leading line for 9:16) (same look as the close-ups)
+    'wide':    (Vector((x0 - 0.62, CHAIN_Y - 0.50, TZ + 0.78)), Vector((bx + 0.15, CHAIN_Y + 0.02, TZ + 0.0)), 28),
     'book':    (Vector((BOOK_FLAT.x - 0.36, CHAIN_Y, TZ + 0.62)), BOOK_FLAT, 50),
     # v6: from the front, the book in the foreground; the model house slides across the frame and its lights go out
-    'house':   (Vector((hx + 0.08, CHAIN_Y - 0.30, TZ + 0.23)), Vector((hx + 0.08, CHAIN_Y + 0.27, TZ + 0.05)), 26),
-    'house_to': (Vector((hx + 0.26, CHAIN_Y - 0.30, TZ + 0.24)), None, 26),
+    'house':   (Vector((hx + 0.08, CHAIN_Y - 0.30, TZ + 0.23)), Vector((hx + 0.08, CHAIN_Y + 0.27, TZ + 0.05)), 22),
+    'house_to': (Vector((hx + 0.44, CHAIN_Y - 0.30, TZ + 0.24)), None, 22),
 }
 PUSH = 0.10   # each shot creeps 10% toward its subject (the series' slow push)
 
@@ -651,7 +655,8 @@ fl.data.energy = 0.0; fl.data.keyframe_insert('energy', frame=1)
 for name, ta, tb_ in EP['camera']:
     if name == 'wide':
         fl.data.energy = 0.0; fl.data.keyframe_insert('energy', frame=T(ta) - 1)
-        fl.data.energy = 170.0; fl.data.keyframe_insert('energy', frame=T(ta))
+        fl.data.energy = 0.0;   # v7: no fill (it made the wide look flat and pastel)
+        fl.data.keyframe_insert('energy', frame=T(ta))
         fl.data.keyframe_insert('energy', frame=T(tb_) - 1)
         fl.data.energy = 0.0; fl.data.keyframe_insert('energy', frame=T(tb_))
 for fc in fcurves(fl.data):
