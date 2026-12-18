@@ -330,7 +330,8 @@ def video_checks(video, outdir):
         add('LOOK', 'barely moving', f'slow creep only (start, length): {barely}; Sam\'s bar wants an effect on every beat')
     # 5. disclaimer plate + AI plate on screen at the end, and end card length
     full = gray(video, 1080 // 4, 1920 // 4)
-    x0, y0, x1, y1 = (v // 4 for v in plates.PLATE_BOX)
+    box = tuple(int(v) for v in os.environ['KIT_PLATE_BOX'].split(',')) if os.environ.get('KIT_PLATE_BOX') else plates.PLATE_BOX
+    x0, y0, x1, y1 = (v // 4 for v in box)   # KIT_PLATE_BOX=x0,y0,x1,y1 for a piece with its own (e.g. compact) plate
     ay0, ay1 = (v // 4 for v in plates.AI_Y)
     plate = full[:, y0 + 3:y1 - 3, x0 + 3:x1 - 3]
     pm, ps = plate.mean(axis=(1, 2)), plate.std(axis=(1, 2))
