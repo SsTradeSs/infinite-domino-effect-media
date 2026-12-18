@@ -580,6 +580,27 @@ for ev in EP.get('story', []):
                 t0 = t + k * ev.get('dt', 0.2)          # v7: stamped on, with a little overshoot, so the print reads
                 key_scale(lab, 1, 0.0); key_scale(lab, T(t0), 0.0)
                 key_scale(lab, T(t0 + 0.10), 1.25); key_scale(lab, T(t0 + 0.20), 1.0)
+    elif do == 'stamp':            # v9 (Hub, Dec 18): "nobody prints what it really costs" gets its own effect.
+        # The faces stay blank through "nobody"; on "prints" each hidden cost is STAMPED on in rust ink (the domino
+        # jolts down under the stamp), and on "costs" every stamped label flashes rust together: the punch of the beat.
+        flash = ev.get('flash')
+        for k, i in enumerate(ev['dominoes']):
+            t0 = t + k * ev.get('dt', 0.10)
+            m = mat(f'ink_stamp{i}', CHARCOAL, rough=0.6, spec=0.1, emit=0.0, emit_rgb=RUST)
+            em = m.node_tree.nodes['Principled BSDF'].inputs['Emission Strength']
+            for lab in LABELS[i]:
+                lab.data.materials.clear(); lab.data.materials.append(m)
+                key_scale(lab, 1, 0.0); key_scale(lab, T(t0), 0.0)
+                key_scale(lab, T(t0 + 0.07), 1.30); key_scale(lab, T(t0 + 0.17), 1.0)
+            keys = [(1, 0.0), (T(t0), 0.0), (T(t0) + 1, 8.0), (T(t0 + 0.35), 0.0)]
+            if flash:
+                keys += [(T(flash) - 1, 0.0), (T(flash) + 1, 12.0), (T(flash + 0.25), 0.0)]
+            for f_, v in keys:
+                em.default_value = v; em.keyframe_insert('default_value', frame=f_)
+            piv = PIVS[i]; z = piv.location.z
+            piv.keyframe_insert('location', frame=T(t0) - 1)
+            piv.location.z = z - 0.006; piv.keyframe_insert('location', frame=T(t0) + 1)
+            piv.location.z = z; piv.keyframe_insert('location', frame=T(t0 + 0.12))
     elif do == 'move_away':        # the goal moves away (Ch 10): the first home slides down the table, its lights go out
         # v7: it slides all the way to the table's edge, its lights fade out on the way, then it tips off and is gone
         dur = ev.get('dur', 1.0)

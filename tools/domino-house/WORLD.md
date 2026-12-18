@@ -14,7 +14,7 @@ The narration builds the world. **Every development the voice mentions happens o
 Nothing is only said. Each episode lists its developments in `episodes.json` under `story`, one per phrase, with the exact
 words it shows (`say`); `storycheck.py` fails an episode if any word of the narration has no development.
 Actions in `domino_house.py`: `drop_in` (a cost is set down as it is named), `warn` (owed costs glow amber),
-`print_labels` (hidden costs print onto their dominoes), `move_away` (the first home slides away, its light goes out),
+`print_labels` (hidden costs print onto their dominoes), `stamp` (v9: the hidden costs are stamped on in rust ink on "prints", the domino jolts, all flash together on "costs"), `move_away` (the first home slides away, its light goes out),
 `notebook` (Sam's notebook with the book's math), `book_glow`, and `beat` (a development built elsewhere: letter, chain,
 cover, or the compose end card). New episodes add new actions here rather than leaving a line undramatized.
 Pilot 1 example: "Car payment." the CAR PAYMENT domino drops onto the table; "But nobody prints what it really costs."
