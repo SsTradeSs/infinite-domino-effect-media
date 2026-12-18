@@ -458,6 +458,7 @@ G = 3 * 9.81 / (2 * DH)                  # angular acceleration factor of a thin
 KICK = 3.2                                # rad/s from the push
 f_sim0, f_sim1 = T(fall0) - 1, T(t_book + 3.0)
 SUB = 8
+HITS = []
 ang, vel = [0.0] * n, [0.0] * n
 hinge = [x0 + i * GAP for i in range(n)]
 for f in range(f_sim0, f_sim1 + 1):
@@ -481,6 +482,7 @@ for f in range(f_sim0, f_sim1 + 1):
                         hi = mid
                     else:
                         lo = mid
+                if vel[i] > 0.5: HITS.append((round(t, 4), i, round(vel[i], 2)))   # an impact (for the taps in compose)
                 want, vel[i] = lo, 0.0       # comes to rest against the next one
             elif want >= math.radians(90):
                 vel[i] = 0.0                 # flat on the table
@@ -490,6 +492,8 @@ for f in range(f_sim0, f_sim1 + 1):
     hx_, a_ = book_pose((f - 1) / FPS)
     bpiv.location.x = hx_; bpiv.keyframe_insert('location', frame=f)
     bpiv.rotation_euler = (0, a_, 0); bpiv.keyframe_insert('rotation_euler', frame=f)
+if os.environ.get('IDH_HITLOG'):
+    json.dump({'hits': HITS, 't_book': t_book}, open(os.environ['IDH_HITLOG'], 'w'))
 for ob in PIVS + [bpiv]:
     for fc in fcurves(ob):
         for kp in fc.keyframe_points:
