@@ -184,7 +184,7 @@ def taps(path):
     return [round(new_of_old(h), 2) for h in hits]
 
 # ---------------------------------------------------------------- v8: a quiet pad under everything (own synth, no licence)
-PAD_LUFS = -37.0        # in the mix (voice about -24 there): about 13 LU under the voice after mastering
+PAD_LUFS = -35.5        # in the mix (voice about -24 there): about 13 LU under the voice after mastering
 CHORDS = [(0.0, (110.0, 164.81, 220.0, 261.63)),      # Am   the letter, the costs
           (8.60, (87.31, 130.81, 220.0, 261.63)),     # F    the chain falls
           (14.98, (130.81, 196.0, 261.63, 329.63)),   # C    "I call it the Infinite Domino Effect"
@@ -194,11 +194,11 @@ def pad(path):
     sr = 48000; n = int((END + 0.5) * sr); t = np.arange(n) / sr; y = np.zeros(n)
     for k, (t0, notes) in enumerate(CHORDS):
         t1 = CHORDS[k + 1][0] if k + 1 < len(CHORDS) else END + 0.5
-        env = np.clip((t - t0 + 0.4) / 0.8, 0, 1) * np.clip((t1 + 0.4 - t) / 0.8, 0, 1)   # 0.8 s cross-fades
+        env = np.clip((t - t0 + 0.6) / 1.2, 0, 1) * np.clip((t1 + 0.6 - t) / 1.2, 0, 1)   # v8b: 1.2 s cross-fades (no swell at the cuts)
         for j, f in enumerate(notes):
             for det in (-0.6, 0.6):
                 ph = 2 * np.pi * (f + det) * t + j
-                y += env * (np.sin(ph) + 0.18 * np.sin(2 * ph) + 0.06 * np.sin(3 * ph)) / (1 + 0.3 * j)
+                y += env * (np.sin(ph) + 0.40 * np.sin(2 * ph) + 0.20 * np.sin(3 * ph) + 0.10 * np.sin(4 * ph)) / (1 + 0.3 * j)   # v8b: more mids for phone speakers
     y *= (0.85 + 0.15 * np.sin(2 * np.pi * 0.17 * t))                     # slow breathing
     y *= np.clip(t / 1.2, 0, 1) * np.clip((END - t) / 0.4, 0, 1)
     import soundfile as sf
@@ -241,14 +241,14 @@ def source(o):
 
 
 CUTS = [4.20, 9.60, 15.40, 18.30, 20.90]          # old times of the hard cuts: never fade across one
-FADE_OFF = [(4.15, 4.60), (5.80, 6.20), (10.40, 15.70), (18.55, 19.95)]   # fast object moves (falls, the house): a fade would double them
+FADE_OFF = [(4.15, 4.60), (5.80, 6.20), (9.50, 10.50), (10.40, 15.70), (18.55, 19.95)]   # v8b: + the follow shot (labels doubled)   # fast object moves (falls, the house): a fade would double them
 NB_BLUR = 19.8                                      # v8: the notebook ($500/$70) is never spoken: keep it out of focus
 def nb_blur(img, t):
     if t < NB_BLUR: return img
     from PIL import ImageFilter
-    top = img.crop((0, 0, 1080, 440)).filter(ImageFilter.GaussianBlur(24))
-    m = Image.new('L', (1080, 440), 255); md = ImageDraw.Draw(m)
-    for y in range(380, 440): md.line((0, y, 1080, y), fill=int(255 * (440 - y) / 60))
+    top = img.crop((0, 0, 1080, 470)).filter(ImageFilter.GaussianBlur(40))   # v8b: stronger, the $70 still read through
+    m = Image.new('L', (1080, 470), 255); md = ImageDraw.Draw(m)
+    for y in range(430, 470): md.line((0, y, 1080, y), fill=int(255 * (470 - y) / 40))
     img.paste(top, (0, 0), m); return img
 def ai_early(img, t):           # v8: the AI-voice line from the cut to the author line, before the end card takes it over
     if not (NB_BLUR <= t < END_CARD): return
@@ -291,7 +291,7 @@ if __name__ == '__main__':
     pad(W + '/pad.wav'); pad_db = PAD_LUFS - loud(W + '/pad.wav')[0]
     mix = W + '/mix.wav'
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', NARR, '-i', W + '/taps.wav', '-i', W + '/pad.wav', '-filter_complex',
-                    f'[0:a]aresample=48000,adelay={int(A*1000)}:all=1,apad[v];[1:a]volume=0.85[t];[2:a]lowpass=f=1400,volume={pad_db:.2f}dB[p];anoisesrc=color=pink:amplitude=0.011:sample_rate=48000:seed=3,highpass=f=120,lowpass=f=3000,atrim=0:{END}[r];'
+                    f'[0:a]aresample=48000,adelay={int(A*1000)}:all=1,apad[v];[1:a]volume=0.85[t];[2:a]highpass=f=90,lowpass=f=2600,volume={pad_db:.2f}dB[p];anoisesrc=color=pink:amplitude=0.011:sample_rate=48000:seed=3,highpass=f=120,lowpass=f=3000,atrim=0:{END}[r];'
                     f'[v][t][r][p]amix=inputs=4:normalize=0:duration=first,atrim=0:{END},afade=t=out:st={END-0.3}:d=0.3[a]',
                     '-map', '[a]', '-c:a', 'pcm_f32le', mix], check=True)
     print('mix (before mastering): I %.1f LUFS, TP %.1f dBTP' % loud(mix))
@@ -311,7 +311,7 @@ if __name__ == '__main__':
         sp = float(old_of_new(t + 0.5 / FPS) - old_of_new(t - 0.5 / FPS)) * FPS   # old s per new s
         fr = o * FPS - int(o * FPS)
         if (sp < 0.85 and o >= LETTER_END and 0.15 < fr < 0.85 and not any(a <= o <= b for a, b in FADE_OFF)
-                and not any(int(o * FPS) < c * FPS <= int(o * FPS) + 1 for c in CUTS)):
+                and not any(o - 2 / FPS <= c <= o + 3 / FPS for c in CUTS)):   # v8b: keep well clear of every cut
             p2, k2 = source((int(o * FPS) + 1) / FPS); p1, _ = source(int(o * FPS) / FPS)
             if p2 != p1:            # v8: a slow creep shows each frame 2-3 times (stutter): cross-fade the two neighbours
                 img = Image.blend(Image.open(p1).convert('RGB'), Image.open(p2).convert('RGB'), fr); kind += '+fade'
