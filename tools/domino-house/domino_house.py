@@ -407,7 +407,7 @@ for i, label in enumerate(CHAIN):
             wl = INTER_W.get(w, 0.62 * len(w))           # word width in ems (Inter ExtraBold, measured)
             # v13c: the stamp keys used to overwrite this, so a long word ran at full width; the keys now keep 'cx'.
             # Long words keep the width they had at 0.038 (edge to edge on the face), short words are not condensed
-            lab['cx'] = min(1.0, 0.038 / size) if wl >= 4.5 else 1.0
+            lab['cx'] = min(1.0, 0.033 / size) if wl >= 4.5 else 1.0
             lab.scale = (lab['cx'], 1.0, 1.0)
         # v10e (fresh-eyes, Dec 19): printed ink casts no shadow and shows no reflection in the glossy face;
         # the floating text plane doubled GROCERIES as the domino tipped (11.6-11.7 s)
