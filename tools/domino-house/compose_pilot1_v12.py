@@ -330,6 +330,7 @@ def source(o):
     return s30, 'src30'
 
 
+LAND_PUSH = (19.30, 19.80)   # v12b
 JOLT = (19.61, 19.80)   # v12: the house lands on the floor in frame at old 19.86 = video 19.61   # v11 (fresh-eyes v10 nit 1): the jolt lands as the house vanishes over the edge, not on an empty table   # v10: video time of the impact (the boom at 19.55) up to the cut to the book
 CUTS = [4.20, 8.06, 9.60, 15.40, 18.30, 20.90]          # old times of the hard cuts: never fade across one
 FADE_OFF = [(8.55, 9.10), (4.15, 4.60), (5.80, 6.20), (9.55, 10.45), (10.40, 15.70), (18.55, 19.95)]   # v8c: the follow shot (old 9.60-10.45) now has every frame rendered, so it fades between real frames   # fast object moves (falls, the house): a fade would double them
@@ -433,6 +434,11 @@ if __name__ == '__main__':
             w_, h_ = 1080 / z, 1920 / z
             img = img.resize((1080, 1920), Image.LANCZOS, box=(540 - w_ / 2, cy - cy / z, 540 + w_ / 2, cy - cy / z + h_))
             kind += '+push'
+        if LAND_PUSH[0] <= t < LAND_PUSH[1]:   # v12b (fresh-eyes v12 nit 1): push in on the house as it drops and lands
+            u = (t - LAND_PUSH[0]) / (LAND_PUSH[1] - LAND_PUSH[0]); z = 1.0 + 0.32 * (1 - (1 - u) ** 2)
+            cx, cy = 790, 900; w_, h_ = 1080 / z, 1920 / z
+            l_ = min(max(cx - cx / z, 0), 1080 - w_); t_ = min(max(cy - cy / z, 0), 1920 - h_)
+            img = img.resize((1080, 1920), Image.LANCZOS, box=(l_, t_, l_ + w_, t_ + h_)); kind += '+landpush'
         if JOLT[0] <= t < JOLT[1]:           # v10: the punch line's impact in the picture: the house hits the floor
             u = t - JOLT[0]; amp = math.exp(-u * 11)   # off the table edge and the camera jolts (decaying shake + a zoom kick)
             dy = 26 * amp * math.cos(2 * math.pi * 13 * u); dx = 10 * amp * math.sin(2 * math.pi * 9 * u)
