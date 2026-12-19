@@ -344,6 +344,19 @@ def source(o):
 SNAP = 1.00
 _ALL_MS = [int(v) for v in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'times_pilot1.txt')).read().split(',') if v.strip()]
 _LETTER_MS = [int(v) for v in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'times_pilot1.txt')).read().split(',') if v.strip() and int(v) < 4190]
+def nb_hide(img, path):
+    """Blur the notebook (unspoken numbers) in the wide's source frames and in the tail still, before any crop or push."""
+    from PIL import ImageFilter, ImageDraw
+    bn = os.path.basename(path); box = None
+    if bn[:1] in 'fs' and bn[1:-4].isdigit() and 455 <= int(bn[1:-4]) <= 556:
+        box = (815, 845, 1020, 925)
+    if box is None:
+        return img
+    blur = img.filter(ImageFilter.GaussianBlur(9))
+    m = Image.new('L', img.size, 0); ImageDraw.Draw(m).rounded_rectangle(box, radius=18, fill=255)
+    return Image.composite(blur, img, m.filter(ImageFilter.GaussianBlur(6)))
+
+
 ROW_PUNCH = (5.26, 6.515, 420, 960)   # v13b: start, end (the cut to the stamp shot), centre x, y
 LAND_PUSH = (0.0, 0.0)   # v13: dropped (the scene camera now drops in on the landed house)
 JOLT = (19.61, 19.85)   # v12: the house lands on the floor in frame at old 19.86 = video 19.61   # v11 (fresh-eyes v10 nit 1): the jolt lands as the house vanishes over the edge, not on an empty table   # v10: video time of the impact (the boom at 19.55) up to the cut to the book
@@ -351,7 +364,7 @@ CUTS = [4.20, 8.06, 9.60, 15.40, 18.30, 20.90]          # old times of the hard 
 FADE_OFF = [(8.55, 9.10), (4.15, 4.60), (5.80, 6.20), (9.55, 10.45), (10.40, 15.70), (18.55, 20.45)]   # v8c: the follow shot (old 9.60-10.45) now has every frame rendered, so it fades between real frames   # fast object moves (falls, the house): a fade would double them
 BOOK_SHOT, PUNCH, TITLE_CUT = (20.16, 24.00), 22.45, 24.00
 TAIL = (24.00, 26.75)   # v13 (Hub round 2, fix 2): cut back to the fallen chain leading into the book on "The Infinite Domino Effect."
-TAIL_STILL = os.path.join(os.environ.get('P1F', '/home/user/p1v10'), 'tail', 'o028000.jpg')   # v13b
+TAIL_STILL = os.path.join(os.environ.get('P1F', '/home/user/p1v10'), 'tail', 'o028000e.jpg')   # v13b
 TAIL_OLD = 15.55        # old time of the wide frames it plays (at 1x, 15.55-18.30)   # v11: the book shot's digital camera (push, then punch-in cut)
 NB_BLUR = 20.16                                      # v8: the notebook ($500/$70) is never spoken: keep it out of focus
 def nb_blur(img, t):
@@ -439,6 +452,7 @@ if __name__ == '__main__':
             p2, k2 = source((int(o * FPS) + 1) / FPS); p1, _ = source(int(o * FPS) / FPS)
             if p2 != p1:            # v8: a slow creep shows each frame 2-3 times (stutter): cross-fade the two neighbours
                 img = Image.blend(Image.open(p1).convert('RGB'), Image.open(p2).convert('RGB'), fr); kind += '+fade'
+        img = nb_hide(img, path)             # v13b (fresh-eyes v13b nit 1): the notebook's $500/$70 is half-legible in both wides: blur it
         bn = os.path.basename(path)
         fno = int(bn[1:5]) if bn.startswith('f') else (int(int(bn[1:7]) * FPS / 1000) + 1 if bn.startswith('o') else int(bn[1:6]))
         if int(WIDE[0] * FPS + 0.5) + 1 <= fno < int(WIDE[1] * FPS + 0.5) + 1:   # by the frame's own shot, not the remapped time
@@ -447,7 +461,7 @@ if __name__ == '__main__':
             z, cy = 1.12, 1220; w_, h_ = 1080 / z, 1920 / z   # v13b: 12 %, the lamp rim was still in at 15.07-15.40 s
             img = img.resize((1080, 1920), Image.LANCZOS, box=(540 - w_ / 2, cy - cy / z, 540 + w_ / 2, cy - cy / z + h_))
         if TAIL[0] <= t < TAIL[1]:           # the tail: a slow push toward the book
-            u = (t - TAIL[0]) / (TAIL[1] - TAIL[0]); z = 1.0 + 0.28 * (1 - (1 - u) ** 1.6); cx, cy = 583, 893
+            u = (t - TAIL[0]) / (TAIL[1] - TAIL[0]); z = 1.12 + 0.16 * (1 - (1 - u) ** 1.6); cx, cy = 700, 1500   # v13b: new end angle; anchored low so FIRST HOME rises clear of the captions
             w_, h_ = 1080 / z, 1920 / z; l_ = min(max(cx - cx / z, 0), 1080 - w_); t_ = min(max(cy - cy / z, 0), 1920 - h_)
             img = img.resize((1080, 1920), Image.LANCZOS, box=(l_, t_, l_ + w_, t_ + h_)); kind += '+tail'
         if 19.61 <= t < JUMP:                # v13b: lift the landed house (the hold read dark, 88/255): eases up over the drop-in

@@ -594,8 +594,10 @@ def notebook_prop():
     box('nb_page', (0.15, 0.20, 0.006), (0, 0, 0.003), M_PAPER, bevel=0.002).parent = nb
     box('nb_spine', (0.15, 0.012, 0.008), (0, 0.096, 0.004), M_INK).parent = nb
     # the book camera looks along +x, so text runs along -y with its top toward +x
-    text('$500', (0.04, 0.0, 0.0065), 0.034, M_INK, rot=(0, 0, math.radians(-90)), font=FONT_SERIF, parent=nb)
-    text('$70', (-0.035, 0.0, 0.0065), 0.034, mat('nb_red', RED, rough=0.6), rot=(0, 0, math.radians(-90)), font=FONT_SERIF, parent=nb)
+    if not os.environ.get('IDH_NB_NONUM'):   # v13b: the end-state tail still leaves the (unspoken) numbers off the page
+        text('$500', (0.04, 0.0, 0.0065), 0.034, M_INK, rot=(0, 0, math.radians(-90)), font=FONT_SERIF, parent=nb)
+    if not os.environ.get('IDH_NB_NONUM'):
+        text('$70', (-0.035, 0.0, 0.0065), 0.034, mat('nb_red', RED, rough=0.6), rot=(0, 0, math.radians(-90)), font=FONT_SERIF, parent=nb)
     box('nb_rule', (0.002, 0.11, 0.001), (0.005, 0.0, 0.0062), M_INK).parent = nb
     cyl('pencil', 0.004, 0.15, (-0.06, -0.01, 0.009), mat('pencil', (0.95, 0.70, 0.15), rough=0.5), rot=(math.radians(90), 0, math.radians(8))).parent = nb
     return nb
@@ -724,6 +726,13 @@ SHOTS = {   # name -> (camera location, target location, lens)
     # 20.30, then holds): it fills a third of the frame or more, and the blurred table edge leaves the shot
     'house_land': (Vector((TX + TW / 2 + 0.20, CHAIN_Y + 0.12, 0.62)), Vector((TX + TW / 2 + 0.13, CHAIN_Y + 0.69, 0.07)), 40, 19.90, 20.30),
 }
+# v13b (fresh-eyes v13b): end-state shots for the tail, so it is not a repeat of the 15 s wide angle
+SHOTS['endwide'] = (Vector((bx - 0.55, CHAIN_Y - 0.40, TZ + 0.70)), Vector((bx + 0.14, CHAIN_Y + 0.02, TZ + 0.0)), 34)   # chosen (test 'h')
+SHOTS['endwide_a'] = (Vector((bx + 0.55, CHAIN_Y + 0.30, TZ + 0.50)), Vector((bx - 0.40, CHAIN_Y - 0.02, TZ + 0.0)), 32)
+SHOTS['endwide_b'] = (Vector(((x0 + bx) / 2 - 0.10, CHAIN_Y - 0.95, TZ + 0.42)), Vector((bx - 0.20, CHAIN_Y + 0.02, TZ + 0.02)), 30)
+if os.environ.get('IDH_ENDCAM'):   # framing tests: x,y,z (from the book), tx,ty,tz (from the book), lens
+    _e = [float(v) for v in os.environ['IDH_ENDCAM'].split(',')]
+    SHOTS['endwide_t'] = (Vector((bx + _e[0], CHAIN_Y + _e[1], TZ + _e[2])), Vector((bx + _e[3], CHAIN_Y + _e[4], TZ + _e[5])), _e[6])
 if os.environ.get('IDH_STAMP_TEST'):   # framing tests: dx,dy,dz (camera from domino 1.0), target domino index, lens
     _v = [float(v) for v in os.environ['IDH_STAMP_TEST'].split(',')]
     SHOTS['stamp'] = (Vector((x0 + GAP * 1.0 + _v[0], CHAIN_Y + _v[1], TZ + _v[2])), Vector((x0 + GAP * _v[3], CHAIN_Y + (_v[6] if len(_v) > 6 else 0.0), TZ + (_v[5] if len(_v) > 5 else 0.11))), _v[4])
