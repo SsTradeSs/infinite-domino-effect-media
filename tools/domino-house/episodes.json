@@ -48,8 +48,8 @@
           5
         ],
         "dt": 0.1,
-        "flash": 9.29,
-        "say": "But nobody prints what it really costs."
+        "say": "But nobody prints what it really costs.",
+        "ink": "rust"
       },
       {
         "at": 10.45,

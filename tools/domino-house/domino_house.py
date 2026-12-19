@@ -396,7 +396,11 @@ for i, label in enumerate(CHAIN):
     size = min(0.030, min(DW * 0.88 / (0.66 * len(w)) for w in words))   # as big as fits the face, same size per domino
     for k, w in enumerate(words):
         z = DH * (0.81 if k == 0 else 0.63) if len(words) > 1 else DH * 0.72
-        LABELS[-1].append(text(w, (FACE, 0, z), size, M_INK, rot=ROT_FACE, font=FONT_SANS, parent=piv))
+        lab = text(w, (FACE, 0, z), size, M_INK, rot=ROT_FACE, font=FONT_SANS, parent=piv)
+        # v10e (fresh-eyes, Dec 19): printed ink casts no shadow and shows no reflection in the glossy face;
+        # the floating text plane doubled GROCERIES as the domino tipped (11.6-11.7 s)
+        lab.visible_shadow = False; lab.visible_glossy = False
+        LABELS[-1].append(lab)
     glow = box('glow', (DT * 1.02, DW * 1.02, 0.004), (-DT / 2, 0, DH - 0.003), mat(f'glow{i}', IVORY, emit=0.0, emit_rgb=RED))
     glow.parent = piv
     gm = glow.data.materials[0].node_tree.nodes['Principled BSDF'].inputs['Emission Strength']
@@ -589,13 +593,21 @@ for ev in EP.get('story', []):
             t0 = t + k * ev.get('dt', 0.10)
             m = mat(f'ink_stamp{i}', CHARCOAL, rough=0.6, spec=0.1, emit=0.0, emit_rgb=RUST)
             em = m.node_tree.nodes['Principled BSDF'].inputs['Emission Strength']
+            bc = m.node_tree.nodes['Principled BSDF'].inputs['Base Color']
             for lab in LABELS[i]:
                 lab.data.materials.clear(); lab.data.materials.append(m)
                 key_scale(lab, 1, 0.0); key_scale(lab, T(t0), 0.0)
                 key_scale(lab, T(t0 + 0.07), 1.30); key_scale(lab, T(t0 + 0.17), 1.0)
-            keys = [(1, 0.0), (T(t0), 0.0), (T(t0) + 1, 8.0), (T(t0 + 0.35), 0.0)]
-            if flash:
-                keys += [(T(flash) - 1, 0.0), (T(flash) + 1, 12.0), (T(flash + 0.25), 0.0)]
+            if ev.get('ink') == 'rust':
+                # v10e (fresh-eyes, Dec 19): the emission pulses read pale salmon. Now the ink lands deep rust (a little
+                # glow, no blow-out), settles to charcoal within 0.3 s, and there is one pulse per label, no second flash.
+                keys = [(1, 0.0), (T(t0), 0.0), (T(t0) + 1, 0.6), (T(t0 + 0.30), 0.0)]
+                for f_, c in ((1, RUST), (T(t0 + 0.12), RUST), (T(t0 + 0.30), CHARCOAL)):
+                    bc.default_value = (*c, 1); bc.keyframe_insert('default_value', frame=f_)
+            else:
+                keys = [(1, 0.0), (T(t0), 0.0), (T(t0) + 1, 8.0), (T(t0 + 0.35), 0.0)]
+                if flash:
+                    keys += [(T(flash) - 1, 0.0), (T(flash) + 1, 12.0), (T(flash + 0.25), 0.0)]
             for f_, v in keys:
                 em.default_value = v; em.keyframe_insert('default_value', frame=f_)
             piv = PIVS[i]; z = piv.location.z
