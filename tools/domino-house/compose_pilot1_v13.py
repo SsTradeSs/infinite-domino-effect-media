@@ -344,6 +344,7 @@ CUTS = [4.20, 8.06, 9.60, 15.40, 18.30, 20.90]          # old times of the hard 
 FADE_OFF = [(8.55, 9.10), (4.15, 4.60), (5.80, 6.20), (9.55, 10.45), (10.40, 15.70), (18.55, 20.45)]   # v8c: the follow shot (old 9.60-10.45) now has every frame rendered, so it fades between real frames   # fast object moves (falls, the house): a fade would double them
 BOOK_SHOT, PUNCH, TITLE_CUT = (20.16, 24.00), 22.45, 24.00
 TAIL = (24.00, 26.75)   # v13 (Hub round 2, fix 2): cut back to the fallen chain leading into the book on "The Infinite Domino Effect."
+TAIL_STILL = os.path.join(os.environ.get('P1F', '/home/user/p1v10'), 'tail', 'o028000.jpg')   # v13b
 TAIL_OLD = 15.55        # old time of the wide frames it plays (at 1x, 15.55-18.30)   # v11: the book shot's digital camera (push, then punch-in cut)
 NB_BLUR = 20.16                                      # v8: the notebook ($500/$70) is never spoken: keep it out of focus
 def nb_blur(img, t):
@@ -417,6 +418,8 @@ if __name__ == '__main__':
         if TAIL[0] <= t < TAIL[1]:           # v13 (fix 2): the tail plays the wide's frames (fallen chain into the book) at 1x
             o = TAIL_OLD + (t - TAIL[0])
         path, kind = source(o)
+        if TAIL[0] <= t < TAIL[1]:           # v13b: the tail is a still of the END state (house gone, chain flat, book down),
+            path, kind = TAIL_STILL, 'exact' # rendered with the wide camera at 28.0 s (IDH_FORCE_CAM=wide); the scene is static there
         img = Image.open(path).convert('RGB')
         sp = float(old_of_new(t + 0.5 / FPS) - old_of_new(t - 0.5 / FPS)) * FPS   # old s per new s
         fr = o * FPS - int(o * FPS)
@@ -432,10 +435,10 @@ if __name__ == '__main__':
             # v13 (Hub round 2, fix 5): 7 % tighter, framed low, so the ceiling lamp is fully out of the wide
             z, cy = 1.07, 1150; w_, h_ = 1080 / z, 1920 / z
             img = img.resize((1080, 1920), Image.LANCZOS, box=(540 - w_ / 2, cy - cy / z, 540 + w_ / 2, cy - cy / z + h_))
-            if TAIL[0] <= t < TAIL[1]:       # the tail: a slow push toward the book
-                u = (t - TAIL[0]) / (TAIL[1] - TAIL[0]); z = 1.0 + 0.28 * (1 - (1 - u) ** 1.6); cx, cy = 583, 893
-                w_, h_ = 1080 / z, 1920 / z; l_ = min(max(cx - cx / z, 0), 1080 - w_); t_ = min(max(cy - cy / z, 0), 1920 - h_)
-                img = img.resize((1080, 1920), Image.LANCZOS, box=(l_, t_, l_ + w_, t_ + h_)); kind += '+tail'
+        if TAIL[0] <= t < TAIL[1]:           # the tail: a slow push toward the book
+            u = (t - TAIL[0]) / (TAIL[1] - TAIL[0]); z = 1.0 + 0.28 * (1 - (1 - u) ** 1.6); cx, cy = 583, 893
+            w_, h_ = 1080 / z, 1920 / z; l_ = min(max(cx - cx / z, 0), 1080 - w_); t_ = min(max(cy - cy / z, 0), 1920 - h_)
+            img = img.resize((1080, 1920), Image.LANCZOS, box=(l_, t_, l_ + w_, t_ + h_)); kind += '+tail'
         if t < 3.36:                         # v8: a clear push-in on the envelope, so the hook is not a still
             if t < SNAP:                     # v13 (Hub round 2, fix 3): a visible event before 1.5 s: at 1.0 s the camera
                 z = 1 + 0.04 * t / SNAP      # snaps in on OPEN IMMEDIATELY (a hard 1.04 -> 1.20 punch-in), then keeps pushing

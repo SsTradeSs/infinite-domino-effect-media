@@ -727,6 +727,8 @@ SHOTS = {   # name -> (camera location, target location, lens)
 if os.environ.get('IDH_STAMP_TEST'):   # framing tests: dx,dy,dz (camera from domino 1.0), target domino index, lens
     _v = [float(v) for v in os.environ['IDH_STAMP_TEST'].split(',')]
     SHOTS['stamp'] = (Vector((x0 + GAP * 1.0 + _v[0], CHAIN_Y + _v[1], TZ + _v[2])), Vector((x0 + GAP * _v[3], CHAIN_Y + (_v[6] if len(_v) > 6 else 0.0), TZ + (_v[5] if len(_v) > 5 else 0.11))), _v[4])
+if os.environ.get('IDH_FORCE_CAM'):   # v13 tail: one camera for the whole timeline (e.g. the wide on the end state)
+    EP['camera'] = [[os.environ['IDH_FORCE_CAM'], 0.0, float(EP.get('length', 31.0))]]
 PUSH = 0.10   # each shot creeps 10% toward its subject (the series' slow push)
 
 
