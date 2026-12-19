@@ -118,6 +118,8 @@ def fcurves(ob):
 
 FONT_SERIF = os.path.join(ASSETS, 'fonts', 'LiberationSerif-Bold.ttf')
 FONT_SANS = os.path.join(ASSETS, 'fonts', 'Inter-Bold.otf')
+FONT_STAMP = os.path.join(ASSETS, 'fonts', 'Inter-ExtraBold.otf')   # v13: the stamped labels
+INTER_W = {'GROCERIES': 5.759, 'NIGHT': 3.229, 'OUT': 2.177, 'SAVINGS': 4.559, 'FIRST': 2.87, 'HOME': 3.075}   # ems, Inter ExtraBold
 _fonts = {}
 
 
@@ -384,6 +386,7 @@ FACE = -DT - 0.0009                       # the broad face that looks back up th
 ROT_FACE = (math.radians(90), 0, math.radians(-90))   # text plane facing -x, reading toward -y
 LABELS, PIVS, GLOWS = [], [], []          # per domino, for the story developments
 PIP_SETS = [[(0, 0)], [(-1, -1), (1, 1)], [(-1, -1), (0, 0), (1, 1)], [(-1, -1), (1, -1), (-1, 1), (1, 1)]]
+STAMPED = {d for ev in EP.get('story', []) if ev.get('do') == 'stamp' for d in ev.get('dominoes', [])}
 for i, label in enumerate(CHAIN):
     piv = bpy.data.objects.new(f'piv{i}', None); sc.collection.objects.link(piv)
     piv.location = (x0 + i * GAP, CHAIN_Y, TZ)                # hinge on the leading bottom edge
@@ -394,9 +397,15 @@ for i, label in enumerate(CHAIN):
             rot=(0, math.radians(90), 0), verts=16).parent = piv
     words = label.split(' ')[:2]; LABELS.append([]); PIVS.append(piv)
     size = min(0.030, min(DW * 0.88 / (0.66 * len(w)) for w in words))   # as big as fits the face, same size per domino
+    stamped = i in STAMPED
+    if stamped:   # v13 (Hub round 2, fix 4): the four stamped labels share one cap height (0.036 = the biggest that fits
+        size = 0.036   # two lines) and a long word is condensed to fit the face, so GROCERIES reads with the same weight
     for k, w in enumerate(words):
         z = DH * (0.81 if k == 0 else 0.63) if len(words) > 1 else DH * 0.72
-        lab = text(w, (FACE, 0, z), size, M_INK, rot=ROT_FACE, font=FONT_SANS, parent=piv)
+        lab = text(w, (FACE, 0, z), size, M_INK, rot=ROT_FACE, font=FONT_STAMP if stamped else FONT_SANS, parent=piv)
+        if stamped:
+            wl = INTER_W.get(w, 0.62 * len(w))           # word width in ems (Inter ExtraBold, measured)
+            lab.scale = (min(1.0, DW * 0.90 / (size * wl)), 1.0, 1.0)
         # v10e (fresh-eyes, Dec 19): printed ink casts no shadow and shows no reflection in the glossy face;
         # the floating text plane doubled GROCERIES as the domino tipped (11.6-11.7 s)
         lab.visible_shadow = False; lab.visible_glossy = False
@@ -518,7 +527,7 @@ house = bpy.data.objects.new('house', None); sc.collection.objects.link(house)
 house.location = (hx, CHAIN_Y + 0.27, TZ)
 HB_W, HB_D, HB_H = 0.15, 0.12, 0.10
 box('house_base', (HB_W + 0.05, HB_D + 0.06, 0.008), (0, 0, 0.004), mat('lawn', (0.20, 0.30, 0.14), rough=0.9)).parent = house
-box('house_body', (HB_W, HB_D, HB_H), (0, 0, 0.008 + HB_H / 2), M_HOUSE, bevel=0.002).parent = house
+box('house_body', (HB_W, HB_D, HB_H), (0, 0, 0.008 + HB_H / 2), M_HOUSE, bevel=0.004).parent = house   # v13: softer bevel
 rz = 0.008 + HB_H
 rmesh = bpy.data.meshes.new('roof')
 ov = 0.012
@@ -539,6 +548,34 @@ for wx_ in (-0.045, 0.045):
     box('win_bar', (0.003, 0.004, 0.03), (wx_, FY - 0.0005, 0.008 + 0.065), M_FRAME).parent = house
 box('house_door', (0.028, 0.003, 0.05), (0.0, FY, 0.008 + 0.025), M_ROOF).parent = house
 box('house_win_side', (0.003, 0.03, 0.03), (-HB_W / 2 - 0.0015, 0.0, 0.008 + 0.065), M_HOUSE_WIN).parent = house   # seen from the chain
+# v13 (Hub round 2, fix 6: "add window frames, roof texture and bevels so it matches the real props")
+M_TRIM = mat('house_trim', (0.93, 0.91, 0.86), rough=0.5)
+M_SHINGLE = mat('shingle', (0.36, 0.13, 0.06), rough=0.8)
+for wx_ in (-0.045, 0.045):          # a raised white frame and a sill round each front window
+    for dz_, sz_ in ((0.0165, (0.038, 0.004, 0.004)), (-0.0165, (0.038, 0.004, 0.004))):
+        box('win_frame', sz_, (wx_, FY - 0.001, 0.008 + 0.065 + dz_), M_TRIM, bevel=0.0008).parent = house
+    for dx_ in (-0.0175, 0.0175):
+        box('win_frame', (0.004, 0.004, 0.037), (wx_ + dx_, FY - 0.001, 0.008 + 0.065), M_TRIM, bevel=0.0008).parent = house
+    box('win_sill', (0.044, 0.008, 0.004), (wx_, FY - 0.003, 0.008 + 0.065 - 0.021), M_TRIM, bevel=0.0008).parent = house
+    box('win_bar_h', (0.03, 0.004, 0.003), (wx_, FY - 0.0005, 0.008 + 0.065), M_FRAME).parent = house
+for dx_, sz_ in ((-0.016, (0.004, 0.004, 0.054)), (0.016, (0.004, 0.004, 0.054))):
+    box('door_frame', sz_, (dx_, FY - 0.001, 0.008 + 0.027), M_TRIM, bevel=0.0008).parent = house
+box('door_frame', (0.036, 0.004, 0.004), (0.0, FY - 0.001, 0.008 + 0.052), M_TRIM, bevel=0.0008).parent = house
+cyl('door_knob', 0.0022, 0.004, (0.008, FY - 0.003, 0.008 + 0.024), M_FRAME, rot=(math.radians(90), 0, 0), verts=12).parent = house
+box('step', (0.04, 0.012, 0.006), (0.0, FY - 0.006, 0.008 + 0.003), M_TRIM, bevel=0.001).parent = house
+for sx_ in (-1, 1):                  # corner boards
+    for sy_ in (-1, 1):
+        box('corner', (0.004, 0.004, HB_H), (sx_ * (HB_W / 2 + 0.0005), sy_ * (HB_D / 2 + 0.0005), 0.008 + HB_H / 2), M_TRIM).parent = house
+_sl = math.atan2(0.065, HB_D / 2 + ov); _run = math.hypot(0.065, HB_D / 2 + ov)
+for side in (-1, 1):                 # shingle courses on both roof slopes (raised strips with a drip edge)
+    for k in range(6):
+        u = (k + 0.5) / 6.0
+        y_ = side * (HB_D / 2 + ov) * (1 - u); z_ = rz + 0.065 * u + 0.0022
+        box('shingle', (HB_W + 2 * ov + 0.002, _run / 6.0 * 0.92, 0.0025), (0, y_, z_), M_SHINGLE,
+            rot=(side * _sl, 0, 0)).parent = house
+box('ridge', (HB_W + 2 * ov + 0.004, 0.010, 0.006), (0, 0, rz + 0.066), M_SHINGLE, bevel=0.001).parent = house
+for side in (-1, 1):
+    box('fascia', (HB_W + 2 * ov + 0.004, 0.004, 0.006), (0, side * (HB_D / 2 + ov), rz - 0.001), M_TRIM).parent = house
 bpy.ops.object.light_add(type='POINT', location=(0, -HB_D / 2 - 0.03, 0.07))
 hl = bpy.context.object; hl.data.energy = 1.5; hl.data.color = (1.0, 0.7, 0.4); hl.data.shadow_soft_size = 0.02; hl.parent = house
 
@@ -667,9 +704,11 @@ SHOTS = {   # name -> (camera location, target location, lens)
     'row':     (Vector((x0 - 0.48, CHAIN_Y - 0.36, TZ + 0.22)), Vector((x0 + 0.10, CHAIN_Y, TZ + 0.11)), 40),
     'row_to':  (Vector((x0 + GAP * 1.43 - 0.48, CHAIN_Y - 0.36, TZ + 0.24)), None, 40),   # v10: shot ends at 8.06 (same drift speed)
     # v10: the stamp beat gets its own shot: high three-quarter view of dominoes 2-5, so all four stamped labels read
-    'stamp':   (Vector((x0 + GAP * 1.0 - 0.62, CHAIN_Y - 0.42, TZ + 0.95)), Vector((x0 + GAP * 2.9, CHAIN_Y, TZ - 0.05)), 46),   # v10b: labels above the caption band
+    # v13 (Hub round 2, fix 4): lower and longer lens, so every stamped label is >= 40 px cap height at 1080 wide
+    # (measured 40-41 px in a 66 mm test) and all four sit above the caption band; was (-0.62, -0.42, 0.95) -> 2.9, 46 mm
+    'stamp':   (Vector((x0 + GAP * 1.22 - 0.62, CHAIN_Y - 0.42, TZ + 0.92)), Vector((x0 + GAP * 3.32, CHAIN_Y + 0.02, TZ - 0.08)), 67),
     # v10c: the stamp shot trucks sideways instead of pushing in (a push-in carried GROCERIES under the captions)
-    'stamp_to': (Vector((x0 + GAP * 1.35 - 0.62, CHAIN_Y - 0.42, TZ + 0.95)), None, 46),
+    'stamp_to': (Vector((x0 + GAP * 1.32 - 0.62, CHAIN_Y - 0.42, TZ + 0.92)), None, 67),   # v13: a small sideways truck at the same height
     # v6: three-quarter view from behind and above, so the labels face the camera and tip up toward it as they fall
     'follow':  (Vector((x0 - 0.40, CHAIN_Y - 0.40, TZ + 0.42)), Vector((x0 + 0.02, CHAIN_Y, TZ + 0.10)), 50),
     'follow_to': (Vector((bx - 0.40, CHAIN_Y - 0.40, TZ + 0.42)), None, 50),
@@ -681,10 +720,13 @@ SHOTS = {   # name -> (camera location, target location, lens)
     # v11b (fresh-eyes v11, punch line): the camera follows the house to the table edge and arrives (then holds) as it
     # tips, framed so its fall off the edge happens in frame on "tomorrow"; a 4th item = arrival time (s)
     'house_to': (Vector((TX + TW / 2 + 0.06, CHAIN_Y - 0.42, TZ + 0.52)), Vector((TX + TW / 2 + 0.08, CHAIN_Y + 0.40, TZ - 0.38)), 28, 19.50),
+    # v13 (Hub round 2, fix 1): after the landing the camera drops in on the house on the floor (from 19.90, settled by
+    # 20.30, then holds): it fills a third of the frame or more, and the blurred table edge leaves the shot
+    'house_land': (Vector((TX + TW / 2 + 0.20, CHAIN_Y + 0.12, 0.62)), Vector((TX + TW / 2 + 0.13, CHAIN_Y + 0.69, 0.07)), 40, 19.90, 20.30),
 }
 if os.environ.get('IDH_STAMP_TEST'):   # framing tests: dx,dy,dz (camera from domino 1.0), target domino index, lens
     _v = [float(v) for v in os.environ['IDH_STAMP_TEST'].split(',')]
-    SHOTS['stamp'] = (Vector((x0 + GAP * 1.0 + _v[0], CHAIN_Y + _v[1], TZ + _v[2])), Vector((x0 + GAP * _v[3], CHAIN_Y, TZ + 0.11)), _v[4])
+    SHOTS['stamp'] = (Vector((x0 + GAP * 1.0 + _v[0], CHAIN_Y + _v[1], TZ + _v[2])), Vector((x0 + GAP * _v[3], CHAIN_Y + (_v[6] if len(_v) > 6 else 0.0), TZ + (_v[5] if len(_v) > 5 else 0.11))), _v[4])
 PUSH = 0.10   # each shot creeps 10% toward its subject (the series' slow push)
 
 
@@ -703,6 +745,10 @@ for name, ta, tb_ in EP['camera']:     # [shot, start s, end s]; a new shot is a
     end_lens = to[2] if to and len(to) > 3 else lens        # v11b: a travelling shot can also change lens
     if to and len(to) > 3:                                   # v11b: arrive at to[3], then hold
         key_cam(end_loc, end_tgt, end_lens, T(to[3]))
+    land = SHOTS.get(name + '_land')
+    if land:                                                 # v13: hold, then a second move onto the landed house
+        key_cam(end_loc, end_tgt, end_lens, T(land[3])); end_loc, end_tgt, end_lens = land[0], land[1], land[2]
+        key_cam(end_loc, end_tgt, end_lens, T(land[4]))
     key_cam(end_loc, end_tgt, end_lens, max(T(ta) + 1, T(tb_) - 1))
 # the wide shot gets a soft fill from the camera side and a little more exposure (v5 wide was dim, mean < 80/255)
 bpy.ops.object.light_add(type='AREA', location=(0.4, -1.6, 2.3))
@@ -720,6 +766,25 @@ for name, ta, tb_ in EP['camera']:
 for fc in fcurves(fl.data):
     for kp in fc.keyframe_points:
         kp.interpolation = 'CONSTANT'
+# v13 (Hub round 2, fix 1): a warm key on the floor where the house lands, only in the house shot, so the landed
+# house reads against the dark floor (it is the punch line)
+if 'house_land' in SHOTS:
+    _lt = SHOTS['house_land'][1]
+    bpy.ops.object.light_add(type='SPOT', location=(_lt.x - 0.10, _lt.y - 0.35, 0.95))
+    hk = bpy.context.object; hk.data.color = (1.0, 0.80, 0.58); hk.data.spot_size = math.radians(40); hk.data.spot_blend = 0.6
+    hk.data.shadow_soft_size = 0.12
+    hkt = bpy.data.objects.new('house_key_target', None); sc.collection.objects.link(hkt); hkt.location = _lt
+    _c = hk.constraints.new('TRACK_TO'); _c.target = hkt; _c.track_axis = 'TRACK_NEGATIVE_Z'; _c.up_axis = 'UP_Y'
+    hk.data.energy = 0.0; hk.data.keyframe_insert('energy', frame=1)
+    for name, ta, tb_ in EP['camera']:
+        if name == 'house':
+            hk.data.keyframe_insert('energy', frame=T(ta) - 1)
+            hk.data.energy = float(os.environ.get('IDH_HOUSE_KEY', '60')); hk.data.keyframe_insert('energy', frame=T(ta))
+            hk.data.keyframe_insert('energy', frame=T(tb_) - 1)
+            hk.data.energy = 0.0; hk.data.keyframe_insert('energy', frame=T(tb_))
+    for fc in fcurves(hk.data):
+        for kp in fc.keyframe_points:
+            kp.interpolation = 'CONSTANT'
 FSTOP = {'row': 4.5, 'follow': 4.0, 'house': 8.0, 'stamp': 8.0}   # deeper focus where several things must read at once
 for name, ta, tb_ in EP['camera']:
     cam.data.dof.aperture_fstop = FSTOP.get(name, 2.8); cam.data.dof.keyframe_insert('aperture_fstop', frame=T(ta))
