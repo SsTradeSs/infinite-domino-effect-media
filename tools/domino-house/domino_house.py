@@ -409,6 +409,8 @@ for i, label in enumerate(CHAIN):
             # Long words keep the width they had at 0.038 (edge to edge on the face), short words are not condensed
             lab['cx'] = min(1.0, 0.033 / size) if wl >= 4.5 else 1.0
             lab.scale = (lab['cx'], 1.0, 1.0)
+            if lab['cx'] < 1.0:   # v13e (fresh-eyes v13d): condensing thinned GROCERIES' stems (7 px vs 10-11); grow its outline back
+                lab.data.offset = float(os.environ.get('IDH_STAMP_BOLD', '0.0005'))
         # v10e (fresh-eyes, Dec 19): printed ink casts no shadow and shows no reflection in the glossy face;
         # the floating text plane doubled GROCERIES as the domino tipped (11.6-11.7 s)
         lab.visible_shadow = False; lab.visible_glossy = False
@@ -640,7 +642,7 @@ for ev in EP.get('story', []):
             for lab in LABELS[i]:
                 lab.data.materials.clear(); lab.data.materials.append(m)
                 key_scale(lab, 1, 0.0); key_scale(lab, T(t0), 0.0)
-                key_scale(lab, T(t0 + 0.07), 1.30); key_scale(lab, T(t0 + 0.17), 1.0)
+                key_scale(lab, T(t0 + 0.07), float(os.environ.get('IDH_STAMP_OVER', '1.10'))); key_scale(lab, T(t0 + 0.17), 1.0)   # v13e: 1.30 pushed labels past their face edges for 2-3 frames
             if ev.get('ink') == 'rust':
                 # v10e (fresh-eyes, Dec 19): the emission pulses read pale salmon. Now the ink lands deep rust (a little
                 # glow, no blow-out), settles to charcoal within 0.3 s, and there is one pulse per label, no second flash.

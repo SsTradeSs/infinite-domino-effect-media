@@ -113,7 +113,7 @@ def caption(img, t):
     if t >= END_CARD: return
     live = None
     for i, c in enumerate(chunks):
-        start = c[0][0] - 0.15 if i else 0.0   # v12: the first caption is up from frame 0, the rest lead the voice by 0.15 s
+        start = c[0][0] - 0.05 if i else 0.0   # v12: the first caption is up from frame 0; v13e: the rest lead by 0.05 s (fresh-eyes v13d measured 120-200 ms lead against the 150 ms bar)
         for cut_ in (BOOK_SHOT[0], TAIL[0]):
             if start < cut_ <= c[0][0]: start = cut_   # never lead across a cut
         stop = chunks[i + 1][0][0] - 0.05 if i + 1 < len(chunks) else c[-1][1] + 0.3
