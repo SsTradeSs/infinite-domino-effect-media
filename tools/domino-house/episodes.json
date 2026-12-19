@@ -1,0 +1,179 @@
+{
+  "pilot1": {
+    "title": "Open Immediately",
+    "chapter": "Intro / kitchen table",
+    "length": 31.0,
+    "say": "Every week I get a letter marked Open Immediately. Car payment. Insurance. I know I owe it. But nobody prints what it really costs. Every payment knocks into something else: groceries, a night out, savings, a first home. I call it the Infinite Domino Effect, when paying for today uses up tomorrow. I'm a finance student at Aurora University, and I wrote the book on it. The Infinite Domino Effect. The link is in my bio.",
+    "note": "Timed to Sam's cloned-voice take v2 of Dec 16 (re-voiced for a natural delivery; all 6 lines and the whole narration pass lineqc v2). Lines start at 0.4, 4.2, 9.75, 15.5, 20.9, 25.3 s. Each domino falls on its word in line 3 (Whisper word times): CAR PAYMENT on 'knocks' 10.45, GROCERIES 12.0, NIGHT OUT 12.65, SAVINGS 13.65, FIRST HOME 14.1.",
+    "beats": {
+      "letter_in": 0.0,
+      "chain_start": 10.45
+    },
+    "fall_dt": 0.76,
+    "story": [
+      {
+        "at": 0.0,
+        "do": "beat",
+        "what": "the video opens on the OPEN IMMEDIATELY envelope already on the table, readable from the first frame (v5: the slide-in was cut; it smeared when smoothed)",
+        "say": "Every week I get a letter marked Open Immediately."
+      },
+      {
+        "at": 4.25,
+        "do": "drop_in",
+        "domino": 0,
+        "say": "Car payment."
+      },
+      {
+        "at": 5.82,
+        "do": "drop_in",
+        "domino": 1,
+        "say": "Insurance."
+      },
+      {
+        "at": 6.6,
+        "do": "warn",
+        "dominoes": [
+          0,
+          1
+        ],
+        "say": "I know I owe it."
+      },
+      {
+        "at": 8.6,
+        "do": "stamp",
+        "dominoes": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "dt": 0.1,
+        "say": "But nobody prints what it really costs.",
+        "ink": "rust"
+      },
+      {
+        "at": 10.45,
+        "do": "beat",
+        "what": "the chain falls, each domino on its word, into the book",
+        "say": "Every payment knocks into something else: groceries, a night out, savings, a first home."
+      },
+      {
+        "at": 15.5,
+        "do": "beat",
+        "what": "wide: the whole fallen chain and the book under blue light, warm lamp vs cold window",
+        "say": "I call it the Infinite Domino Effect,"
+      },
+      {
+        "at": 18.58,
+        "do": "move_away",
+        "dx": 0.3,
+        "dur": 1.0,
+        "say": "when paying for today uses up tomorrow.",
+        "tip": 0.18,
+        "gone": 0.28,
+        "land": true,
+        "land_dx": 0.1,
+        "land_dy": 0.42
+      },
+      {
+        "at": 21.32,
+        "do": "notebook",
+        "dx": 0.26,
+        "dy": 0.0,
+        "say": "I'm a finance student at Aurora University,"
+      },
+      {
+        "at": 23.5,
+        "do": "book_glow",
+        "energy": 45,
+        "say": "and I wrote the book on it."
+      },
+      {
+        "at": 25.3,
+        "do": "beat",
+        "what": "the title on the cover, close",
+        "say": "The Infinite Domino Effect."
+      },
+      {
+        "at": 27.5,
+        "do": "beat",
+        "what": "compose: end card with the link-in-bio pointer",
+        "say": "The link is in my bio."
+      }
+    ],
+    "chain": [
+      "CAR PAYMENT",
+      "INSURANCE",
+      "GROCERIES",
+      "NIGHT OUT",
+      "SAVINGS",
+      "FIRST HOME"
+    ],
+    "camera": [
+      [
+        "letter",
+        0.0,
+        4.2
+      ],
+      [
+        "row",
+        4.2,
+        8.06
+      ],
+      [
+        "stamp",
+        8.06,
+        9.6
+      ],
+      [
+        "follow",
+        9.6,
+        15.4
+      ],
+      [
+        "wide",
+        15.4,
+        18.3
+      ],
+      [
+        "house",
+        18.3,
+        20.9
+      ],
+      [
+        "book",
+        20.9,
+        31.0
+      ]
+    ],
+    "stills": [
+      31,
+      151,
+      241,
+      331,
+      391,
+      451,
+      541,
+      691,
+      871
+    ],
+    "voice": {
+      "vo0": 0.4,
+      "vo1": 4.2,
+      "vo2": 9.75,
+      "vo3": 15.5,
+      "outro_a": 20.9,
+      "outro_b": 25.3
+    }
+  },
+  "pilot2": {
+    "title": "The Saturday Shift",
+    "chapter": "Ch 11",
+    "idea": 11,
+    "length": 0.0,
+    "say": "Replace with the voiced script, word for word (voice it FIRST with nat/cont.py, then time the story to it).",
+    "note": "Started from the book reel kit 2026-12-17.",
+    "beats": {},
+    "story": []
+  }
+}
