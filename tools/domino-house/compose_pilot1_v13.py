@@ -345,16 +345,21 @@ SNAP = 1.00
 _ALL_MS = [int(v) for v in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'times_pilot1.txt')).read().split(',') if v.strip()]
 _LETTER_MS = [int(v) for v in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'times_pilot1.txt')).read().split(',') if v.strip() and int(v) < 4190]
 def nb_hide(img, path):
-    """Blur the notebook (unspoken numbers) in the wide's source frames and in the tail still, before any crop or push."""
-    from PIL import ImageFilter, ImageDraw
-    bn = os.path.basename(path); box = None
-    if bn[:1] in 'fs' and bn[1:-4].isdigit() and 455 <= int(bn[1:-4]) <= 556:
-        box = (815, 845, 1020, 925)
-    if box is None:
+    """Erase the notebook's ink (unspoken $500/$70) in the wide's source frames, before any crop or push.
+    v13d (fresh-eyes v13c nit): a blur box read as a glowing patch; now the page is cleaned to blank paper:
+    find the paper (bright pixels, ink holes closed), then fill it with a max-filtered copy, so no box shows."""
+    from PIL import ImageFilter
+    bn = os.path.basename(path)
+    if not (bn[:1] in 'fs' and bn[1:-4].isdigit() and 463 <= int(bn[1:-4]) <= 550):
         return img
-    blur = img.filter(ImageFilter.GaussianBlur(9))
-    m = Image.new('L', img.size, 0); ImageDraw.Draw(m).rounded_rectangle(box, radius=18, fill=255)
-    return Image.composite(blur, img, m.filter(ImageFilter.GaussianBlur(6)))
+    box = (815, 845, 1020, 925)
+    reg = img.crop(box); L = reg.convert('L')
+    h = sorted(L.tobytes()); thr = int(h[int(len(h) * 0.98)] * 0.70)
+    paper = L.point(lambda v: 255 if v > thr else 0)
+    paper = paper.filter(ImageFilter.MaxFilter(15)).filter(ImageFilter.MinFilter(15)).filter(ImageFilter.MinFilter(5))
+    clean = reg.filter(ImageFilter.MaxFilter(7)).filter(ImageFilter.GaussianBlur(1.5))
+    out = Image.composite(clean, reg, paper.filter(ImageFilter.GaussianBlur(1.5)))
+    img = img.copy(); img.paste(out, box[:2]); return img
 
 
 ROW_PUNCH = (5.26, 6.515, 420, 960)   # v13b: start, end (the cut to the stamp shot), centre x, y
