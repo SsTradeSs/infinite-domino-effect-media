@@ -399,13 +399,16 @@ for i, label in enumerate(CHAIN):
     size = min(0.030, min(DW * 0.88 / (0.66 * len(w)) for w in words))   # as big as fits the face, same size per domino
     stamped = i in STAMPED
     if stamped:   # v13 (Hub round 2, fix 4): the four stamped labels share one cap height (0.036 = the biggest that fits
-        size = 0.036   # two lines) and a long word is condensed to fit the face, so GROCERIES reads with the same weight
+        size = float(os.environ.get('IDH_STAMP_SIZE', '0.044'))   # v13c: 0.036 -> 0.044 (with the 64 mm stamp lens = +17 %, caps about 46 px) (fresh-eyes measured 38-41 px cap)  # two lines) and a long word is condensed to fit the face, so GROCERIES reads with the same weight
     for k, w in enumerate(words):
         z = DH * (0.81 if k == 0 else 0.63) if len(words) > 1 else DH * 0.72
         lab = text(w, (FACE, 0, z), size, M_INK, rot=ROT_FACE, font=FONT_STAMP if stamped else FONT_SANS, parent=piv)
         if stamped:
             wl = INTER_W.get(w, 0.62 * len(w))           # word width in ems (Inter ExtraBold, measured)
-            lab.scale = (min(1.0, DW * 0.90 / (size * wl)), 1.0, 1.0)
+            # v13c: the stamp keys used to overwrite this, so a long word ran at full width; the keys now keep 'cx'.
+            # Long words keep the width they had at 0.038 (edge to edge on the face), short words are not condensed
+            lab['cx'] = min(1.0, 0.038 / size) if wl >= 4.5 else 1.0
+            lab.scale = (lab['cx'], 1.0, 1.0)
         # v10e (fresh-eyes, Dec 19): printed ink casts no shadow and shows no reflection in the glossy face;
         # the floating text plane doubled GROCERIES as the domino tipped (11.6-11.7 s)
         lab.visible_shadow = False; lab.visible_glossy = False
@@ -586,7 +589,8 @@ AMBER = (1.0, 0.55, 0.08)    # warning (WORLD.md palette)
 
 
 def key_scale(ob, f, v):
-    ob.scale = (v, v, v); ob.keyframe_insert('scale', frame=f)
+    cx = ob.get('cx', 1.0) if hasattr(ob, 'get') else 1.0
+    ob.scale = (v * cx, v, v); ob.keyframe_insert('scale', frame=f)
 
 
 def notebook_prop():
@@ -708,9 +712,9 @@ SHOTS = {   # name -> (camera location, target location, lens)
     # v10: the stamp beat gets its own shot: high three-quarter view of dominoes 2-5, so all four stamped labels read
     # v13 (Hub round 2, fix 4): lower and longer lens, so every stamped label is >= 40 px cap height at 1080 wide
     # (measured 40-41 px in a 66 mm test) and all four sit above the caption band; was (-0.62, -0.42, 0.95) -> 2.9, 46 mm
-    'stamp':   (Vector((x0 + GAP * 1.22 - 0.62, CHAIN_Y - 0.42, TZ + 0.92)), Vector((x0 + GAP * 3.32, CHAIN_Y + 0.02, TZ - 0.08)), 67),
+    'stamp':   (Vector((x0 + GAP * 1.22 - 0.62, CHAIN_Y - 0.42, TZ + 0.92)), Vector((x0 + GAP * 3.32, CHAIN_Y + 0.02, TZ - 0.08)), float(os.environ.get('IDH_STAMP_LENS', '64'))),   # v13c: 67 -> 64 mm, room for bigger labels
     # v10c: the stamp shot trucks sideways instead of pushing in (a push-in carried GROCERIES under the captions)
-    'stamp_to': (Vector((x0 + GAP * 1.32 - 0.62, CHAIN_Y - 0.42, TZ + 0.92)), None, 67),   # v13: a small sideways truck at the same height
+    'stamp_to': (Vector((x0 + GAP * 1.32 - 0.62, CHAIN_Y - 0.42, TZ + 0.92)), None, float(os.environ.get('IDH_STAMP_LENS', '64'))),   # v13: a small sideways truck at the same height
     # v6: three-quarter view from behind and above, so the labels face the camera and tip up toward it as they fall
     'follow':  (Vector((x0 - 0.40, CHAIN_Y - 0.40, TZ + 0.42)), Vector((x0 + 0.02, CHAIN_Y, TZ + 0.10)), 50),
     'follow_to': (Vector((bx - 0.40, CHAIN_Y - 0.40, TZ + 0.42)), None, 50),
