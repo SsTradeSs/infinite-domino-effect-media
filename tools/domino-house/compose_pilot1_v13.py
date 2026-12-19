@@ -44,7 +44,7 @@ FR = os.environ.get('P1F', '/home/user/p1v6')   # v6 frames: FR/full (every rend
 SRC = FR + '/src30'     # 30 fps smoothed source frames, s00001.jpg = old t 0
 FULL = FR + '/full'
 EXACT = FR + '/exact'   # v10: oNNNNNN.jpg = the scene rendered at exactly NNNNNN ms (one per video frame in EXACT_WIN)
-EXACT_WINS = [(1.0, 15.40), (18.30, 20.90)]   # old time: opening to the cut to the wide, and the house shot (no repeated frames)     # frames rendered at EVERY frame (fNNNN.jpg = old t (N-1)/30); used unblended
+EXACT_WINS = [(1.2, 15.40), (18.30, 20.90)]   # old time: opening to the cut to the wide, and the house shot (no repeated frames)     # frames rendered at EVERY frame (fNNNN.jpg = old t (N-1)/30); used unblended
 LETTER_END = 2.80      # old time: the first ~1.75 s of the video use only frames rendered at every frame
 WIDE = (15.40, 18.30)  # old time of the wide shot: brightened and pushed in
 END_CARD = 26.75   # v7: after "bio" is spoken (ends 26.68)
@@ -57,7 +57,7 @@ SCRIPT = ("Every week I get a letter marked Open Immediately. Car payment. Insur
 END = 29.4                     # v7: 0.8 s longer so the end card holds 2.65 s
 
 # (old scene time the frames were rendered for, new time on the narration) - every story beat on its word
-ANCH = [(1.2, 0.0),                                  # open on the settled, readable envelope (no slide-in)
+ANCH = [(1.2, 0.0),                                  # the curve keeps v13's start (rendered times depend on it); v13b overrides 0-3.36 s in the frame loop
         (4.20, 3.36), (4.25, 3.41), (4.55, 3.71),    # cut to row; CAR PAYMENT set down on "Car"
         (5.82, 4.34), (6.12, 4.64),                  # INSURANCE on "Insurance"
         (6.60, 5.26), (6.95, 5.61),                  # amber warning on "I know I owe it"
@@ -68,7 +68,7 @@ ANCH = [(1.2, 0.0),                                  # open on the settled, read
         (14.525, 14.22),                             # v10: the book starts to tip 0.1 s after the last hit, on "home"
         (15.275, 14.95),                             # v10: ... and lies flat before "I" (0.75 s fall, about 1x)
         (15.40, 15.05),                              # cut to wide on "I call it"
-        (18.30, 17.00), (18.58, 17.26), (18.80, 17.665), (19.20, 18.4), (19.60, 19.136), (19.86, 19.61), (20.40, 20.15),  # house shot; v13: lands on 'tomorrow' (19.61), then the camera drops in on it, held to 20.15 (Hub round 2, fix 1)
+        (18.30, 17.00), (18.58, 17.26), (18.80, 17.665), (19.20, 18.4), (19.60, 19.136), (19.86, 19.61), (20.30, 19.82), (20.40, 20.15),  # house shot; v13: lands on 'tomorrow' (19.61), then the camera drops in on it, held to 20.15 (Hub round 2, fix 1)
         (20.90, 20.16),                              # v13: cut to the book 0.3 s into "I'm a finance student"
         (21.32, 20.50), (21.82, 21.00),              # notebook slides in
         (23.50, 22.45), (24.10, 23.05),              # book glow on "and I wrote the book"
@@ -181,10 +181,11 @@ def nb_tag(img, t):
 # Every effect on the direction card's effect list has its own sound; all are synthesized here (no licence needed).
 SFX = [  # (video time s, kind, gain, what it marks)
     (0.05, 'paper', 0.30, 'envelope push-in'),
-    (0.88, 'snap', 0.30, 'v13: the camera snaps in on the envelope (Hub round 2, fix 3)'),
+    (0.30, 'setdown', 0.22, 'v13b: the envelope lands on the table (the visible event before 1.5 s, Hub round 2 fix 3)'),
     (3.41, 'setdown', 0.50, 'CAR PAYMENT set down on "Car"'),
     (4.34, 'setdown', 0.50, 'INSURANCE set down on "Insurance"'),
     (5.26, 'swell', 0.22, 'v13: music only (a warm swell under "I know I owe it"); the amber glow left the effect list'),
+    (5.26, 'paper', 0.18, 'v13b: punch-in cut onto the two bills on "I know I owe it"'),
     (7.06, 'stamp', 0.45, 'GROCERIES stamped on "prints"'),
     (7.16, 'stamp', 0.40, 'NIGHT OUT stamped'),
     (7.26, 'stamp', 0.40, 'SAVINGS stamped'),
@@ -318,6 +319,9 @@ def source(o):
         ex = f'{EXACT}/o{exact_ms(o):06d}.jpg'
         if os.path.exists(ex):
             return ex, 'exact'
+        near = min(_ALL_MS, key=lambda m: abs(m - o * 1000))   # v13b: the punch-line hold re-times the house shot; take the
+        if abs(near - o * 1000) <= 25:                          # nearest rendered frame (within 25 ms, under a frame)
+            return f'{EXACT}/o{near:06d}.jpg', 'exact'
         if not os.environ.get('PREVIEW'):
             raise SystemExit(f'missing exact-time frame {ex}: render it first (python compose_pilot1_v10.py --times)')
     x = min(932.0, max(0.0, o * FPS)); idx = int(round(x)); f = idx + 1
@@ -338,6 +342,9 @@ def source(o):
 
 
 SNAP = 1.00
+_ALL_MS = [int(v) for v in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'times_pilot1.txt')).read().split(',') if v.strip()]
+_LETTER_MS = [int(v) for v in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'times_pilot1.txt')).read().split(',') if v.strip() and int(v) < 4190]
+ROW_PUNCH = (5.26, 6.515, 420, 960)   # v13b: start, end (the cut to the stamp shot), centre x, y
 LAND_PUSH = (0.0, 0.0)   # v13: dropped (the scene camera now drops in on the landed house)
 JOLT = (19.61, 19.85)   # v12: the house lands on the floor in frame at old 19.86 = video 19.61   # v11 (fresh-eyes v10 nit 1): the jolt lands as the house vanishes over the edge, not on an empty table   # v10: video time of the impact (the boom at 19.55) up to the cut to the book
 CUTS = [4.20, 8.06, 9.60, 15.40, 18.30, 20.90]          # old times of the hard cuts: never fade across one
@@ -415,6 +422,10 @@ if __name__ == '__main__':
     for k in range(nframes):
         t = k / FPS
         o = float(old_of_new(t))
+        if t < 3.36:                         # v13b (fresh-eyes v13 hook): open as the envelope slides in and lands (old 1.13 = new 0.33),
+            o = 0.80 + t * (4.18 - 0.80) / 3.36   # every frame rendered; after old 1.2 take the nearest exact-time frame (slow creep)
+            if o >= 1.2:
+                o = min(_LETTER_MS, key=lambda m: abs(m / 1000 - o)) / 1000
         if TAIL[0] <= t < TAIL[1]:           # v13 (fix 2): the tail plays the wide's frames (fallen chain into the book) at 1x
             o = TAIL_OLD + (t - TAIL[0])
         path, kind = source(o)
@@ -433,20 +444,22 @@ if __name__ == '__main__':
         if int(WIDE[0] * FPS + 0.5) + 1 <= fno < int(WIDE[1] * FPS + 0.5) + 1:   # by the frame's own shot, not the remapped time
             kind += '+wide'                  # v6: no grade/push-in needed
             # v13 (Hub round 2, fix 5): 7 % tighter, framed low, so the ceiling lamp is fully out of the wide
-            z, cy = 1.07, 1150; w_, h_ = 1080 / z, 1920 / z
+            z, cy = 1.12, 1220; w_, h_ = 1080 / z, 1920 / z   # v13b: 12 %, the lamp rim was still in at 15.07-15.40 s
             img = img.resize((1080, 1920), Image.LANCZOS, box=(540 - w_ / 2, cy - cy / z, 540 + w_ / 2, cy - cy / z + h_))
         if TAIL[0] <= t < TAIL[1]:           # the tail: a slow push toward the book
             u = (t - TAIL[0]) / (TAIL[1] - TAIL[0]); z = 1.0 + 0.28 * (1 - (1 - u) ** 1.6); cx, cy = 583, 893
             w_, h_ = 1080 / z, 1920 / z; l_ = min(max(cx - cx / z, 0), 1080 - w_); t_ = min(max(cy - cy / z, 0), 1920 - h_)
             img = img.resize((1080, 1920), Image.LANCZOS, box=(l_, t_, l_ + w_, t_ + h_)); kind += '+tail'
-        if t < 3.36:                         # v8: a clear push-in on the envelope, so the hook is not a still
-            if t < SNAP:                     # v13 (Hub round 2, fix 3): a visible event before 1.5 s: at 1.0 s the camera
-                z = 1 + 0.04 * t / SNAP      # snaps in on OPEN IMMEDIATELY (a hard 1.04 -> 1.20 punch-in), then keeps pushing
-            else:
-                u = (t - SNAP) / (3.36 - SNAP); z = 1.20 + 0.03 * (1 - (1 - u) ** 1.6)   # OPEN IMMEDIATELY stays whole
-            w_, h_ = 1080 / z, 1920 / z
-            cy = 960 + 60 * (z - 1) if t < SNAP else 1000   # the snap centres a little lower, on the stamped words
-            img = img.resize((1080, 1920), Image.LANCZOS, box=(540 - w_ / 2, cy - h_ / 2, 540 + w_ / 2, cy + h_ / 2))
+        if t < 3.36:                         # v13b: the envelope slides in and lands (0-0.33 s, real frames), then a slow push
+            z = 1.0 + 0.04 * (1 - (1 - max(0.0, t - 0.33) / 3.03) ** 1.6) if t > 0.33 else 1.0
+            w_, h_ = 1080 / z, 1920 / z; cx, cy = 560, 1000   # centred on OPEN IMMEDIATELY, which stays whole
+            l_ = min(max(cx - w_ / 2, 0), 1080 - w_); t_ = min(max(cy - h_ / 2, 0), 1920 - h_)
+            img = img.resize((1080, 1920), Image.LANCZOS, box=(l_, t_, l_ + w_, t_ + h_))
+        elif ROW_PUNCH[0] <= t < ROW_PUNCH[1]:   # v13b (fresh-eyes v13 nit 3): a hard punch-in cut onto the two bills on "I know I owe it"
+            u = (t - ROW_PUNCH[0]) / (ROW_PUNCH[1] - ROW_PUNCH[0]); z = 1.22 + 0.04 * u
+            w_, h_ = 1080 / z, 1920 / z; cx, cy = ROW_PUNCH[2], ROW_PUNCH[3]
+            l_ = min(max(cx - w_ / 2, 0), 1080 - w_); t_ = min(max(cy - h_ / 2, 0), 1920 - h_)
+            img = img.resize((1080, 1920), Image.LANCZOS, box=(l_, t_, l_ + w_, t_ + h_)); kind += '+rowpunch'
         elif t >= END_CARD:                  # v9: a hard cut into the end card (a tighter frame on the title, still pushing in),
             u = (t - END_CARD) / (END - END_CARD); z = 1.18 + 0.06 * u   # so it reads as its own short shot (reel_check: end card < 4 s, moving)
             cy = 500; w_, h_ = 1080 / z, 1920 / z   # zoom about y 500: the title moves down, clear of the plate
