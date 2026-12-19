@@ -621,10 +621,18 @@ for ev in EP.get('story', []):
         house.keyframe_insert('location', frame=T(t)); house.keyframe_insert('rotation_euler', frame=T(t))
         house.location.x = edge_x; house.keyframe_insert('location', frame=T(t + dur))
         house.keyframe_insert('rotation_euler', frame=T(t + dur))
+        # v11b: it tips over the edge and drops out of frame fast (gravity), so the drop reads as the punch-line impact
+        tip, gone = ev.get('tip', 0.30), ev.get('gone', 0.55)
         house.rotation_euler = (0, math.radians(75), 0); house.location.x = edge_x + 0.10; house.location.z = TZ - 0.12
-        house.keyframe_insert('rotation_euler', frame=T(t + dur + 0.30)); house.keyframe_insert('location', frame=T(t + dur + 0.30))
-        house.rotation_euler = (0, math.radians(110), 0); house.location.x = edge_x + 0.16; house.location.z = TZ - 0.80
-        house.keyframe_insert('rotation_euler', frame=T(t + dur + 0.55)); house.keyframe_insert('location', frame=T(t + dur + 0.55))
+        house.keyframe_insert('rotation_euler', frame=T(t + dur + tip)); house.keyframe_insert('location', frame=T(t + dur + tip))
+        if ev.get('land'):    # v11b: it lands on its side on the floor in frame (a small bounce) and stays there
+            for dt_, rot, z in ((gone, 90, 0.105), (gone + 0.08, 97, 0.125), (gone + 0.16, 90, 0.105)):
+                house.rotation_euler = (0, math.radians(rot), 0); house.location.z = z
+                house.location.x = edge_x + ev.get('land_dx', 0.16); house.location.y = CHAIN_Y + 0.27 + ev.get('land_dy', 0.0)
+                house.keyframe_insert('rotation_euler', frame=T(t + dur + dt_)); house.keyframe_insert('location', frame=T(t + dur + dt_))
+        else:
+            house.rotation_euler = (0, math.radians(110), 0); house.location.x = edge_x + 0.16; house.location.z = TZ - 0.80
+            house.keyframe_insert('rotation_euler', frame=T(t + dur + gone)); house.keyframe_insert('location', frame=T(t + dur + gone))
         e = M_HOUSE_WIN.node_tree.nodes['Principled BSDF'].inputs['Emission Strength']
         for frac, v in ((0.15, 28.0), (0.40, 9.0), (0.60, 3.0), (0.80, 0.8), (0.95, 0.0)):
             e.default_value = v; e.keyframe_insert('default_value', frame=T(t + dur * frac))
@@ -670,7 +678,9 @@ SHOTS = {   # name -> (camera location, target location, lens)
     'book':    (Vector((BOOK_FLAT.x - 0.36, CHAIN_Y, TZ + 0.62)), BOOK_FLAT, 50),
     # v6: from the front, the book in the foreground; the model house slides across the frame and its lights go out
     'house':   (Vector((hx + 0.08, CHAIN_Y - 0.30, TZ + 0.23)), Vector((hx + 0.08, CHAIN_Y + 0.27, TZ + 0.05)), 22),
-    'house_to': (Vector((hx + 0.44, CHAIN_Y - 0.30, TZ + 0.24)), None, 22),
+    # v11b (fresh-eyes v11, punch line): the camera follows the house to the table edge and arrives (then holds) as it
+    # tips, framed so its fall off the edge happens in frame on "tomorrow"; a 4th item = arrival time (s)
+    'house_to': (Vector((TX + TW / 2 + 0.06, CHAIN_Y - 0.42, TZ + 0.52)), Vector((TX + TW / 2 + 0.08, CHAIN_Y + 0.40, TZ - 0.38)), 28, 19.50),
 }
 if os.environ.get('IDH_STAMP_TEST'):   # framing tests: dx,dy,dz (camera from domino 1.0), target domino index, lens
     _v = [float(v) for v in os.environ['IDH_STAMP_TEST'].split(',')]
@@ -688,9 +698,12 @@ for name, ta, tb_ in EP['camera']:     # [shot, start s, end s]; a new shot is a
     loc, tgt, lens = SHOTS[name]
     to = SHOTS.get(name + '_to')
     end_loc = to[0] if to else loc.lerp(tgt, PUSH)
-    end_tgt = tgt + (end_loc - loc) if to else tgt          # a travelling shot keeps its angle
+    end_tgt = (to[1] if to[1] is not None else tgt + (end_loc - loc)) if to else tgt   # a travelling shot keeps its angle
     key_cam(loc, tgt, lens, T(ta))
-    key_cam(end_loc, end_tgt, lens, max(T(ta) + 1, T(tb_) - 1))
+    end_lens = to[2] if to and len(to) > 3 else lens        # v11b: a travelling shot can also change lens
+    if to and len(to) > 3:                                   # v11b: arrive at to[3], then hold
+        key_cam(end_loc, end_tgt, end_lens, T(to[3]))
+    key_cam(end_loc, end_tgt, end_lens, max(T(ta) + 1, T(tb_) - 1))
 # the wide shot gets a soft fill from the camera side and a little more exposure (v5 wide was dim, mean < 80/255)
 bpy.ops.object.light_add(type='AREA', location=(0.4, -1.6, 2.3))
 fl = bpy.context.object; fl.data.size = 2.0; fl.data.color = (1.0, 0.86, 0.70); fl.visible_camera = False

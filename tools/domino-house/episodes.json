@@ -68,7 +68,12 @@
         "do": "move_away",
         "dx": 0.3,
         "dur": 1.0,
-        "say": "when paying for today uses up tomorrow."
+        "say": "when paying for today uses up tomorrow.",
+        "tip": 0.18,
+        "gone": 0.28,
+        "land": true,
+        "land_dx": 0.1,
+        "land_dy": 0.42
       },
       {
         "at": 21.32,
