@@ -114,6 +114,7 @@ def caption(img, t):
     live = None
     for i, c in enumerate(chunks):
         start = c[0][0] - 0.15 if i else 0.0   # v12: the first caption is up from frame 0, the rest lead the voice by 0.15 s
+        if start < BOOK_SHOT[0] <= c[0][0]: start = BOOK_SHOT[0]   # never lead across the cut to the book
         stop = chunks[i + 1][0][0] - 0.05 if i + 1 < len(chunks) else c[-1][1] + 0.3
         stop = min(stop, c[-1][1] + 0.6)
         if start <= t < stop: live = c
@@ -147,14 +148,16 @@ def endcard(img, t):
     if t < t0: return
     a = min(1.0, (t - t0) / 0.25)
     ov = Image.new('RGBA', img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
-    d.rounded_rectangle((90, 272, 990, 580), 36, fill=(20, 16, 14, int(240 * a)))   # v12: taller, the AI-voice line moves inside it   # v7: compact, clear of the cover title; v9: more opaque (the zoomed cover is brighter behind it)
+    d.rounded_rectangle((90, 272, 990, 520), 36, fill=(20, 16, 14, int(240 * a)))   # v7: compact, clear of the cover title   # v7: compact, clear of the cover title; v9: more opaque (the zoomed cover is brighter behind it)
     d.text((540, 304), 'OUT NOW', font=F_MID, fill=(232, 160, 90, int(255 * a)), anchor='mm')
     d.text((540, 370), 'Link in bio', font=F_BIG, fill=(255, 255, 255, int(255 * a)), anchor='mm')
     d.text((540, 432), 'Paperback · Hardcover · Kindle', font=F_SM, fill=(225, 220, 210, int(255 * a)), anchor='mm')
     d.line((200, 460, 880, 460), fill=(225, 220, 210, int(80 * a)), width=2)
     d.text((540, 490), 'Education, not financial advice', font=F_SM, fill=(225, 220, 210, int(255 * a)), anchor='mm')
     ai = "Narrated with an AI clone of the author's voice"   # disclosure travels with the file, not only the caption
-    d.text((540, 546), ai, font=F_SM, fill=(240, 235, 225, int(255 * a)), anchor='mm')   # v12: stays at the top, inside the plate
+    w = d.textlength(ai, font=F_SM)   # the kit's AI-voice plate position (plates.AI_Y 1282-1338)
+    d.rounded_rectangle((540 - w / 2 - 28, 1272, 540 + w / 2 + 28, 1344), 36, fill=(20, 16, 14, int(215 * a)))
+    d.text((540, 1308), ai, font=F_SM, fill=(240, 235, 225, int(255 * a)), anchor='mm')
     img.alpha_composite(ov)
 
 # ---------------------------------------------------------------- label for the notebook math (facts file: Ch. 3)
@@ -417,7 +420,7 @@ if __name__ == '__main__':
             img = img.resize((1080, 1920), Image.LANCZOS, box=((1080 - w_) / 2, (1920 - h_) / 2 + 60 * (z - 1), (1080 + w_) / 2, (1920 + h_) / 2 + 60 * (z - 1)))
         elif t >= END_CARD:                  # v9: a hard cut into the end card (a tighter frame on the title, still pushing in),
             u = (t - END_CARD) / (END - END_CARD); z = 1.18 + 0.06 * u   # so it reads as its own short shot (reel_check: end card < 4 s, moving)
-            cy = 360; w_, h_ = 1080 / z, 1920 / z   # v12: zoom about y 360 (taller plate); was y 500: the title moves down, clear of the plate
+            cy = 500; w_, h_ = 1080 / z, 1920 / z   # zoom about y 500: the title moves down, clear of the plate
             img = img.resize((1080, 1920), Image.LANCZOS, box=(540 - w_ / 2, cy - cy / z, 540 + w_ / 2, cy - cy / z + h_))
             from PIL import ImageEnhance; img = ImageEnhance.Brightness(img).enhance(0.58)   # the end card is its own shot: the cover dimmed under the plate (a clear cut)
         elif BOOK_SHOT[0] <= t < BOOK_SHOT[1]:   # v11 (fresh-eyes v10 nit 2): the cover close-up was 6.9 s nearly still
