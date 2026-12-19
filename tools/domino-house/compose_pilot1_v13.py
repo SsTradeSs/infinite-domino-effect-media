@@ -450,6 +450,9 @@ if __name__ == '__main__':
             u = (t - TAIL[0]) / (TAIL[1] - TAIL[0]); z = 1.0 + 0.28 * (1 - (1 - u) ** 1.6); cx, cy = 583, 893
             w_, h_ = 1080 / z, 1920 / z; l_ = min(max(cx - cx / z, 0), 1080 - w_); t_ = min(max(cy - cy / z, 0), 1920 - h_)
             img = img.resize((1080, 1920), Image.LANCZOS, box=(l_, t_, l_ + w_, t_ + h_)); kind += '+tail'
+        if 19.61 <= t < JUMP:                # v13b: lift the landed house (the hold read dark, 88/255): eases up over the drop-in
+            from PIL import ImageEnhance
+            img = ImageEnhance.Brightness(img).enhance(1.0 + 0.30 * min(1.0, (t - 19.61) / 0.21)); kind += '+lift'
         if t < 3.36:                         # v13b: the envelope slides in and lands (0-0.33 s, real frames), then a slow push
             z = 1.0 + 0.04 * (1 - (1 - max(0.0, t - 0.33) / 3.03) ** 1.6) if t > 0.33 else 1.0
             w_, h_ = 1080 / z, 1920 / z; cx, cy = 560, 1000   # centred on OPEN IMMEDIATELY, which stays whole
