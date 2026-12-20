@@ -8,8 +8,8 @@ made unreadable again (Hub send-back on pilot 1, Dec 17: disclaimer hard to read
     Paperback · Hardcover · Kindle       (formats, re-check on Amazon on post day)
     ─────────
     Education, not financial advice      (RULEBOOK 4, money content)
-  + a second small plate lower down:
-    Narrated with an AI clone of the author's voice   (the disclosure travels with the file)
+  No AI-voice line on screen (Sam, Dec 20: "none of the videos should display that at all"). The AI-voice
+  disclosure goes in the post copy and the platforms' AI labels instead (kit check-video fails a video that shows it).
 
 Use in a compose script:
     from plates import end_plate, example_tag
@@ -28,14 +28,14 @@ FONT = os.path.join(HERE, '..', '..', 'tools', 'domino-noir', 'assets', 'fonts')
 W, H = 1080, 1920
 SAFE = (270, 1370)
 PLATE_BOX = (90, 272, 990, 556)          # main dark plate
-AI_Y = (1282, 1338)                      # AI-voice plate (centre x 540, width fits the text)
+AI_Y = (1282, 1338)                      # where an AI-voice plate would sit: check-video fails if one shows (Sam, Dec 20)
 INK = (20, 16, 14)                       # plate colour (near-black, warm)
 PAPER = (225, 220, 210)                  # off-white text (the cover's paper)
 RUST = (232, 160, 90)                    # the cover's rust accent, only for OUT NOW
 
 LINES = dict(top='OUT NOW', cta='Link in bio', formats='Paperback · Hardcover · Kindle',
              disclaimer='Education, not financial advice',
-             ai="Narrated with an AI clone of the author's voice")
+             ai=None)   # Sam, Dec 20: never on screen; pass lines={'ai': ...} only if Sam asks for it back
 
 
 def _f(name, size):
@@ -62,9 +62,10 @@ def end_plate(img, t, t0, fade=0.25, lines=None):
     d.text((cx, y0 + 185), L['formats'], font=F_SM, fill=PAPER + (int(255 * a),), anchor='mm')
     d.line((200, y0 + 217, 880, y0 + 217), fill=PAPER + (int(80 * a),), width=2)
     d.text((cx, y0 + 250), L['disclaimer'], font=F_SM, fill=PAPER + (int(255 * a),), anchor='mm')
-    w = d.textlength(L['ai'], font=F_TAG)
-    d.rounded_rectangle((cx - w / 2 - 24, AI_Y[0], cx + w / 2 + 24, AI_Y[1]), 28, fill=INK + (int(200 * a),))
-    d.text((cx, sum(AI_Y) // 2), L['ai'], font=F_TAG, fill=PAPER + (int(255 * a),), anchor='mm')
+    if L.get('ai'):
+        w = d.textlength(L['ai'], font=F_TAG)
+        d.rounded_rectangle((cx - w / 2 - 24, AI_Y[0], cx + w / 2 + 24, AI_Y[1]), 28, fill=INK + (int(200 * a),))
+        d.text((cx, sum(AI_Y) // 2), L['ai'], font=F_TAG, fill=PAPER + (int(255 * a),), anchor='mm')
     img.alpha_composite(ov)
     return img
 

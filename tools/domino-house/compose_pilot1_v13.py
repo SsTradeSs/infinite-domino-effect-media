@@ -156,10 +156,7 @@ def endcard(img, t):
     d.text((540, 432), 'Paperback · Hardcover · Kindle', font=F_SM, fill=(225, 220, 210, int(255 * a)), anchor='mm')
     d.line((200, 460, 880, 460), fill=(225, 220, 210, int(80 * a)), width=2)
     d.text((540, 490), 'Education, not financial advice', font=F_SM, fill=(225, 220, 210, int(255 * a)), anchor='mm')
-    ai = "Narrated with an AI clone of the author's voice"   # disclosure travels with the file, not only the caption
-    w = d.textlength(ai, font=F_SM)   # the kit's AI-voice plate position (plates.AI_Y 1282-1338)
-    d.rounded_rectangle((540 - w / 2 - 28, 1272, 540 + w / 2 + 28, 1344), 36, fill=(20, 16, 14, 215))   # v13: no fade, it is already there
-    d.text((540, 1308), ai, font=F_SM, fill=(240, 235, 225, 255), anchor='mm')
+    # v13f (Sam, Dec 20): no AI-voice line on screen in any IDE video; the disclosure lives in the post copy and the platforms' AI labels
     img.alpha_composite(ov)
 
 # ---------------------------------------------------------------- label for the notebook math (facts file: Ch. 3)
@@ -184,7 +181,7 @@ SFX = [  # (video time s, kind, gain, what it marks)
     (0.30, 'setdown', 0.22, 'v13b: the envelope lands on the table (the visible event before 1.5 s, Hub round 2 fix 3)'),
     (3.41, 'setdown', 0.50, 'CAR PAYMENT set down on "Car"'),
     (4.34, 'setdown', 0.50, 'INSURANCE set down on "Insurance"'),
-    (5.26, 'swell', 0.22, 'v13: music only (a warm swell under "I know I owe it"); the amber glow left the effect list'),
+    (5.26, 'swell', 0.187, 'v13: music only (a warm swell under "I know I owe it"); the amber glow left the effect list'),
     (5.26, 'paper', 0.18, 'v13b: punch-in cut onto the two bills on "I know I owe it"'),
     (7.06, 'stamp', 0.45, 'GROCERIES stamped on "prints"'),
     (7.16, 'stamp', 0.40, 'NIGHT OUT stamped'),
@@ -265,7 +262,7 @@ def taps(path):
     return [round(new_of_old(h), 2) for h in hits]
 
 # ---------------------------------------------------------------- v8: a quiet pad under everything (own synth, no licence)
-PAD_LUFS = -35.5        # in the mix (voice about -24 there): about 13 LU under the voice after mastering
+PAD_LUFS = -35.5 - 1.41   # v13f (Sam, Dec 20): music 15 % lower (20*log10(0.85) = -1.41 dB)        # in the mix (voice about -24 there): about 13 LU under the voice after mastering
 CHORDS = [(0.0, (110.0, 164.81, 220.0, 261.63)),      # Am   the letter, the costs
           (8.60, (87.31, 130.81, 220.0, 261.63)),     # F    the chain falls
           (14.98, (130.81, 196.0, 261.63, 329.63)),   # C    "I call it the Infinite Domino Effect"
@@ -380,6 +377,7 @@ def nb_blur(img, t):
     for y in range(430, 470): md.line((0, y, 1080, y), fill=int(255 * (470 - y) / 40))
     img.paste(top, (0, 0), m); return img
 def ai_early(img, t):           # v8: the AI-voice line from the cut to the author line, before the end card takes it over
+    return                      # v13f (Sam, Dec 20): "none of the videos should display that at all"
     if not (NB_BLUR <= t < END_CARD): return
     a = min(1.0, (t - NB_BLUR) / 0.25)
     ov = Image.new('RGBA', img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(ov)

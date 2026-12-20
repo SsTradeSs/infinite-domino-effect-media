@@ -9,7 +9,7 @@ guardrails, Sam's cloned voice, and the disclaimer plate instead of a product ph
 
 | DEV-36 item | Where |
 |---|---|
-| Disclaimer plate template | `plates.py`: `end_plate()` draws one dark plate (OUT NOW / Link in bio / Paperback · Hardcover · Kindle / Education, not financial advice) plus the AI-voice plate ("Narrated with an AI clone of the author's voice"), all inside y 270-1370. `example_tag()` labels book numbers as the book's worked example. `python plates.py preview out.png --bg frame.jpg` shows it. |
+| Disclaimer plate template | `plates.py`: `end_plate()` draws one dark plate (OUT NOW / Link in bio / Paperback · Hardcover · Kindle / Education, not financial advice), all inside y 270-1370. No AI-voice line on screen (Sam, Dec 20): `check-video` fails a video that shows one; the disclosure goes in the post copy (checked by `lint`) and the platform AI labels. `example_tag()` labels book numbers as the book's worked example. `python plates.py preview out.png --bg frame.jpg` shows it. |
 | Loudness preset -14 LUFS, true peak <= -1.0 dBTP | `loudness.json` + `kit.py master MIX.wav OUT.wav` (gain to -14, 4x-oversampled limiter at -2 dBTP, level only). `check-video` re-measures the final MP4, because AAC can add peak. |
 | Ghosting check for the first 1.5 s | `kit.py check-video`: a frame that sits halfway between its neighbours while the picture moves is a blend (real renders score about 0.5, minterpolate blends 0.1-0.25). Any in 0-1.5 s FAILs; later ones are listed as a LOOK. Plus `opening_strip.jpg` (every frame of 0-1.5 s). |
 | Dim-shot check | `kit.py check-video`: splits at cuts and FAILs any shot under 80/255 mean luma; a shot under 75% of the median shot is a LOOK. |

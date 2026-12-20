@@ -11,7 +11,7 @@ the Domino House scene, the money-content guardrails, Sam's cloned voice, the di
         into screen-text.md.
     python kit.py lint KEY
         the script-level gates (no video yet): story covers every word, hook, approved quotes only,
-        no advice words, every number in the facts file, disclaimer + AI-voice lines, direction card filled.
+        no advice words, every number in the facts file, disclaimer line (AI-voice line in the post copy only, never on screen), direction card filled.
     python kit.py master MIX.wav OUT.wav
         the loudness preset (loudness.json): -14 LUFS integrated, true peak <= -1.0 dBTP.
     python kit.py gates KEY --video final.mp4
@@ -345,7 +345,9 @@ def video_checks(video, outdir):
     ai_ok = (ai.mean() < 110 and ai.mean() < around.mean() - 30 and ai.std() > 20) or (ai.mean() < 60 and ai.std() > 20)
     add('PASS' if tail >= 1.0 else 'FAIL', 'disclaimer plate', f'dark plate with text for the last {tail:.2f} s (plates.PLATE_BOX)' if tail >= 1.0
         else 'no dark disclaimer plate at the end: compose with plates.end_plate')
-    add('PASS' if ai_ok else 'FAIL', 'AI-voice plate', 'AI-voice line on its plate at the end' if ai_ok else 'no AI-voice plate at y 1282-1338')
+    # Sam, Dec 20: "none of the videos should display that at all" -> the AI-voice line must NOT be on screen
+    # (the disclosure lives in the post copy, checked above, and the platforms' AI labels)
+    add('FAIL' if ai_ok else 'PASS', 'no AI-voice line on screen', 'an AI-voice plate shows at y 1282-1338: Sam does not want it in any IDE video' if ai_ok else 'no AI-voice line on screen (Sam, Dec 20); disclosure is in the post copy')
     if tail >= 1.0:
         add('PASS' if tail <= END_MAX else 'FAIL', 'end card length', f'{tail:.2f} s (under {END_MAX:.0f} s)')
     # 6. sheets to look at
