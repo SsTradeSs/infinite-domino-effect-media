@@ -1,0 +1,25 @@
+{
+ "episode": "<key>",
+ "video": "",
+ "reviewer": "",
+ "date": "",
+ "note": "A SEPARATE Claude (not the one that built it) fills this after watching every frame of 0-2 s, one frame every 0.5 s, the contact sheet and GATES.md. 1-5 per area. Every area 4+ and the average 4.5+, else it goes back one step. Every fix round gets a NEW score before the Hub (LESSONS Dec 16).",
+ "scores": {
+  "hook_first_2s": null,
+  "one_clear_idea": null,
+  "3d_storytelling": null,
+  "visual_craft": null,
+  "audio": null,
+  "captions_on_screen_text": null,
+  "truth_money_guardrails": null,
+  "creative_signature_moment": null,
+  "ending_cta": null
+ },
+ "four_areas": {
+  "visual_impact": null,
+  "effort": null,
+  "efficiency": null,
+  "creativity": null
+ },
+ "notes": ""
+}

@@ -1,0 +1,232 @@
+"""Pilot 1 compose v5 (Hub send-back fixes, Dec 17): opens on the readable envelope using
+frames rendered at every frame (no blended frames in the letter shot), wide shot brightened and
+pushed in, disclaimer on the end card's dark plate, audio mastered to -14 LUFS / -1.0 dBTP.
+
+Pilot 1 compose: retime the rendered 3D frames to Sam's approved one-take narration,
+add word captions, domino taps, end card. Audio is never retimed; only the picture is.
+
+usage: python compose.py OUT.mp4
+"""
+import json, os, re, subprocess, sys
+import numpy as np
+from scipy.interpolate import PchipInterpolator
+from PIL import Image, ImageDraw, ImageFont
+
+FPS = 30
+A = 0.40                       # narration starts here in the video
+W = os.environ.get('P1C', '/home/user/p1c')
+NARR = W + '/aud/narration_full.wav'                  # Sam's approved one-take (v4-continuous-turbo)
+WORDS = json.load(open(W + '/aud/words_med.json'))    # whisper medium.en word times
+SRC = W + '/src30'     # 30 fps smoothed source frames, s00001.jpg = old t 0
+FULL = W + '/full'     # frames rendered at EVERY frame (fNNNN.jpg = old t (N-1)/30); used unblended
+LETTER_END = 2.80      # old time: the first ~1.75 s of the video use only frames rendered at every frame
+WIDE = (15.40, 18.30)  # old time of the wide shot: brightened and pushed in
+END_CARD = 26.12   # after "bio" is spoken (ends 26.08)
+FONT = '/home/user/infinite-domino-effect-media/tools/domino-noir/assets/fonts/'
+SCRIPT = ("Every week I get a letter marked Open Immediately. Car payment. Insurance. I know I owe it. "
+          "But nobody prints what it really costs. Every payment knocks into something else: groceries, "
+          "a night out, savings, a first home. I call it the Infinite Domino Effect, when paying for today "
+          "uses up tomorrow. I'm a finance student at Aurora University, and I wrote the book on it. "
+          "The Infinite Domino Effect. Link in bio.")
+END = 28.6                     # video length
+
+# (old scene time the frames were rendered for, new time on the narration) - every story beat on its word
+ANCH = [(1.2, 0.0),                                  # open on the settled, readable envelope (no slide-in)
+        (4.20, 3.36), (4.25, 3.41), (4.55, 3.71),    # cut to row; CAR PAYMENT set down on "Car"
+        (5.82, 4.34), (6.12, 4.64),                  # INSURANCE on "Insurance"
+        (6.60, 5.26), (6.95, 5.61),                  # amber warning on "I know I owe it"
+        (8.06, 6.52), (9.12, 7.58),                  # hidden costs print on "But nobody prints"
+        (9.60, 8.60),                                # cut to follow, in the pause before "Every payment"
+        (10.45, 9.84), (11.97, 11.56), (12.73, 12.28), (13.49, 13.24), (14.25, 13.98),  # each domino on its word
+        (15.01, 14.62),                              # book falls
+        (15.40, 14.98),                              # cut to wide on "I call it"
+        (18.30, 17.00), (18.58, 17.26), (19.58, 18.26),  # house shot; home slides away on "when paying"
+        (20.90, 19.80),                              # cut to the book on "I'm a finance student"
+        (21.32, 20.20), (21.82, 20.70),              # notebook slides in
+        (23.50, 22.45), (24.10, 23.05),              # book glow on "and I wrote the book"
+        (25.30, 24.04),                              # cover title on "The Infinite Domino Effect"
+        (27.50, 25.98),                              # end card on "Link in bio"
+        (31.0 - 1 / 30, END)]
+old_of_new = PchipInterpolator([n for o, n in ANCH], [o for o, n in ANCH])
+new_grid = np.linspace(0, END, 4000); old_grid = old_of_new(new_grid)
+new_of_old = lambda o: float(np.interp(o, old_grid, new_grid))
+
+def speeds():
+    sp = np.gradient(old_grid, new_grid)
+    return float(sp.min()), float(sp.max())
+
+# ---------------------------------------------------------------- captions
+toks = SCRIPT.split(); assert len(toks) == len(WORDS)
+words = [(w[0] + A, w[1] + A, t) for w, t in zip(WORDS, toks)]
+chunks, cur = [], []
+for w in words:
+    cur.append(w)
+    if re.search(r'[.,:]$', w[2]) or len(cur) == 3:
+        chunks.append(cur); cur = []
+if cur: chunks.append(cur)
+F_CAP = ImageFont.truetype(FONT + 'Inter-ExtraBold.otf', 74)
+CAP_Y = 1320                   # inside the safe zone (y 270-1370)
+
+def caption(img, t):
+    if t >= END_CARD: return
+    live = None
+    for i, c in enumerate(chunks):
+        start = c[0][0] - 0.05
+        stop = chunks[i + 1][0][0] - 0.05 if i + 1 < len(chunks) else c[-1][1] + 0.3
+        stop = min(stop, c[-1][1] + 0.6)
+        if start <= t < stop: live = c
+    if not live: return
+    d = ImageDraw.Draw(img)
+    parts = [w[2] for w in live]
+    space = d.textlength(' ', font=F_CAP)
+    widths = [d.textlength(p, font=F_CAP) for p in parts]
+    x = (1080 - (sum(widths) + space * (len(parts) - 1))) / 2
+    for w, p, wd in zip(live, parts, widths):
+        on = w[0] - 0.05 <= t
+        d.text((x, CAP_Y), p, font=F_CAP, fill=(255, 255, 255) if on else (190, 186, 180),
+               stroke_width=7, stroke_fill=(15, 12, 10), anchor='lm')
+        x += wd + space
+
+# ---------------------------------------------------------------- end card (over the cover close-up)
+F_BIG = ImageFont.truetype(FONT + 'Inter-Black.otf', 92)
+F_MID = ImageFont.truetype(FONT + 'Inter-Bold.otf', 46)
+F_SM = ImageFont.truetype(FONT + 'Inter-Medium.otf', 40)
+def endcard(img, t):
+    t0 = END_CARD
+    if t < t0: return
+    a = min(1.0, (t - t0) / 0.25)
+    ov = Image.new('RGBA', img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
+    d.rounded_rectangle((90, 272, 990, 556), 36, fill=(20, 16, 14, int(225 * a)))
+    d.text((540, 310), 'OUT NOW', font=F_MID, fill=(232, 160, 90, int(255 * a)), anchor='mm')
+    d.text((540, 386), 'Link in bio', font=F_BIG, fill=(255, 255, 255, int(255 * a)), anchor='mm')
+    d.text((540, 457), 'Paperback · Hardcover · Kindle', font=F_SM, fill=(225, 220, 210, int(255 * a)), anchor='mm')
+    d.line((200, 489, 880, 489), fill=(225, 220, 210, int(80 * a)), width=2)
+    d.text((540, 522), 'Education, not financial advice', font=F_SM, fill=(225, 220, 210, int(255 * a)), anchor='mm')
+    ai = "Narrated with an AI clone of the author's voice"   # disclosure travels with the file, not only the caption
+    w = d.textlength(ai, font=F_TAG)
+    d.rounded_rectangle((540 - w / 2 - 24, 1282, 540 + w / 2 + 24, 1338), 28, fill=(20, 16, 14, int(200 * a)))
+    d.text((540, 1310), ai, font=F_TAG, fill=(225, 220, 210, int(255 * a)), anchor='mm')
+    img.alpha_composite(ov)
+
+# ---------------------------------------------------------------- label for the notebook math (facts file: Ch. 3)
+F_TAG = ImageFont.truetype(FONT + 'Inter-SemiBold.otf', 36) if os.path.exists(FONT + 'Inter-SemiBold.otf') else F_SM
+NB_TAG = (20.75, 24.0)        # notebook has settled beside the book .. end card
+def nb_tag(img, t):
+    if not (NB_TAG[0] <= t < NB_TAG[1]): return
+    a = min(1.0, (t - NB_TAG[0]) / 0.2, (NB_TAG[1] - t) / 0.12)
+    ov = Image.new('RGBA', img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
+    txt = 'Book example, Ch. 3: $500 left → $70'
+    w = d.textlength(txt, font=F_TAG)
+    d.rounded_rectangle((540 - w / 2 - 26, 1130, 540 + w / 2 + 26, 1190), 30, fill=(20, 16, 14, int(215 * a)))
+    d.text((540, 1160), txt, font=F_TAG, fill=(240, 235, 225, int(255 * a)), anchor='mm')
+    img.alpha_composite(ov)
+
+# ---------------------------------------------------------------- domino taps (synthesized wood knocks)
+def taps(path):
+    sr = 48000; n = int((END + 0.5) * sr); y = np.zeros(n)
+    rng = np.random.default_rng(7)
+    ep = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'episodes.json')))['pilot1']
+    f0, dt = ep['beats']['chain_start'], ep['fall_dt']
+    hits = [f0 + i * dt + 0.42 for i in range(len(ep['chain']))] + [f0 + len(ep['chain']) * dt + 0.45]
+    for k, h in enumerate(hits):
+        t = new_of_old(h); i = int(t * sr); L = int(0.09 * sr)
+        tt = np.arange(L) / sr
+        body = np.sin(2 * np.pi * (950 - 120 * (k == len(hits) - 1) * 4) * tt) * np.exp(-tt * 55)
+        click = rng.standard_normal(L) * np.exp(-tt * 260)
+        s = 0.6 * body + 0.4 * click
+        y[i:i + L] += s * (0.20 if k < len(hits) - 1 else 0.30)
+    import soundfile as sf
+    sf.write(path, y.astype(np.float32), sr)
+    return [round(new_of_old(h), 2) for h in hits]
+
+# ---------------------------------------------------------------- wide shot: brighter and closer
+ZOOM, ZCY = 1.30, 1010          # push in 30% around the table (y centre in the 1080x1920 frame)
+LUT = (255 * (1 - (1 - np.arange(256) / 255) ** 1.75)).clip(0, 255).astype(np.uint8)  # lifts mids/shadows, keeps highlights
+def wide_fix(img):
+    w, h = int(1080 / ZOOM), int(1920 / ZOOM)
+    x0, y0 = (1080 - w) // 2, max(0, min(1920 - h, ZCY - h // 2))
+    img = img.crop((x0, y0, x0 + w, y0 + h)).resize((1080, 1920), Image.LANCZOS)
+    return img.point(list(LUT) * 3)
+
+
+# Windows (old seconds) where the smoothed in-between frames are NOT used: hard cuts (a blend across a
+# cut is a cross-fade) and fast object moves (minterpolate ghosts them). There, a frame rendered at
+# full rate is used if one exists, else the nearest real 15 fps frame. Never a blended frame.
+NO_BLEND = [(4.15, 4.60), (5.80, 6.20), (9.55, 9.70), (10.40, 15.70), (18.25, 18.35),
+            (18.55, 19.65), (20.85, 20.95), (21.30, 21.95)]
+
+
+def source(o):
+    """old time -> (path, kind)."""
+    x = min(932.0, max(0.0, o * FPS)); idx = int(round(x)); f = idx + 1
+    full = f'{FULL}/f{f:04d}.jpg'
+    if os.path.exists(full):
+        return full, 'full'                                  # a real rendered frame (every odd one, plus evens rendered at full rate)
+    if o < LETTER_END:
+        if os.environ.get('PREVIEW'):
+            return f'{FULL}/f{(idx // 2) * 2 + 1:04d}.jpg', 'full-preview'
+        raise SystemExit(f'missing full-rate frame {full}: render it first (no blended frames in the opening)')
+    if any(a <= o <= b for a, b in NO_BLEND):                # in-between frame here would be blended: take the nearest real one
+        g = f - 1 if x < idx else f + 1
+        return f'{FULL}/f{max(1, min(935, g)):04d}.jpg', 'nearest'
+    return f'{SRC}/s{idx + 1:05d}.jpg', 'src30'
+
+
+# ---------------------------------------------------------------- audio: mix, then master to -14 LUFS / -1.0 dBTP
+TARGET_I, CEIL_TP = -14.0, -1.0
+def loud(path):
+    r = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', path, '-af', 'ebur128=peak=true', '-f', 'null', '-'],
+                       capture_output=True, text=True).stderr
+    tail = r[r.rindex('Summary:'):]
+    I = float(re.search(r'I:\s+(-?[\d.]+) LUFS', tail).group(1))
+    TP = float(re.search(r'Peak:\s+(-?[\d.]+) dBFS', tail).group(1))
+    return I, TP
+
+def master(mix, out):
+    """Gain to the target, then a 4x-oversampled limiter so the TRUE peak stays under the ceiling.
+    Only level changes: no EQ, no compression of the voice beyond the peak limiter."""
+    gain = 0.0
+    for _ in range(6):
+        lim = 10 ** ((CEIL_TP - 1.0) / 20)
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', mix, '-af',
+                        f'volume={gain + 0.0:.2f}dB,aresample=192000,alimiter=limit={lim:.4f}:attack=1:release=50:level=disabled,aresample=48000',
+                        '-c:a', 'pcm_f32le', out], check=True)
+        I, TP = loud(out)
+        if abs(I - TARGET_I) <= 0.2 and TP <= CEIL_TP: break
+        gain += TARGET_I - I
+    return I, TP, gain
+
+
+if __name__ == '__main__':
+    out = sys.argv[1]
+    print('speed range (old s per new s):', speeds())
+    hit_times = taps(W + '/taps.wav'); print('taps at', hit_times)
+    mix = W + '/mix.wav'
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', NARR, '-i', W + '/taps.wav', '-filter_complex',
+                    f'[0:a]aresample=48000,adelay={int(A*1000)}:all=1,apad[v];[1:a]volume=0.85[t];anoisesrc=color=brown:amplitude=0.004:sample_rate=48000:seed=3,lowpass=f=900,atrim=0:{END}[r];'
+                    f'[v][t][r]amix=inputs=3:normalize=0:duration=first,atrim=0:{END},afade=t=out:st={END-0.3}:d=0.3[a]',
+                    '-map', '[a]', '-c:a', 'pcm_f32le', mix], check=True)
+    print('mix (before mastering): I %.1f LUFS, TP %.1f dBTP' % loud(mix))
+    I, TP, g = master(mix, W + '/master.wav')
+    print(f'master: I {I:.1f} LUFS, TP {TP:.1f} dBTP, gain {g:+.1f} dB')
+    nframes = int(round(END * FPS))
+    enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '1080x1920',
+                            '-r', str(FPS), '-i', '-', '-i', W + '/master.wav',
+                            '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'medium', '-crf', '18',
+                            '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k', '-ar', '48000', '-movflags', '+faststart',
+                            out], stdin=subprocess.PIPE)
+    log = []
+    for k in range(nframes):
+        t = k / FPS
+        o = float(old_of_new(t)); path, kind = source(o)
+        img = Image.open(path).convert('RGB')
+        fno = int(os.path.basename(path)[1:5]) if os.path.basename(path).startswith('f') else int(os.path.basename(path)[1:6])
+        if int(WIDE[0] * FPS + 0.5) + 1 <= fno < int(WIDE[1] * FPS + 0.5) + 1:   # by the frame's own shot, not the remapped time
+            img = wide_fix(img); kind += '+wide'
+        img = img.convert('RGBA')
+        caption(img, t); nb_tag(img, t); endcard(img, t)
+        enc.stdin.write(img.convert('RGB').tobytes())
+        log.append((k, round(t, 3), round(o, 3), os.path.basename(path), kind))
+    enc.stdin.close(); enc.wait()
+    json.dump(log, open(W + '/framelog.json', 'w'))
+    print('frames', nframes, 'full-rate frames used', sum(1 for l in log if l[4].startswith('full')))
